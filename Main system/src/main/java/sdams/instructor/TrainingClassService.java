@@ -26,7 +26,7 @@ public class TrainingClassService {
         registrationFile = new FileStore("registrations.txt");
     }
     
-    //AUtomatic generete classID
+    //Automatic generete classID
     public String generateClassID(){
         
         int highest = 0;
@@ -103,8 +103,47 @@ public class TrainingClassService {
             classFile.writeAll(rows);
         }
         
+        //Auto mark finished classes as complted
+        private void updateCompletedClasses(){
+            
+            List<String[]> rows = classFile.readAll();
+            LocalDateTime now = LocalDateTime.now();
+            
+            boolean changed = false;
+            
+            for(String[] row : rows){
+                if(row.length != 8 ){
+                    throw new IllegalStateException("Invalid training class record.");
+                }
+                
+                String status = row[7];
+                
+                if(!status.equals("AVAILABLE")){
+                    continue;
+                }
+                
+                LocalDateTime startTime = LocalDateTime.parse(row[2]);
+                
+                int durationMinutes = Integer.parseInt(row[3]);
+                
+                LocalDateTime endTime = startTime.plusMinutes(durationMinutes);
+                
+                if(!now.isBefore(endTime)){
+                    row[7] = "COMPLETED";
+                    changed = true;
+                }
+            }
+            
+            if(changed){
+                classFile.writeAll(rows);
+            }
+        }
+        
         //View all classes include cancelled classes
         public List<TrainingClass> viewAllClasses(){
+            
+            updateCompletedClasses();
+            
             List<TrainingClass> classes = new ArrayList<>();
             
             for(String[] row : classFile.readAll()){
@@ -161,6 +200,14 @@ public class TrainingClassService {
                 throw new IllegalArgumentException("Cancelled classes cannot be updated.");
             }
             
+            if(existing.getStatus().equals("COMPLETED")){
+                throw new IllegalArgumentException("Completed classes cannot be updated.");
+            }
+            
+            if(!updatedClass.getStatus().equals(existing.getStatus())){
+                throw new IllegalArgumentException("Class status cannot be changed manually.");
+            }
+            
             int booked = countBookedStudents(updatedClass.getClassID());
             
             //prevent reducing capacity below existing bookings
@@ -196,6 +243,10 @@ public class TrainingClassService {
             
             if(trainingClass.getStatus().equals("CANCELLED")){
                 throw new IllegalArgumentException("Training class is already cancelled.");
+            }
+            
+            if(trainingClass.getStatus().equals("COMPLETED")){
+                throw new IllegalArgumentException("Completed classes cannot be cancelled.");
             }
             
             if(countBookedStudents(classID) > 0){
