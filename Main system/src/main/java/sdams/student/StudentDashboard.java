@@ -96,7 +96,9 @@ public class StudentDashboard extends JFrame {
         //Create the existing service objects
         ClassRegistrationService registrationService = new ClassRegistrationService();
         PaymentService paymentService = new PaymentService();
-        InstructorRatingService ratingService = new InstructorRatingService();
+        // Attendance check: a class can only be rated once the student is marked Present or Late
+        InstructorRatingService ratingService = new InstructorRatingService(
+                new sdams.attendanceofficer.AttendanceService()::hasAttended);
 
 
         bookClassesPanel = new BookClassesPanel(student, registrationService, classPrices, this);
