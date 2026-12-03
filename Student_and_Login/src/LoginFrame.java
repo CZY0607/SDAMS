@@ -1,17 +1,11 @@
 
-import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import javax.swing.*;
 
 public class LoginFrame extends JFrame {
 
-    // Store all users, regardless of their roles
     private List<User> users;
 
     private JTextField idField;
@@ -119,39 +113,26 @@ public class LoginFrame extends JFrame {
         buttonPanel.add(loginButton);
         buttonPanel.add(clearButton);
 
+        loginButton.addActionListener(e -> login());
+
+        clearButton.addActionListener(e -> {
+            idField.setText("");
+            passwordField.setText("");
+            idField.requestFocusInWindow();
+        });
+
+        showPasswordCheckBox.addActionListener(e -> {
+            if (showPasswordCheckBox.isSelected()) {
+                passwordField.setEchoChar((char) 0);
+            }
+            else {
+                passwordField.setEchoChar(defaultEchoChar);
+            }
+        });
+
+
         mainPanel.add(buttonPanel, BorderLayout.SOUTH);
         add(mainPanel);
-
-
-        loginButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                login();
-            }
-        });
-
-
-        clearButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                idField.setText("");
-                passwordField.setText("");
-                idField.requestFocusInWindow();
-            }
-        });
-
-
-        showPasswordCheckBox.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                if (showPasswordCheckBox.isSelected()) {
-                    passwordField.setEchoChar((char) 0);
-                } else {
-                    passwordField.setEchoChar(defaultEchoChar);
-                }
-            }
-        });
 
         getRootPane().setDefaultButton(loginButton);
     }
@@ -219,12 +200,7 @@ public class LoginFrame extends JFrame {
                 return;
             }
 
-            StudentDashboard dashboard = new StudentDashboard(
-                    student,
-                    createPrices(),
-                    createInstructors(),
-                    users
-            );
+            StudentDashboard dashboard = new StudentDashboard(student, createClasses(), users);
 
             dashboard.setVisible(true);
             dispose();
@@ -276,53 +252,27 @@ public class LoginFrame extends JFrame {
         }
     }
 
-    // Temporary class prices
-    private Map<String, BigDecimal> createPrices() {
 
-        Map<String, BigDecimal> prices = new LinkedHashMap<>();
+    private List<ClassInfo> createClasses() {
+        List<ClassInfo> classes = new ArrayList<>();
 
-        prices.put("C001", new BigDecimal("100.00"));
-        prices.put("C002", new BigDecimal("120.00"));
-        prices.put("C003", new BigDecimal("90.00"));
+        classes.add(new ClassInfo("C001", "I001", 100.00));
+        classes.add(new ClassInfo("C002", "I002", 120.00));
+        classes.add(new ClassInfo("C003", "I003", 90.00));
 
-        return prices;
-    }
+        return classes;
 
-    // Temporary instructor assignments
-    private Map<String, String> createInstructors() {
-
-        Map<String, String> instructors = new LinkedHashMap<>();
-
-        instructors.put("C001", "I001");
-        instructors.put("C002", "I002");
-        instructors.put("C003", "I003");
-
-        return instructors;
     }
 
     public static void main(String[] args) {
+        List<User> users = new ArrayList<>();
 
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
+        users.add(new Student("S001", "John Doe", "123456789", "student123", "Active"));
+        LoginFrame loginFrame = new LoginFrame(users);
+        loginFrame.setVisible(true);
 
-                List<User> users = new ArrayList<>();
-
-                // Demonstration student account
-                users.add(new Student(
-                        "S001",
-                        "John Doe",
-                        "123456789",
-                        "student123",
-                        "Active"
-                ));
-
-                // Add Manager, Instructor and other User objects
-                // when those classes are provided by your team.
-
-                LoginFrame loginFrame = new LoginFrame(users);
-                loginFrame.setVisible(true);
-            }
-        });
     }
+
+
+
 }

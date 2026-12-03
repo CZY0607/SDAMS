@@ -1,13 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package sdams.student;
-
-/**
- *
- * @author Cheong Wen Kang
- */
 import java.time.LocalDate;
 
 public class InstructorRating {
@@ -20,7 +10,6 @@ public class InstructorRating {
     private String feedback;
     private LocalDate ratingDate;
 
-    
     public InstructorRating(String RatingID, String InstructorID, String StudentID,
                             String ClassID, int score, String feedback, LocalDate ratingDate) {
 
@@ -46,7 +35,7 @@ public class InstructorRating {
     public String getRatingID() {
         return RatingID;
     }
- 
+
     public String getInstructorID() {
         return InstructorID;
     }

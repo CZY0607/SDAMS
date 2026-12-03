@@ -1,264 +1,127 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package sdams.student;
-
-/**
- *
- * @author Cheong Wen Kang
- */
-import sdams.instructor.TrainingClass;
-import sdams.instructor.TrainingClassService;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.function.BiPredicate;
+
 
 public class InstructorRatingService {
 
     private static final String RATINGS = "instructor_ratings.txt";
 
-    private final BiPredicate<String, String> attendanceRecorded;
+    public InstructorRatingService() {}
 
-    private final BiPredicate<String, String> instructorTeachesClass;
-
-    public InstructorRatingService() {
-        this(null, null);
-    }
-
-    public InstructorRatingService(
-            BiPredicate<String, String> attendanceRecorded) {
-
-        this(attendanceRecorded, null);
-    }
-
-    public InstructorRatingService(
-            BiPredicate<String, String> attendanceRecorded,
-            BiPredicate<String, String> instructorTeachesClass) {
-
-        this.attendanceRecorded = attendanceRecorded;
-        this.instructorTeachesClass = instructorTeachesClass;
-    }
-
-    public void addRating(
-            String studentID,
-            String classID,
-            String instructorID,
-            int score,
-            String feedback)
-            throws IOException, RegistrationException {
-
+    public void addRating(String studentID, String classID, String instructorID, int score, String feedback) throws IOException, RegistrationException {
         Validator.checkID(studentID, "Student ID", "S");
         Validator.checkID(classID, "Class ID", "C");
         Validator.checkID(instructorID, "Instructor ID", "I");
-
+        Validator.checkFreeText(feedback, "Feedback");
         Validator.checkRange(score, "Score", 1, 5);
 
-        String cleanedFeedback =
-                Validator.checkFreeText(feedback, "Feedback");
+        ClassRegistrationService classRegistrationService = new ClassRegistrationService();
+        List<ClassRegistration> registrations = classRegistrationService.searchRegistration(classID, studentID);
 
-        TrainingClassService trainingClassService =
-                new TrainingClassService();
-
-        TrainingClass trainingClass =
-                trainingClassService.searchClass(classID);
-
-        if (trainingClass == null) {
-            throw new RegistrationException(
-                    "Training class " + classID + " does not exist.");
-        }
-
-        if (!trainingClass.getInstructorID().equals(instructorID)) {
-            throw new RegistrationException(
-                    "Instructor " + instructorID
-                    + " does not teach class " + classID + ".");
-        }
-
-        if ("CANCELLED".equals(trainingClass.getStatus())) {
-            throw new RegistrationException(
-                    "Cannot rate a cancelled training class.");
-        }
-
-        if (instructorTeachesClass != null
-                && !instructorTeachesClass.test(
-                        instructorID, classID)) {
-
-            throw new RegistrationException(
-                    "Instructor verification failed for class "
-                    + classID + ".");
-        }
-
-        ClassRegistrationService registrationService =
-                new ClassRegistrationService();
-
-        List<ClassRegistration> registrations =
-                registrationService.searchRegistration(
-                        classID, studentID);
 
         boolean hasBooked = false;
 
         for (ClassRegistration registration : registrations) {
-
-            if (registration.getStudentID().equals(studentID)
-                    && registration.getClassID().equals(classID)
-                    && "Booked".equals(registration.getStatus())) {
-
+            if (registration.getStatus().equals("Booked")) {
                 hasBooked = true;
                 break;
             }
         }
 
         if (!hasBooked) {
-            throw new RegistrationException(
-                    "Student " + studentID
-                    + " does not have an active booking for class "
-                    + classID + ".");
+            throw new RegistrationException("Student " + studentID + " does not have an active booking for class " + classID + ".");
         }
 
-        List<InstructorRating> ratings = loadAllRatings();
+        List<InstructorRating> instructorRatings = loadAllRatings();
 
-        for (InstructorRating rating : ratings) {
-
-            if (rating.getStudentID().equals(studentID)
-                    && rating.getClassID().equals(classID)) {
-
-                throw new RegistrationException(
-                        "Student " + studentID
-                        + " has already rated class "
-                        + classID + ".");
+        //Verify if the student has already rated this class
+        for (InstructorRating rating : instructorRatings) {
+            if (rating.getStudentID().equals(studentID) && rating.getClassID().equals(classID)) {
+                throw new RegistrationException("Student " + studentID + " has already rated the class " + classID + ".");
             }
         }
 
-        if (attendanceRecorded != null
-                && !attendanceRecorded.test(
-                        studentID, classID)) {
+        //throw new RegistrationException("Ratings are not available until the attendance verification is complete");
 
-            throw new RegistrationException(
-                    "Attendance must be recorded before "
-                    + "rating this class.");
-        }
 
+        //Collect all existing ratingIDs
         List<String> ratingIDs = new ArrayList<>();
 
-        for (InstructorRating rating : ratings) {
+        for (InstructorRating rating : instructorRatings) {
             ratingIDs.add(rating.getRatingID());
         }
 
-        String newRatingID =
-                Validator.generateID(ratingIDs, "T");
-        
-        InstructorRating newRating =
-                new InstructorRating(
-                        newRatingID,
-                        instructorID,
-                        studentID,
-                        classID,
-                        score,
-                        cleanedFeedback,
-                        LocalDate.now()
-                );
+        //Generate a new ratingID
+        String newRatingID = Validator.generateID(ratingIDs, "T");
 
-        // Step 10: Save the rating
-        ratings.add(newRating);
+        //Create a new rating
+        InstructorRating newRating = new InstructorRating(newRatingID, instructorID, studentID, classID, score, feedback, LocalDate.now());
 
-        saveAllRatings(ratings);
+        instructorRatings.add(newRating);
+        saveAllRatings(instructorRatings);
+
     }
 
-    public List<InstructorRating> searchRating(
-            String instructorID,
-            String studentID,
-            String classID) throws IOException {
-
-        String cleanedInstructorID =
-                instructorID == null ? "" : instructorID.trim();
-
-        String cleanedStudentID =
-                studentID == null ? "" : studentID.trim();
-
-        String cleanedClassID =
-                classID == null ? "" : classID.trim();
-
-        if (!cleanedInstructorID.isEmpty()) {
-            Validator.checkID(
-                    cleanedInstructorID,
-                    "Instructor ID",
-                    "I"
-            );
+    public List<InstructorRating> searchRating(String instructorID, String studentID, String classID) throws IOException {
+        String cleanedInstructorID = "";
+        if (instructorID != null) {
+            cleanedInstructorID = instructorID.trim();
         }
 
-        if (!cleanedStudentID.isEmpty()) {
-            Validator.checkID(
-                    cleanedStudentID,
-                    "Student ID",
-                    "S"
-            );
+        String cleanedStudentID  = "";
+        if (studentID != null) {
+            cleanedStudentID = studentID.trim();
+        }
+
+        String cleanedClassID = "";
+        if (classID != null) {
+            cleanedClassID = classID.trim();
+        }
+
+        if (!cleanedInstructorID.isEmpty()) {
+            Validator.checkID(cleanedInstructorID, "Instructor ID", "I");
         }
 
         if (!cleanedClassID.isEmpty()) {
-            Validator.checkID(
-                    cleanedClassID,
-                    "Class ID",
-                    "C"
-            );
+            Validator.checkID(cleanedClassID, "Class ID", "C");
         }
 
-        List<InstructorRating> ratings = loadAllRatings();
+        if (!cleanedStudentID.isEmpty()) {
+            Validator.checkID(cleanedStudentID, "Student ID", "S");
+        }
 
-        List<InstructorRating> filteredRatings =
-                new ArrayList<>();
+        List<InstructorRating> instructorRatings = loadAllRatings();
 
-        for (InstructorRating rating : ratings) {
+        List<InstructorRating> filteredRatings = new ArrayList<>();
 
-            boolean instructorMatch =
-                    cleanedInstructorID.isEmpty()
-                    || rating.getInstructorID()
-                            .equals(cleanedInstructorID);
+        for (InstructorRating rating : instructorRatings) {
+            boolean instructorMatch = cleanedInstructorID.isEmpty() || rating.getInstructorID().equals(cleanedInstructorID);
+            boolean classMatch = cleanedClassID.isEmpty() || rating.getClassID().equals(cleanedClassID);
+            boolean studentMatch = cleanedStudentID.isEmpty() || rating.getStudentID().equals(cleanedStudentID);
 
-            boolean studentMatch =
-                    cleanedStudentID.isEmpty()
-                    || rating.getStudentID()
-                            .equals(cleanedStudentID);
-
-            boolean classMatch =
-                    cleanedClassID.isEmpty()
-                    || rating.getClassID()
-                            .equals(cleanedClassID);
-
-            if (instructorMatch
-                    && studentMatch
-                    && classMatch) {
-
+            if (instructorMatch && classMatch && studentMatch) {
                 filteredRatings.add(rating);
             }
+
         }
 
         return filteredRatings;
+
     }
 
-    public Double getAverageScore(String instructorID)
-            throws IOException {
-
-        Validator.checkID(
-                instructorID,
-                "Instructor ID",
-                "I"
-        );
+    public double getAverageScore(String instructorID) throws IOException {
+        Validator.checkID(instructorID, "Instructor ID", "I");
 
         List<InstructorRating> ratings = loadAllRatings();
 
         int totalScore = 0;
         int ratingCount = 0;
 
-        for (InstructorRating rating : ratings) {
-
+        for (InstructorRating rating: ratings) {
             if (rating.getInstructorID().equals(instructorID)) {
-
                 totalScore += rating.getScore();
                 ratingCount++;
             }
@@ -269,105 +132,77 @@ public class InstructorRatingService {
         }
 
         return (double) totalScore / ratingCount;
+
+
     }
 
-    public List<InstructorRating> viewByStudent(
-            String studentID) throws IOException {
-
-        Validator.checkID(
-                studentID,
-                "Student ID",
-                "S"
-        );
-
+    public List<InstructorRating> viewByStudent(String studentID) throws IOException {
+        Validator.checkID(studentID, "Student ID", "S");
         List<InstructorRating> ratings = loadAllRatings();
 
-        List<InstructorRating> studentRatings =
-                new ArrayList<>();
+        List<InstructorRating> filteredRatings = new ArrayList<>();
 
         for (InstructorRating rating : ratings) {
-
             if (rating.getStudentID().equals(studentID)) {
-                studentRatings.add(rating);
+                filteredRatings.add(rating);
             }
         }
 
-        return studentRatings;
+        return filteredRatings;
+
+
     }
 
-    private List<InstructorRating> loadAllRatings()
-            throws IOException {
+    private List<InstructorRating> loadAllRatings() throws IOException {
 
-        List<FileRecord> records =
-                FileHelper.loadAll(RATINGS, 7);
+        List<FileRecord> records = FileHelper.loadAll(RATINGS, 7);
 
-        List<InstructorRating> ratings =
-                new ArrayList<>();
+        List<InstructorRating> ratings = new ArrayList<>();
 
         for (FileRecord record : records) {
-
-            String[] parts = record.getFields();
-
+            String[] stringParts = record.getFields();
             try {
-
-                InstructorRating rating =
-                        new InstructorRating(
-                                parts[0],
-                                parts[1],
-                                parts[2],
-                                parts[3],
-                                Integer.parseInt(parts[4]),
-                                parts[5],
-                                LocalDate.parse(parts[6])
-                        );
-
-                ratings.add(rating);
-
-            } catch (IllegalArgumentException
-                    | java.time.DateTimeException e) {
-
-                throw new IOException(
-                        "Invalid rating data on line "
-                        + record.getLineNumber()
-                        + ": " + e.getMessage(),
-                        e
+                InstructorRating rating = new InstructorRating(
+                        stringParts[0], //Rating ID
+                        stringParts[1], //Instructor ID
+                        stringParts[2], //Student ID
+                        stringParts[3], //Class ID
+                        Integer.parseInt(stringParts[4]), //Score
+                        stringParts[5], //Feedback
+                        LocalDate.parse(stringParts[6]) //Rating Date
                 );
+                ratings.add(rating);
+            }
+
+            catch (IllegalArgumentException | java.time.DateTimeException e) {
+                throw new IOException("Invalid instructor data on line " + record.getLineNumber() + ": " + e.getMessage());
             }
         }
-
         return ratings;
     }
 
-    private void saveAllRatings(
-            List<InstructorRating> ratings)
-            throws IOException {
-
-        Objects.requireNonNull(
-                ratings,
-                "Rating list cannot be null."
-        );
-
+    private void saveAllRatings(List<InstructorRating> instructorRating) throws IOException {
         List<String> records = new ArrayList<>();
 
-        for (InstructorRating rating : ratings) {
-
-            String record =
-                    rating.getRatingID() + "|"
-                    + rating.getInstructorID() + "|"
-                    + rating.getStudentID() + "|"
-                    + rating.getClassID() + "|"
-                    + rating.getScore() + "|"
-                    + rating.getFeedback() + "|"
-                    + rating.getRatingDate();
+        for (InstructorRating rating : instructorRating) {
+            String record = rating.getRatingID() + "|" +
+                    rating.getInstructorID() + "|" +
+                    rating.getStudentID() + "|" +
+                    rating.getClassID() + "|" +
+                    rating.getScore() + "|" +
+                    rating.getFeedback() + "|" +
+                    rating.getRatingDate();
 
             records.add(record);
         }
 
-        Files.createDirectories(Path.of("data"));
-
         FileHelper.saveAll(RATINGS, records);
+
     }
+
+
+
+
+
+
 }
-
-
-

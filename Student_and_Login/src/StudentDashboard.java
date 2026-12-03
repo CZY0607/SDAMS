@@ -1,18 +1,13 @@
 import java.util.List;
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.util.Map;
 
 public class StudentDashboard extends JFrame {
     private Student student;
     private List<User> users;
     private BookClassesPanel bookClassesPanel;
+    private List<ClassInfo> classes;
     private PaymentsPanel paymentsPanel;
     private RatingPanel ratingPanel;
 
@@ -30,10 +25,12 @@ public class StudentDashboard extends JFrame {
     private static final Color DISABLED_BTN = new Color(232, 236, 243);
     private static final Color MAIN_TEXT = new Color(16, 24, 40);
 
-    public StudentDashboard(Student student, Map<String, BigDecimal> classPrices, Map<String, String> classInstructors, List<User> users) {
+    public StudentDashboard(Student student, List<ClassInfo> classes, List<User> users) {
         this.student = student;
+        this.users = users;
+        this.classes = classes;
 
-        //Main JFrame
+
         setTitle("Main Dashboard");
         setSize(1100, 730);
         setMinimumSize(new Dimension(900, 580));
@@ -43,16 +40,13 @@ public class StudentDashboard extends JFrame {
         getContentPane().setBackground(CONTENT_BG);
 
 
-        //Main Panel
         JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.setBackground(CONTENT_BG);
 
-        //The Header Panel
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(new Color(13, 48,96));
         headerPanel.setBorder(BorderFactory.createEmptyBorder(18, 25, 18, 25));
 
-        //Student Information
         JPanel studentPanel = new JPanel(new GridLayout(2,1,0,5));
         studentPanel.setOpaque(false);
 
@@ -72,7 +66,6 @@ public class StudentDashboard extends JFrame {
 
         headerPanel.add(studentPanel, BorderLayout.WEST);
 
-        //Logout Button
         logoutButton = new JButton("Logout");
         logoutButton.setFont(new Font("Arial", Font.BOLD, 18));
         logoutButton.setForeground(MAIN_TEXT);
@@ -84,15 +77,14 @@ public class StudentDashboard extends JFrame {
         headerPanel.add(logoutButton, BorderLayout.EAST);
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-        //Create the existing service objects
         ClassRegistrationService registrationService = new ClassRegistrationService();
         PaymentService paymentService = new PaymentService();
         InstructorRatingService ratingService = new InstructorRatingService();
 
 
-        bookClassesPanel = new BookClassesPanel(student, registrationService, classPrices, this);
-        paymentsPanel = new PaymentsPanel(student, registrationService, paymentService, classPrices, this);
-        ratingPanel = new RatingPanel(student, registrationService, ratingService, classInstructors, this);
+        bookClassesPanel = new BookClassesPanel(student, registrationService, classes, this);
+        paymentsPanel = new PaymentsPanel(student, registrationService, paymentService, classes, this);
+        ratingPanel = new RatingPanel(student, registrationService, ratingService, classes, this);
 
         tabbedPane = new JTabbedPane();
         tabbedPane.setFont(new Font("Arial", Font.BOLD, 16));
@@ -103,34 +95,13 @@ public class StudentDashboard extends JFrame {
         tabbedPane.addTab("Payments", paymentsPanel);
         tabbedPane.addTab("Ratings", ratingPanel);
 
-        // Apply colors after adding the tabs
-        updateTabColors();
-
-        // Update colors when switching tabs
-        tabbedPane.addChangeListener(new ChangeListener() {
-            @Override
-            public void stateChanged(ChangeEvent e) {
-                updateTabColors();
-            }
-        });
-
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
-
-        mainPanel.add(tabbedPane, BorderLayout.CENTER);
-
-        //Logout button
-        logoutButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                logout();
-            }
-        });
+        logoutButton.addActionListener(e -> logout());
 
 
         add(mainPanel);
 
-        //Load data when the dashboard opens
         refreshAll();
 
     }
@@ -162,24 +133,5 @@ public class StudentDashboard extends JFrame {
 
     }
 
-
-    private void updateTabColors() {
-
-        for (int i = 0; i < tabbedPane.getTabCount(); i++) {
-
-            if (i == tabbedPane.getSelectedIndex()) {
-
-                // Active tab
-                tabbedPane.setBackgroundAt(i, PRIMARY_BTN);
-                tabbedPane.setForegroundAt(i, Color.WHITE);
-
-            } else {
-
-                // Inactive tabs
-                tabbedPane.setBackgroundAt(i, NAV_BG);
-                tabbedPane.setForegroundAt(i, MAIN_TEXT);
-            }
-        }
-    }
 
 }

@@ -1,18 +1,15 @@
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.*;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
+import javax.swing.*;
 
 public class RatingPanel extends JPanel {
 
     private Student student;
     private ClassRegistrationService registrationService;
     private InstructorRatingService ratingService;
-    private Map<String, String> instructors;
+    private List<ClassInfo> classes;
     private StudentDashboard dashboard;
 
     private static final Color HEADER_BG = new Color(13, 48, 96);
@@ -32,41 +29,43 @@ public class RatingPanel extends JPanel {
     private JTextArea feedbackArea;
 
     private JTable table;
-    private DefaultTableModel tableModel;
+    private ReadOnlyTableModel tableModel;
 
     public RatingPanel(Student student,
                        ClassRegistrationService registrationService,
                        InstructorRatingService ratingService,
-                       Map<String, String> instructors,
+                       List<ClassInfo> classes,
                        StudentDashboard dashboard) {
 
         this.student = student;
         this.registrationService = registrationService;
         this.ratingService = ratingService;
-        this.instructors = instructors;
+        this.classes = classes;
         this.dashboard = dashboard;
 
         setLayout(new BorderLayout(10, 15));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         setBackground(CONTENT_BG);
 
-        // Top section of the panel
         JPanel topPanel = new JPanel(new BorderLayout(10, 10));
-        topPanel.setOpaque(false);
         topPanel.setBackground(CONTENT_BG);
 
         JPanel selectionPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
         selectionPanel.setBackground(CONTENT_BG);
 
-        selectionPanel.setOpaque(false);
 
         classBox = new JComboBox<>();
         classBox.setPreferredSize(new Dimension(120, 28));
+        classBox.setBackground(Color.WHITE);
+        classBox.setForeground(MAIN_TEXT);
 
         scoreBox = new JComboBox<>(new Integer[]{1, 2, 3, 4, 5});
         scoreBox.setSelectedItem(5);
+        scoreBox.setBackground(Color.WHITE);
+        scoreBox.setForeground(MAIN_TEXT);
 
         instructorLabel = new JLabel("Instructor: -");
+        instructorLabel.setForeground(MAIN_TEXT);
 
         selectionPanel.add(new JLabel("Select Class:"));
         selectionPanel.add(classBox);
@@ -76,23 +75,22 @@ public class RatingPanel extends JPanel {
 
         topPanel.add(selectionPanel, BorderLayout.NORTH);
 
-        // The feedback section
         JPanel feedbackPanel = new JPanel(new BorderLayout(10, 10));
         feedbackPanel.setBackground(CONTENT_BG);
-
         feedbackPanel.setBorder(BorderFactory.createTitledBorder("Instructor Feedback"));
 
         feedbackArea = new JTextArea(4, 30);
         feedbackArea.setLineWrap(true);
         feedbackArea.setWrapStyleWord(true);
+        feedbackArea.setBackground(Color.WHITE);
+        feedbackArea.setForeground(MAIN_TEXT);
 
-        JScrollPane feedbackScroll = new JScrollPane(feedbackArea);
-        feedbackPanel.add(feedbackScroll, BorderLayout.CENTER);
+        feedbackPanel.add(new JScrollPane(feedbackArea), BorderLayout.CENTER);
+
 
 
         JButton submitButton = new JButton("Submit Rating");
-        submitButton.setBackground(new Color(35, 95, 170));
-        submitButton.setBackground(new Color(11, 94, 181));  // #0B5EB5
+        submitButton.setBackground(PRIMARY_BTN);
         submitButton.setForeground(Color.WHITE);
         submitButton.setFont(new Font("Arial", Font.BOLD, 14));
         submitButton.setFocusPainted(false);
@@ -107,67 +105,36 @@ public class RatingPanel extends JPanel {
         topPanel.add(feedbackPanel, BorderLayout.CENTER);
         add(topPanel, BorderLayout.NORTH);
 
-        // Previous ratings table
         String[] columns = {"Rating ID", "Class ID", "Instructor ID", "Score", "Feedback", "Rating Date"};
 
-        tableModel = new DefaultTableModel(columns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+        tableModel = new ReadOnlyTableModel(columns);
 
         table = new JTable(tableModel);
         table.setRowHeight(30);
         table.setAutoCreateRowSorter(true);
+        table.setBackground(WHITE_BG);
+        table.setForeground(MAIN_TEXT);
+        table.setSelectionBackground(new Color(214, 228, 247));
+        table.setSelectionForeground(MAIN_TEXT);
+        table.setGridColor(new Color(220,224,230));
+        table.getTableHeader().setBackground(TABLE_HEADER_BG);
+        table.getTableHeader().setForeground(MAIN_TEXT);
+        table.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
 
         add(new JScrollPane(table), BorderLayout.CENTER);
 
-        classBox.setBackground(Color.WHITE);
-        classBox.setBackground(MAIN_TEXT);
+        classBox.addActionListener(e -> updateInstructor());
+        submitButton.addActionListener(e -> submitRating());
+    }
 
-        scoreBox.setBackground(Color.WHITE);
-        scoreBox.setBackground(MAIN_TEXT);
+    private String findInstructorID(String classID) {
+        ClassInfo info = ClassInfo.find(classes, classID);
 
-        feedbackArea.setBackground(Color.WHITE);
-        feedbackArea.setForeground(MAIN_TEXT);
+        if (info == null) {
+            return null;
+        }
 
-
-        instructorLabel.setBackground(MAIN_TEXT);
-
-        submitButton.setBackground(PRIMARY_BTN);
-        submitButton.setForeground(Color.WHITE);
-        submitButton.setFocusPainted(false);
-        submitButton.setBorderPainted(false);
-
-        table.setBackground(WHITE_BG);
-        table.setForeground(MAIN_TEXT);
-        table.setSelectionForeground(new Color(214, 228, 247));
-        table.setSelectionForeground(MAIN_TEXT);
-        table.setGridColor(new Color(220, 224, 230));
-        table.setRowHeight(30);
-        table.getTableHeader().setBackground(TABLE_HEADER_BG);
-        table.getTableHeader().setForeground(MAIN_TEXT);
-        table.getTableHeader().setFont(new Font("Arial", Font.BOLD,14));
-
-
-
-
-        // Display the assigned instructor
-        classBox.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                updateInstructor();
-            }
-        });
-
-        // Submits the rating
-        submitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                submitRating();
-            }
-        });
+        return info.getInstructorID();
     }
 
     private void updateInstructor() {
@@ -180,7 +147,7 @@ public class RatingPanel extends JPanel {
         }
 
 
-        String instructorID = instructors.get(classID);
+        String instructorID = findInstructorID(classID);
 
         if (instructorID == null) {
             instructorLabel.setText("Instructor: Not Assigned");
@@ -200,7 +167,7 @@ public class RatingPanel extends JPanel {
 
         }
 
-        String instructorID = instructors.get(classID);
+        String instructorID = findInstructorID(classID);
 
         if (instructorID == null) {
             showWarning("No instructor assigned to this class.");
@@ -239,18 +206,13 @@ public class RatingPanel extends JPanel {
 
     public void reloadTable() throws IOException {
 
-        String previousSelection =
-                (String) classBox.getSelectedItem();
+        String previousSelection = (String) classBox.getSelectedItem();
 
         classBox.removeAllItems();
 
-        // Load the student's previous ratings first
-        List<InstructorRating> ratings =
-                ratingService.viewByStudent(student.getID());
+        List<InstructorRating> ratings = ratingService.viewByStudent(student.getID());
 
-        // Load the student's registrations
-        List<ClassRegistration> registrations =
-                registrationService.viewByStudent(student.getID());
+        List<ClassRegistration> registrations = registrationService.viewByStudent(student.getID());
 
         for (ClassRegistration registration : registrations) {
 
@@ -260,11 +222,10 @@ public class RatingPanel extends JPanel {
 
             String classID = registration.getClassID();
 
-            if (!instructors.containsKey(classID)) {
+            if (ClassInfo.find(classes, classID) == null) {
                 continue;
             }
 
-            // Check whether the student already rated this class
             boolean alreadyRated = false;
 
             for (InstructorRating rating : ratings) {
@@ -275,12 +236,10 @@ public class RatingPanel extends JPanel {
                 }
             }
 
-            // Do not show already-rated classes
             if (alreadyRated) {
                 continue;
             }
 
-            // Prevent duplicate class IDs in the dropdown
             boolean alreadyAdded = false;
 
             for (int i = 0; i < classBox.getItemCount(); i++) {
@@ -296,7 +255,6 @@ public class RatingPanel extends JPanel {
             }
         }
 
-        // Restore previous selection if still available
         if (previousSelection != null) {
 
             for (int i = 0; i < classBox.getItemCount(); i++) {
@@ -310,7 +268,6 @@ public class RatingPanel extends JPanel {
 
         updateInstructor();
 
-        // Refresh the rating history table
         tableModel.setRowCount(0);
 
         for (InstructorRating rating : ratings) {
