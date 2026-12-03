@@ -17,48 +17,43 @@ public class PaymentService {
 
     public PaymentService() {}
 
-    public void makePayment(String registrationID, String studentID, BigDecimal amount, String method) throws IOException, RegistrationException {
+    public void makePayment(String registrationID, String studentID, BigDecimal amount, String method) throws IOException,
+            RegistrationException {
         //Validate all the IDs and the payment method.
         Validator.checkID(registrationID, "Registration ID", "R");
         Validator.checkID(studentID, "Student ID", "S");
         Validator.checkAmount(amount, "Payment Amount");
         Validator.validateStatus(method, "Payment Method", "Card", "Cash", "Banking", "E-Wallet");
 
-        //With ClassRegistrationService we search for registrations by registrationID
+
         ClassRegistrationService registrationService = new ClassRegistrationService();
         ClassRegistration registration = registrationService.findRegistration(registrationID);
 
-        //Checking if a registration belongs to the student before payment
         if (!(registration.getStudentID().equals(studentID))) {
             throw new RegistrationException("Registration " + registrationID + " was not found for " + studentID + ".");
         }
 
-        //Checking if the registration is booked or not as well before payment
         if (!(registration.getStatus().equals("Booked"))) {
             throw new RegistrationException("Registration " + registrationID + " is not booked and cannot be paid.");
         }
 
-        //Load all the payments with private helper function loadAllPayments()
         List<Payment> payments = loadAllPayments();
 
-        //We will go through the payments and check if a registration has been paid, if yes throw exception
         for (Payment payment : payments) {
             if (payment.getRegistrationID().equals(registrationID) && payment.getStatus().equals("Paid")) {
                 throw new RegistrationException("Registration " + registrationID+ " has already been paid.");
             }
         }
 
-        //Now we just like bookClass method we load all the current paymentIDs
         List<String> paymentIDs = new ArrayList<>();
 
         for (Payment payment : payments) {
             paymentIDs.add(payment.getPaymentID());
         }
 
-        //We generate a new paymentID, store it in newPaymentID using the methods from Validator helper class
+
         String newPaymentID = Validator.generateID(paymentIDs, "P");
 
-        //Save the new payment that has been made
         Payment newPayment = new Payment(
                 newPaymentID,
                 registrationID,

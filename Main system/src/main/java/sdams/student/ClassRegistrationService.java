@@ -38,15 +38,12 @@ public class ClassRegistrationService {
 
         List<String> currentIDs = new ArrayList<>();
 
-        //First we are going to load all the loaded registrations to the new list currentIDs.
         for (ClassRegistration registration : loadedRegistrations) {
             currentIDs.add(registration.getRegistrationID());
         }
 
-        //Using the method generateID in the Validator helper class, this will generate a new registration ID
         String newRegistrationID = Validator.generateID(currentIDs, "R");
 
-        //Now we can create a new Class Registration after we have generated a registration ID
         LocalDate today = LocalDate.now();
         ClassRegistration newClass = new ClassRegistration(newRegistrationID, classID, today, "Booked", studentID);
 
@@ -85,7 +82,8 @@ public class ClassRegistrationService {
                 PaymentService paymentService = new PaymentService();
 
                 if (paymentService.hasMadePayment(registrationID)) {
-                    throw new RegistrationException("Registration " + registrationID + " has been paid already. Cannot cancel booking.");
+                    throw new RegistrationException("Registration " + registrationID + " has been paid already. " +
+                            "Cannot cancel booking.");
                 }
 
 

@@ -15,7 +15,6 @@ public abstract class User {
         this.password = password;
     }
 
-
     /*
     IMPORTANT VALIDATION RULES (can be changed please discuss with group):
     UserID --> required, role prefix + 3 digits, must be unique. (i.e. Student id --> S001)
@@ -68,7 +67,6 @@ public abstract class User {
         this.name = validateName(name);
     }
 
-
     /**
      * Sets the contact number
      * @param contact number of the user
@@ -77,7 +75,6 @@ public abstract class User {
         checkContact(contact);
         this.contactNum = contact;
     }
-
 
     /**
      * Verifies the password. Checks if the password is not null.
@@ -94,7 +91,6 @@ public abstract class User {
         return this.password.equals(password);
 
     }
-
 
     /**
      * Changes the password properly while verifying if the old password matches.
@@ -117,7 +113,6 @@ public abstract class User {
         return true;
 
     }
-
 
     /***
      * Checks the password input specifically for null values, empty values and proper length. Throws proper exceptions based on the outcome.
@@ -145,8 +140,6 @@ public abstract class User {
         }
 
     }
-
-
 
     /***
      * Checks any input for null values and if the input is blank or empty. Throws proper exception based on the checks.
@@ -184,7 +177,6 @@ public abstract class User {
         }
     }
 
-
     /**
      * Checks if the user id is in proper format.
      * @param ID user id to be verified
@@ -195,7 +187,6 @@ public abstract class User {
             throw new IllegalArgumentException("UserID must be one upper case letter followed by three digits.");
         }
     }
-
 
     /**
      * Checks if the name passed in is valid then restructures the name in proper format.

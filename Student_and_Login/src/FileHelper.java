@@ -3,8 +3,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FileHelper {
-
-
     /**
      * Helper class and method that loads all the objects into a list from a file
      * @param filename a file that has to be loaded to
@@ -18,16 +16,12 @@ public class FileHelper {
         if (expectedLength == 0 || expectedLength < 0) {
             throw new IllegalArgumentException("Expected field must be greater than 0");
         }
-
         File file = new File(filename);
         List<FileRecord> records = new ArrayList<>();
-
         if (!file.exists()) {
             return records;
         }
-
         int lineCount = 0;
-
         try (BufferedReader reader = new BufferedReader(new FileReader(file)))  {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -35,15 +29,12 @@ public class FileHelper {
                 if (line.isBlank()) {
                     continue;
                 }
-
                 String[] stringParts = line.split("\\|", -1);
 
                 if (stringParts.length != expectedLength) {
                     throw new IOException("Invalid record on line " + lineCount + ". Expected " + expectedLength + " fields, but found " + stringParts.length + ".");
                 }
-
                records.add(new FileRecord(lineCount, stringParts));
-
             }
         }
 

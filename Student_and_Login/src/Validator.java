@@ -11,7 +11,7 @@ public final class Validator {
     IMPORTANT HELPER CLASS
     Validator class is a helper class that will have all the useful methods and validation methods and checks
     so other classes that require it can access and use these methods instead of writing these as a private method
-    in other methods.
+    in other classes.
      */
 
     /***
