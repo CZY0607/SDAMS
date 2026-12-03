@@ -80,15 +80,24 @@ public class Instructor extends User {
             throw new IllegalArgumentException("Specialization cannot be empty.");
         }
         
-        boolean removed = specializations.removeIf(
-            s -> s.equalsIgnoreCase(spec.trim()));
+        String target = spec.trim();
+        boolean removed = false;
+        
+        for (int i = 0; i < specializations.size(); i++){
+            
+            if(specializations.get(i).equalsIgnoreCase(target)){
+                specializations.remove(i);
+                removed = true;
+                break;
+            }
+        }
         
         if(!removed){
-            throw new IllegalArgumentException("Speacialization not found.");
+            throw new IllegalArgumentException("Specialization not found.");
         }
     }
     
-    //UML: Method overriding
+    //Method overriding
     @Override
     public String getRole(){
         return Roles.INSTRUCTOR;
