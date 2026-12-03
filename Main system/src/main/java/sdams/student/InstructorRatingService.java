@@ -24,25 +24,20 @@ public class InstructorRatingService {
 
     private static final String RATINGS = "instructor_ratings.txt";
 
-    // Optional attendance verification
     private final BiPredicate<String, String> attendanceRecorded;
 
-    // Optional additional instructor verification
     private final BiPredicate<String, String> instructorTeachesClass;
 
-    // Default constructor used by StudentDashboard
     public InstructorRatingService() {
         this(null, null);
     }
 
-    // Constructor with attendance verification
     public InstructorRatingService(
             BiPredicate<String, String> attendanceRecorded) {
 
         this(attendanceRecorded, null);
     }
 
-    // Constructor with both verification functions
     public InstructorRatingService(
             BiPredicate<String, String> attendanceRecorded,
             BiPredicate<String, String> instructorTeachesClass) {
@@ -51,7 +46,6 @@ public class InstructorRatingService {
         this.instructorTeachesClass = instructorTeachesClass;
     }
 
-    // Add a new instructor rating
     public void addRating(
             String studentID,
             String classID,
@@ -60,18 +54,15 @@ public class InstructorRatingService {
             String feedback)
             throws IOException, RegistrationException {
 
-        // Validate IDs
         Validator.checkID(studentID, "Student ID", "S");
         Validator.checkID(classID, "Class ID", "C");
         Validator.checkID(instructorID, "Instructor ID", "I");
 
-        // Validate rating score and feedback
         Validator.checkRange(score, "Score", 1, 5);
 
         String cleanedFeedback =
                 Validator.checkFreeText(feedback, "Feedback");
 
-        // Step 1: Verify that the training class exists
         TrainingClassService trainingClassService =
                 new TrainingClassService();
 
@@ -83,20 +74,17 @@ public class InstructorRatingService {
                     "Training class " + classID + " does not exist.");
         }
 
-        // Step 2: Verify the correct instructor
         if (!trainingClass.getInstructorID().equals(instructorID)) {
             throw new RegistrationException(
                     "Instructor " + instructorID
                     + " does not teach class " + classID + ".");
         }
 
-        // Cannot rate a cancelled class
         if ("CANCELLED".equals(trainingClass.getStatus())) {
             throw new RegistrationException(
                     "Cannot rate a cancelled training class.");
         }
 
-        // Optional additional instructor verification
         if (instructorTeachesClass != null
                 && !instructorTeachesClass.test(
                         instructorID, classID)) {
@@ -106,7 +94,6 @@ public class InstructorRatingService {
                     + classID + ".");
         }
 
-        // Step 3: Verify the student's active booking
         ClassRegistrationService registrationService =
                 new ClassRegistrationService();
 
@@ -134,10 +121,8 @@ public class InstructorRatingService {
                     + classID + ".");
         }
 
-        // Step 4: Load existing instructor ratings
         List<InstructorRating> ratings = loadAllRatings();
 
-        // Step 5: Prevent duplicate ratings
         for (InstructorRating rating : ratings) {
 
             if (rating.getStudentID().equals(studentID)
@@ -150,7 +135,6 @@ public class InstructorRatingService {
             }
         }
 
-        // Step 6: Check attendance when a verifier is provided
         if (attendanceRecorded != null
                 && !attendanceRecorded.test(
                         studentID, classID)) {
@@ -160,18 +144,15 @@ public class InstructorRatingService {
                     + "rating this class.");
         }
 
-        // Step 7: Collect existing rating IDs
         List<String> ratingIDs = new ArrayList<>();
 
         for (InstructorRating rating : ratings) {
             ratingIDs.add(rating.getRatingID());
         }
 
-        // Step 8: Generate a new Rating ID
         String newRatingID =
                 Validator.generateID(ratingIDs, "T");
-
-        // Step 9: Create the rating
+        
         InstructorRating newRating =
                 new InstructorRating(
                         newRatingID,
@@ -189,7 +170,6 @@ public class InstructorRatingService {
         saveAllRatings(ratings);
     }
 
-    // Search ratings using optional filters
     public List<InstructorRating> searchRating(
             String instructorID,
             String studentID,
@@ -261,7 +241,6 @@ public class InstructorRatingService {
         return filteredRatings;
     }
 
-    // Calculate an instructor's average rating
     public Double getAverageScore(String instructorID)
             throws IOException {
 
@@ -292,7 +271,6 @@ public class InstructorRatingService {
         return (double) totalScore / ratingCount;
     }
 
-    // View ratings submitted by one student
     public List<InstructorRating> viewByStudent(
             String studentID) throws IOException {
 
@@ -317,7 +295,6 @@ public class InstructorRatingService {
         return studentRatings;
     }
 
-    // Load ratings from instructor_ratings.txt
     private List<InstructorRating> loadAllRatings()
             throws IOException {
 
@@ -361,7 +338,6 @@ public class InstructorRatingService {
         return ratings;
     }
 
-    // Save all instructor ratings
     private void saveAllRatings(
             List<InstructorRating> ratings)
             throws IOException {
@@ -387,10 +363,8 @@ public class InstructorRatingService {
             records.add(record);
         }
 
-        // Ensure the data folder exists
         Files.createDirectories(Path.of("data"));
 
-        // Save using the existing Student FileHelper
         FileHelper.saveAll(RATINGS, records);
     }
 }
