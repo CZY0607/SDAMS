@@ -107,54 +107,9 @@ public class BookClassesPanel extends JPanel {
         rescheduleButton.addActionListener(e -> rescheduleBooking());
         cancelButton.addActionListener(e -> cancelBooking());
 
-
-
-        bookButton.setBackground(new Color(11, 94, 181));
-        bookButton.setForeground(Color.WHITE);
-        bookButton.setFont(new Font("Arial", Font.BOLD, 14));
-        bookButton.setFocusPainted(false);
-        bookButton.setOpaque(true);
-        bookButton.setContentAreaFilled(true);
-        bookButton.setBorderPainted(false);
-
-        rescheduleButton.setBackground(new Color(232, 236, 243));
-        rescheduleButton.setForeground(new Color(16, 24, 40));
-        rescheduleButton.setFont(new Font("Arial", Font.BOLD, 14));
-        rescheduleButton.setFocusPainted(false);
-        rescheduleButton.setOpaque(true);
-        rescheduleButton.setContentAreaFilled(true);
-
-
-        cancelButton.setBackground(new Color(232, 236, 243));
-        cancelButton.setForeground(new Color(16, 24, 40));
-        cancelButton.setFont(new Font("Arial", Font.BOLD, 14));
-        cancelButton.setFocusPainted(false);
-        cancelButton.setOpaque(true);
-        cancelButton.setContentAreaFilled(true);
-
         bookButton.setEnabled(true);
         rescheduleButton.setEnabled(false);
         cancelButton.setEnabled(false);
-
-
-
-        buttonPanel.add(bookButton);
-        buttonPanel.add(rescheduleButton);
-        buttonPanel.add(cancelButton);
-
-        add(buttonPanel, BorderLayout.SOUTH);
-        cancelButton.setEnabled(false);
-        rescheduleButton.setEnabled(false);
-
-        table.setBackground(WHITE_BG);
-        table.setForeground(MAIN_TEXT);
-        table.setSelectionBackground(new Color(214, 228, 247));
-        table.setSelectionForeground(MAIN_TEXT);
-        table.setGridColor(new Color(220, 224, 230));
-        table.setRowHeight(30);
-        table.getTableHeader().setBackground(TABLE_HEADER_BG);
-        table.getTableHeader().setForeground(MAIN_TEXT);
-        table.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
 
         searchLabel.setForeground(MAIN_TEXT);
 
