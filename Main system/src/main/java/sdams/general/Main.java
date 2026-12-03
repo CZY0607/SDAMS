@@ -1,5 +1,6 @@
 package sdams.general;
 import sdams.administrator.AdministratorFrame;
+import sdams.attendanceofficer.AttendanceOfficerFrame;
 import sdams.manager.ManagerFrame;
 import sdams.manager.RegistrationReportReader;
 import sdams.manager.RevenueReportReader;
@@ -37,6 +38,7 @@ public class Main {
         });
         FRAMES.put(Roles.STUDENT, (app, user) -> new StudentDashboard(
                 (Student) user, () -> { app.authService.logout(); app.showLogin(); }));
+        FRAMES.put(Roles.ATTENDANCE_OFFICER, (app, user) -> new AttendanceOfficerFrame(app, user));
 
     }
 

@@ -1,5 +1,6 @@
 package sdams.general;
 import sdams.administrator.Administrator;
+import sdams.attendanceofficer.AttendanceOfficer;
 import sdams.manager.Manager;
 import sdams.student.Student;
 
@@ -285,8 +286,8 @@ public class UserService {
             case Roles.MANAGER:            return new Manager(id, name, contact, hash);
             case Roles.ADMINISTRATOR:      return new Administrator(id, name, contact, hash);
             case Roles.STUDENT: return new Student(id, name, contact, hash, "Active");
+            case Roles.ATTENDANCE_OFFICER: return new AttendanceOfficer(id, name, contact, hash);
             case Roles.INSTRUCTOR:
-            case Roles.ATTENDANCE_OFFICER:
             case Roles.FACILITIES_OFFICER: return new StaffAccount(role, id, name, contact, hash);
             default: throw new IllegalArgumentException("Unknown role: " + role);
         }
