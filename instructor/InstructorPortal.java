@@ -49,7 +49,8 @@ public class InstructorPortal extends javax.swing.JFrame {
         
         addWindowListener(new java.awt.event.WindowAdapter(){
             
-            public void windowActived(java.awt.event.WindowEvent e){
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent e){
                 refreshPortalStatistics();
             }
         });
