@@ -1,35 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sdams.facilities;
 
-/**
- *
- * @author User
- */
+
 public class Equipment {
     
-    private String equipmentID;
+    private final String equipmentID;
     private String equipmentName;
     private String category;
     private int quantity;
     private String remark;
     
-    public Equipment(String ID, String Name, String category, int qty, String remark){
-        equipmentID = ID;
-        equipmentName = Name;
-        this.category = category;
-        quantity = qty;
+    public Equipment(String equipmentID, String Name, String category, int qty, String remark){
+        
+        //validate ID first
+        this.equipmentID = Facilities_Validation.valid_ID(equipmentID);
+        
+        equipmentName = Facilities_Validation.valid_string(Name,"EquipmentName");
+        this.category = Facilities_Validation.valid_string(category,"Category");
+        quantity = Facilities_Validation.valid_int(qty,"Quantity");
         this.remark = remark;
     }
     
     public void updateEquipmentName(String name){
-        equipmentName = name;
+        equipmentName = Facilities_Validation.valid_string(category,"Category");
     }
     
     public void updateQuantity(int qty){
-        quantity = qty;
+        quantity = Facilities_Validation.valid_int(qty,"Quantity");
     }
     public void updateRemark(String remark){
         this.remark = remark;
@@ -49,5 +45,17 @@ public class Equipment {
     
     public String getEquipmentName(){
         return equipmentName;
+    }
+    
+    public String getCategory(){
+        return category;
+    }
+    
+    public int getQty(){
+        return quantity;
+    }
+    
+    public String getRemark(){
+        return remark;
     }
 }

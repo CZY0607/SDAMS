@@ -1,5 +1,4 @@
 package sdams.general;
-import sdams.student.Student;
 
 public abstract class User {
 
@@ -34,7 +33,7 @@ public abstract class User {
      * Abstract method to retrieve the role of the user.
      * @return the role of the user in other classes.
      */
-    abstract public String getRole();
+    public abstract String getRole();
 
     /**
      * Retrieves the user ID

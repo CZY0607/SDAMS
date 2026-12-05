@@ -18,6 +18,8 @@ public class FacilitiesOfficer extends User{
     public FacilitiesOfficer(String userID, String name, String contactNum, String passwordHash) {
         super(userID, name, contactNum, passwordHash);
     }
+    
+    //User.java mention abstract getRole already
     @Override
     public String getRole(){
         return Roles.FACILITIES_OFFICER;

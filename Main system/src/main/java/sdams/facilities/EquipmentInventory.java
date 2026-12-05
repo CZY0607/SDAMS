@@ -1,20 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package sdams.facilities;
 
-/**
- *
- * @author User
- */
-
+import sdams.instructor.FacilityProblemService;
+import sdams.instructor.FacilityProblem;
 import java.util.ArrayList;
 import java.util.List;
 
 public class EquipmentInventory {
     
-    private ArrayList<Equipment> EquipmentList = new ArrayList<Equipment>();
+    private static final int FIELDS = 5;
+    private final FileStore equipmentFile = new FileStore("equipment.txt");
+    
+    private final ArrayList<Equipment> EquipmentList = new ArrayList<Equipment>();
     
     public void addEquipment(Equipment equipment_input){
         EquipmentList.add(equipment_input);
@@ -124,6 +121,17 @@ public class EquipmentInventory {
         }
 
         return report;
+    }
+    
+    public String generateID(){
+        int max = 0;
+        for (Equipment e : EquipmentList){
+            int num = Integer.parseInt(e.getEquipmentID().substring(1));
+            if (num > max){
+                max = num;
+            }
+        }
+        return String.format("E%03d", max+1);
     }
     
 }

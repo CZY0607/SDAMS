@@ -2,7 +2,7 @@ package sdams.student;
 import sdams.general.Roles;
 import sdams.general.User;
 
-public class Student extends User {
+public  class Student extends User {
 
     private String enrollmentStatus;
 
