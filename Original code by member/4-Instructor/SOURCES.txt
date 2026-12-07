@@ -1,0 +1,32 @@
+Member 4 - Instructor (wenkang430 / Cheong Wen Kang)
+Owner classes: Instructor, TrainingClass, TrainingClassService, FacilityProblem, FacilityProblemService, InstructorFrame (+ InstructorPortal, .form files)
+Refreshed 2026-12-06 23:03 MYT from the local folder, as Zhi Ying asked (t24u).
+
+All files are byte-for-byte copies (no edits).
+
+FILE (size bytes, sha1 first 10)  <-  SOURCE
+  FacilityProblem.java (2940 B, 78327ce054)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\FacilityProblem.java (local folder, Zhi Ying says latest)
+  FacilityProblemService.java (7454 B, 36a5eae534)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\FacilityProblemService.java (local folder, Zhi Ying says latest)
+  Instructor.java (3251 B, 746ee2148c)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\Instructor.java (local folder, Zhi Ying says latest)
+  InstructorFrame.form (60377 B, 73277267ca)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\InstructorFrame.form (local folder, Zhi Ying says latest)
+  InstructorFrame.java (73392 B, e394e8f1ff)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\InstructorFrame.java (local folder, Zhi Ying says latest)
+  InstructorPortal.form (35749 B, 60efaf2586)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\InstructorPortal.form (local folder, Zhi Ying says latest)
+  InstructorPortal.java (34811 B, e341a1c44d)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\InstructorPortal.java (local folder, Zhi Ying says latest)
+  TrainingClass.java (5264 B, a3efc1d3ca)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\TrainingClass.java (local folder, Zhi Ying says latest)
+  TrainingClassService.java (12607 B, 5ff817080c)  <-  D:\Downloads\Java\Assignment\SDAMS\instructor\TrainingClassService.java (local folder, Zhi Ying says latest)
+  _reference/first-handover-f66452b/FacilityProblem.java (2940 B, 78327ce054)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/FacilityProblem.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/FacilityProblemService.java (7454 B, 36a5eae534)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/FacilityProblemService.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/Instructor.java (3014 B, 414931bc49)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/Instructor.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/InstructorFrame.form (59398 B, fe31960ebe)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/InstructorFrame.form (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/InstructorFrame.java (71795 B, 7c96db9afe)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/InstructorFrame.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/InstructorPortal.form (35099 B, 6d0648e215)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/InstructorPortal.form (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/InstructorPortal.java (34131 B, 7ef4bedfa0)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/InstructorPortal.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/TrainingClass.java (5264 B, a3efc1d3ca)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/TrainingClass.java (first upload, = instructor.zip)
+  _reference/first-handover-f66452b/TrainingClassService.java (10754 B, 4a20c72d82)  <-  https://github.com/CZY0607/SDAMS commit f66452b path instructor/TrainingClassService.java (first upload, = instructor.zip)
+
+NOTES
+- Main files = local folder D:\Downloads\Java\Assignment\SDAMS\instructor (copied as-is, Windows CRLF line endings).
+- Checked against GitHub on 2026-12-06: origin/main is still f558b44; the instructor's newest commits are 468f31d + 0fb6ffd (2026-12-04 19:11, InstructorPortal windowActivated fix).
+  The local folder has the SAME content as repo HEAD instructor/ for all 9 files; only line endings differ on InstructorFrame.java/.form and InstructorPortal.java/.form (CRLF locally vs LF in git). No newer instructor commit exists on any branch.
+- _reference/first-handover-f66452b/ = his first upload (2026-12-02), byte-identical to instructor.zip.
+- All files have "package sdams.instructor;" and import sdams.general.FileStore / Roles / User (Main-system classes that no longer exist after the rebuild).

@@ -1,15 +1,15 @@
 package sdams.student;
-import sdams.general.Roles;
-import sdams.general.User;
 
-public  class Student extends User {
+public class Student extends User {
 
     private String enrollmentStatus;
 
-    public Student(String userID, String name, String contactNumber, String passwordHash, String enrollmentStatus) {
-        super(userID, name, contactNumber, passwordHash);
+    public Student(String userID, String name, String contactNumber, String password, String enrollmentStatus) {
+        super(userID, name, contactNumber, password);
         Validator.checkID(userID, "Student ID", "S");
-        updateEnrollmentStatus(enrollmentStatus);
+        Validator.validateStatus(enrollmentStatus, "Enrollment Status", new String[] {"Active", "Inactive"});
+        this.enrollmentStatus = enrollmentStatus;
+
     }
 
     public String getEnrollmentStatus() {
@@ -17,14 +17,23 @@ public  class Student extends User {
     }
 
     public void updateEnrollmentStatus(String enrollmentStatus) {
-        Validator.checkInput(enrollmentStatus, "Enrollment Status");
-        Validator.validateStatus(enrollmentStatus, "Enrollment Status", "Active", "Inactive");
+        Validator.validateStatus(enrollmentStatus, "Enrollment Status", new String[] {"Active", "Inactive"});
         this.enrollmentStatus = enrollmentStatus;
     }
 
 
     @Override
     public String getRole() {
-        return Roles.STUDENT;
+        return "Student";
     }
+
+
+
+
+
+
+
+
+
+
 }

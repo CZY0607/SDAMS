@@ -10,8 +10,7 @@ package sdams.facilities;
  * @author User
  */
 
-import sdams.general.User;
-import sdams.general.Roles;
+import sdams.student.User;
 
 public class FacilitiesOfficer extends User{
     
@@ -22,6 +21,6 @@ public class FacilitiesOfficer extends User{
     //User.java mention abstract getRole already
     @Override
     public String getRole(){
-        return Roles.FACILITIES_OFFICER;
+        return "Facilities Officer";
     }
 }

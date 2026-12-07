@@ -1,491 +1,574 @@
 package sdams.manager;
-import sdams.administrator.Administrator;
-import sdams.general.AuthenticationService;
-import sdams.general.Main;
-import sdams.general.PasswordUtil;
-import sdams.general.Roles;
-import sdams.general.User;
-import sdams.general.UserService;
-import sdams.general.ValidationUtil;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.math.BigDecimal;
+import sdams.administrator.Administrator;
+import sdams.administrator.UserService;
+import sdams.login.AuthenticationService;
+import sdams.login.LoginFrame;
+import sdams.student.ClassRegistration;
+import sdams.student.ClassRegistrationService;
+import sdams.student.Payment;
+import sdams.student.PaymentService;
+import sdams.student.User;
+import java.awt.*;
+import javax.swing.*;
+import java.io.IOException;
 import java.time.LocalDate;
-import java.time.Month;
-import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.DefaultTableModel;
 
-/**
- * Class diagram: ManagerFrame - the Manager's main window.
- * Three tabs, each shown only if AuthenticationService.hasAccess() allows it:
- *   Administrators (Add, View, Search, Update, Delete) | Staff report | Revenue report
- */
 public class ManagerFrame extends JFrame {
-    private static final Color ERROR_RED = new Color(168, 50, 45);
 
-    private final Main app;
-    private final User manager;
-    private final UserService userService;
-    private final RevenueReportReader paymentService;
-    private final RegistrationReportReader registrationService;
+    private User manager;
+    private AuthenticationService auth;
+    private UserService userService;
+    private PaymentService paymentService;
+    private ClassRegistrationService registrationService;
 
-    private final JLabel statusLabel = new JLabel(" ");
+    private JLabel lblWelcome;
+    private JButton btnLogout;
+    private JButton btnAdministrators;
+    private JButton btnStaffReport;
+    private JButton btnRevenueReport;
+    private JPanel contentPanel;
 
-    public ManagerFrame(Main app, User manager) {
-        super("SDAMS - Manager");
-        this.app = app;
+    private JPanel adminPanel;
+    private JTextField txtAdminId;
+    private JTextField txtAdminName;
+    private JTextField txtAdminContact;
+    private JPasswordField txtAdminPassword;
+    private JTextField txtSearch;
+    private JCheckBox chkConfirmDelete;
+    private JTextArea areaAdmins;
+
+    private JPanel staffPanel;
+    private JRadioButton[] radioRoles;
+    private String[] radioRoleValues;
+    private JTextField txtStaffName;
+    private JTextArea areaStaff;
+
+    private JPanel revenuePanel;
+    private JTextField txtYear;
+    private JTextField txtMonth;
+    private JTextArea areaRevenue;
+
+    public ManagerFrame(User manager, AuthenticationService auth) {
         this.manager = manager;
-        this.userService = app.getUserService();
-        this.paymentService = app.getRevenueReportReader();
-        this.registrationService = app.getRegistrationService();
-        buildScreen();
-    }
+        this.auth = auth;
+        this.userService = auth.getUserService();   // use the same UserService as the login
+        this.paymentService = new PaymentService();
+        this.registrationService = new ClassRegistrationService();
+        this.setLayout(null);
 
-    private void buildScreen() {
-        AuthenticationService auth = app.getAuthenticationService();
+        setTitle("SDAMS - Manager");
+        setSize(920, 660);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel header = new JPanel(new BorderLayout());
-        header.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
-        JLabel title = new JLabel("SDAMS  Manager");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
-        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        right.setOpaque(false);
-        right.add(new JLabel(manager.getName() + " (" + manager.getID() + ")"));
-        JButton logout = new JButton("Log out");
-        logout.addActionListener(e -> app.logout(this));
-        right.add(logout);
-        header.add(title, BorderLayout.WEST);
-        header.add(right, BorderLayout.EAST);
+        lblWelcome = new JLabel("Welcome, " + manager.getName() + " (" + manager.getID() + ")");
+        lblWelcome.setBounds(15, 10, 600, 30);
+        this.add(lblWelcome);
 
-        JTabbedPane tabs = new JTabbedPane();
+        btnLogout = new JButton("Log out");
+        btnLogout.setBounds(790, 10, 100, 30);
+        btnLogout.addActionListener(e -> {
+            logout();
+        });
+        this.add(btnLogout);
+
+        contentPanel = new JPanel(null);
+        contentPanel.setBounds(210, 55, 690, 560);
+        this.add(contentPanel);
+
+        buildAdminPanel();
+        buildStaffPanel();
+        buildRevenuePanel();
+
+        int menuY = 60;
         if (auth.hasAccess(manager, "MANAGE_ADMINISTRATORS")) {
-            tabs.addTab("Administrators", new AdministratorsPanel());
+            btnAdministrators = new JButton("Manage Administrators");
+            btnAdministrators.setBounds(15, menuY, 185, 35);
+            btnAdministrators.addActionListener(e -> {
+                showPanel(adminPanel);
+            });
+            this.add(btnAdministrators);
+            menuY += 45;
         }
         if (auth.hasAccess(manager, "STAFF_REPORT")) {
-            tabs.addTab("Staff report", new StaffReportPanel());
+            btnStaffReport = new JButton("Staff Report");
+            btnStaffReport.setBounds(15, menuY, 185, 35);
+            btnStaffReport.addActionListener(e -> {
+                showPanel(staffPanel);
+            });
+            this.add(btnStaffReport);
+            menuY += 45;
         }
         if (auth.hasAccess(manager, "REVENUE_REPORT")) {
-            tabs.addTab("Revenue report", new RevenueReportPanel());
+            btnRevenueReport = new JButton("Revenue Report");
+            btnRevenueReport.setBounds(15, menuY, 185, 35);
+            btnRevenueReport.addActionListener(e -> {
+                showPanel(revenuePanel);
+            });
+            this.add(btnRevenueReport);
         }
-        tabs.addChangeListener(e -> say("", false));
 
-        statusLabel.setBorder(BorderFactory.createEmptyBorder(4, 12, 6, 12));
+        if (auth.hasAccess(manager, "MANAGE_ADMINISTRATORS")) {
+            showPanel(adminPanel);
+            showAllAdministrators();
+        }
 
-        getContentPane().setLayout(new BorderLayout());
-        getContentPane().add(header, BorderLayout.NORTH);
-        getContentPane().add(tabs, BorderLayout.CENTER);
-        getContentPane().add(statusLabel, BorderLayout.SOUTH);
-
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(860, 600);
-        setMinimumSize(new Dimension(700, 480));
-        setLocationRelativeTo(null);
+        setVisible(true);
     }
 
-    private void say(String message, boolean isError) {
-        statusLabel.setText(message.isEmpty() ? " " : message);
-        statusLabel.setForeground(isError ? ERROR_RED : new Color(31, 78, 95));
+    private void showPanel(JPanel panel) {
+        contentPanel.removeAll();
+        panel.setBounds(0, 0, 690, 560);
+        contentPanel.add(panel);
+        contentPanel.revalidate();
+        contentPanel.repaint();
     }
 
-    // ---- small helpers shared by the three tabs ------------------------------------------------
-    private static DefaultTableModel readOnlyModel(String... columns) {
-        return new DefaultTableModel(columns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+    private void logout() {
+        auth.logout();
+        dispose();
+        new LoginFrame(auth).setVisible(true);
     }
 
-    private static JTable makeTable(DefaultTableModel model) {
-        JTable table = new JTable(model);
-        table.setRowHeight(26);
-        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.getTableHeader().setReorderingAllowed(false);
-        table.getTableHeader().setFont(table.getTableHeader().getFont().deriveFont(Font.BOLD));
-        return table;
+    private void showMessage(String message) {
+        JOptionPane.showMessageDialog(this, message, "SDAMS", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private static void onTextChange(JTextField field, Runnable action) {
-        field.getDocument().addDocumentListener(new DocumentListener() {
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                action.run();
-            }
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Please check", JOptionPane.ERROR_MESSAGE);
+    }
 
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                action.run();
-            }
+    private JTextArea createOutputArea() {
+        JTextArea area = new JTextArea();
+        area.setEditable(false);
+        area.setFont(new Font("Monospaced", Font.PLAIN, 13));
+        return area;
+    }
 
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                action.run();
-            }
+    private void buildAdminPanel() {
+        adminPanel = new JPanel(null);
+
+        JLabel lblId = new JLabel("User ID");
+        JLabel lblName = new JLabel("Full name");
+        JLabel lblContact = new JLabel("Contact no.");
+        JLabel lblPassword = new JLabel("Password");
+        JLabel lblHint = new JLabel("To change an administrator: type the ID, press Load, edit, then press Update. A blank password keeps the old one.");
+        JLabel lblSearch = new JLabel("Search");
+
+        txtAdminId = new JTextField(10);
+        txtAdminName = new JTextField(20);
+        txtAdminContact = new JTextField(15);
+        txtAdminPassword = new JPasswordField(15);
+        txtSearch = new JTextField(20);
+        chkConfirmDelete = new JCheckBox("Tick to confirm delete");
+
+        JButton btnAdd = new JButton("Add");
+        JButton btnLoad = new JButton("Load");
+        JButton btnUpdate = new JButton("Update");
+        JButton btnDelete = new JButton("Delete");
+        JButton btnClear = new JButton("Clear");
+        JButton btnSearch = new JButton("Search");
+        JButton btnViewAll = new JButton("View all");
+
+        areaAdmins = createOutputArea();
+        JScrollPane scroll = new JScrollPane(areaAdmins);
+
+        lblId.setBounds(10, 10, 90, 25);
+        txtAdminId.setBounds(105, 10, 150, 25);
+        lblName.setBounds(280, 10, 80, 25);
+        txtAdminName.setBounds(365, 10, 250, 25);
+        lblContact.setBounds(10, 45, 90, 25);
+        txtAdminContact.setBounds(105, 45, 150, 25);
+        lblPassword.setBounds(280, 45, 80, 25);
+        txtAdminPassword.setBounds(365, 45, 250, 25);
+
+        btnAdd.setBounds(10, 85, 80, 30);
+        btnLoad.setBounds(100, 85, 80, 30);
+        btnUpdate.setBounds(190, 85, 90, 30);
+        btnDelete.setBounds(290, 85, 80, 30);
+        btnClear.setBounds(380, 85, 80, 30);
+        chkConfirmDelete.setBounds(475, 85, 200, 30);
+
+        lblHint.setBounds(10, 120, 670, 25);
+
+        lblSearch.setBounds(10, 155, 90, 25);
+        txtSearch.setBounds(105, 155, 220, 25);
+        btnSearch.setBounds(335, 152, 90, 30);
+        btnViewAll.setBounds(435, 152, 100, 30);
+
+        scroll.setBounds(10, 195, 665, 350);
+
+        adminPanel.add(lblId);
+        adminPanel.add(txtAdminId);
+        adminPanel.add(lblName);
+        adminPanel.add(txtAdminName);
+        adminPanel.add(lblContact);
+        adminPanel.add(txtAdminContact);
+        adminPanel.add(lblPassword);
+        adminPanel.add(txtAdminPassword);
+        adminPanel.add(btnAdd);
+        adminPanel.add(btnLoad);
+        adminPanel.add(btnUpdate);
+        adminPanel.add(btnDelete);
+        adminPanel.add(btnClear);
+        adminPanel.add(chkConfirmDelete);
+        adminPanel.add(lblHint);
+        adminPanel.add(lblSearch);
+        adminPanel.add(txtSearch);
+        adminPanel.add(btnSearch);
+        adminPanel.add(btnViewAll);
+        adminPanel.add(scroll);
+
+        btnAdd.addActionListener(e -> {
+            addAdministrator();
+        });
+        btnLoad.addActionListener(e -> {
+            loadAdministrator();
+        });
+        btnUpdate.addActionListener(e -> {
+            updateAdministrator();
+        });
+        btnDelete.addActionListener(e -> {
+            deleteAdministrator();
+        });
+        btnClear.addActionListener(e -> {
+            clearAdminForm();
+        });
+        btnSearch.addActionListener(e -> {
+            searchAdministrators();
+        });
+        btnViewAll.addActionListener(e -> {
+            showAllAdministrators();
         });
     }
 
-    // ============================================================================================
-    // Tab 1: manage administrators
-    // ============================================================================================
-    private class AdministratorsPanel extends JPanel {
-        private final JTextField searchField = new JTextField(22);
-        private final DefaultTableModel model = readOnlyModel("ID", "Name", "Contact number");
-        private final JTable table = makeTable(model);
-        private final List<User> shown = new ArrayList<>(); // same order as the table rows
+    private void clearAdminForm() {
+        txtAdminId.setText("");
+        txtAdminName.setText("");
+        txtAdminContact.setText("");
+        txtAdminPassword.setText("");
+        chkConfirmDelete.setSelected(false);
+    }
 
-        AdministratorsPanel() {
-            super(new BorderLayout(0, 8));
-            setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-
-            JPanel top = new JPanel(new BorderLayout());
-            JPanel searchRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-            JLabel searchLabel = new JLabel("Search");
-            searchLabel.setLabelFor(searchField);
-            searchField.setToolTipText("Search by ID, name or contact number");
-            searchRow.add(searchLabel);
-            searchRow.add(searchField);
-            JButton add = new JButton("Add administrator");
-            add.addActionListener(e -> openForm(null));
-            top.add(searchRow, BorderLayout.WEST);
-            top.add(add, BorderLayout.EAST);
-
-            JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-            JButton edit = new JButton("Edit selected");
-            edit.addActionListener(e -> editSelected());
-            JButton delete = new JButton("Delete selected");
-            delete.addActionListener(e -> deleteSelected());
-            bottom.add(edit);
-            bottom.add(delete);
-
-            table.addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-                    if (e.getClickCount() == 2) {
-                        editSelected();
-                    }
-                }
-            });
-            onTextChange(searchField, this::reload);
-
-            add(top, BorderLayout.NORTH);
-            add(new JScrollPane(table), BorderLayout.CENTER);
-            add(bottom, BorderLayout.SOUTH);
-            reload();
+    private User findAdministrator(String id) {
+        User user = userService.findById(id.trim());
+        if (user == null || !user.getRole().equals("Administrator")) {
+            return null;
         }
+        return user;
+    }
 
-        private void reload() {
-            model.setRowCount(0);
-            shown.clear();
-            for (User u : userService.searchUser(searchField.getText())) {
-                if (Roles.ADMINISTRATOR.equals(u.getRole())) {
-                    shown.add(u);
-                    model.addRow(new Object[] {u.getID(), u.getName(), u.getContact()});
-                }
-            }
+    private void addAdministrator() {
+        if (userService.findById(txtAdminId.getText().trim()) != null) {
+            showError("That ID is already used.");
+            return;
         }
-
-        private User selectedAdministrator() {
-            int row = table.getSelectedRow();
-            if (row < 0) {
-                JOptionPane.showMessageDialog(this, "Select an administrator in the table first.",
-                        "Nothing selected", JOptionPane.INFORMATION_MESSAGE);
-                return null;
-            }
-            return shown.get(row);
-        }
-
-        private void editSelected() {
-            User selected = selectedAdministrator();
-            if (selected != null) {
-                openForm(selected);
-            }
-        }
-
-        private void deleteSelected() {
-            User selected = selectedAdministrator();
-            if (selected == null) {
-                return;
-            }
-            int answer = JOptionPane.showConfirmDialog(this,
-                    "Delete administrator " + selected.getName() + " (" + selected.getID() + ")?\nThis cannot be undone.",
-                    "Delete administrator", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-            if (answer != JOptionPane.YES_OPTION) {
-                return;
-            }
-            try {
-                userService.deleteUser(selected.getID());
-                say("Deleted " + selected.getName() + ".", false);
-                reload();
-            } catch (IllegalArgumentException | IllegalStateException ex) {
-                say(ex.getMessage(), true);
-            }
-        }
-
-        /** Add form when existing is null, otherwise the edit form. Re-opens with the typed values if the input is invalid. */
-        private void openForm(User existing) {
-            JTextField idField = new JTextField(existing == null ? "" : existing.getID(), 20);
-            idField.setEnabled(existing == null);
-            idField.setToolTipText(existing == null ? "Leave blank to generate the next ID" : "The ID cannot be changed");
-            JTextField nameField = new JTextField(existing == null ? "" : existing.getName(), 20);
-            JTextField contactField = new JTextField(existing == null ? "" : existing.getContact(), 20);
-            JPasswordField passwordField = new JPasswordField(20);
-
-            JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
-            form.add(new JLabel(existing == null ? "User ID (blank = auto)" : "User ID"));
-            form.add(idField);
-            form.add(new JLabel("Full name"));
-            form.add(nameField);
-            form.add(new JLabel("Contact number"));
-            form.add(contactField);
-            form.add(new JLabel(existing == null ? "Password" : "New password (blank = keep)"));
-            form.add(passwordField);
-
-            String title = existing == null ? "Add administrator" : "Edit administrator";
-            while (true) {
-                int answer = JOptionPane.showConfirmDialog(this, form, title,
-                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-                if (answer != JOptionPane.OK_OPTION) {
-                    return;
-                }
-                try {
-                    String password = new String(passwordField.getPassword());
-                    if (existing == null) {
-                        String id = idField.getText().trim().isEmpty()
-                                ? userService.generateId(Roles.ADMINISTRATOR) : idField.getText().trim();
-                        ValidationUtil.requirePassword(password);
-                        userService.addUser(new Administrator(id, nameField.getText(), contactField.getText(), PasswordUtil.hash(password)));
-                        say("Added " + nameField.getText().trim() + " (" + id + ").", false);
-                    } else {
-                        String name = ValidationUtil.requireName(nameField.getText());
-                        String contact = ValidationUtil.requireContact(contactField.getText());
-                        if (!password.isEmpty()) existing.resetPassword(password);
-                        existing.setName(name);
-                        existing.setContact(contact);
-                        userService.updateUser(existing);
-                        say("Saved changes to " + nameField.getText().trim() + ".", false);
-                    }
-                    reload();
-                    return;
-                } catch (IllegalArgumentException | IllegalStateException ex) {
-                    JOptionPane.showMessageDialog(this, ex.getMessage(), "Please check the form", JOptionPane.WARNING_MESSAGE);
-                }
-            }
+        try {
+            Administrator admin = new Administrator(txtAdminId.getText().trim(), txtAdminName.getText().trim(),
+                    txtAdminContact.getText().trim(), new String(txtAdminPassword.getPassword()));
+            userService.addUser(admin);
+            showMessage("Administrator " + admin.getID() + " was added.");
+            clearAdminForm();
+            showAllAdministrators();
+        } catch (IllegalArgumentException e) {
+            showError(e.getMessage());
+        } catch (IOException e) {
+            showError("File error: " + e.getMessage());
         }
     }
 
-    // ============================================================================================
-    // Tab 2: staff report
-    // ============================================================================================
-    private class StaffReportPanel extends JPanel {
-        private final List<String> roleValues = new ArrayList<>(); // "" = all roles; same order as the combo box
-        private final JComboBox<String> roleBox = new JComboBox<>();
-        private final JTextField nameField = new JTextField(18);
-        private final DefaultTableModel model = readOnlyModel("ID", "Name", "Role", "Contact number");
-        private final JLabel totalLabel = new JLabel(" ");
-        private final JLabel breakdownLabel = new JLabel(" ");
-
-        StaffReportPanel() {
-            super(new BorderLayout(0, 8));
-            setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-
-            roleValues.add("");
-            roleBox.addItem("All roles");
-            for (String role : Roles.ALL_STAFF) {
-                roleValues.add(role);
-                roleBox.addItem(Roles.display(role));
-            }
-
-            JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-            JLabel roleLabel = new JLabel("Role");
-            roleLabel.setLabelFor(roleBox);
-            JLabel nameLabel = new JLabel("Name");
-            nameLabel.setLabelFor(nameField);
-            filters.add(roleLabel);
-            filters.add(roleBox);
-            filters.add(nameLabel);
-            filters.add(nameField);
-
-            totalLabel.setFont(totalLabel.getFont().deriveFont(Font.BOLD, 16f));
-            JPanel totals = new JPanel(new GridLayout(2, 1));
-            totals.add(totalLabel);
-            totals.add(breakdownLabel);
-
-            JPanel top = new JPanel(new BorderLayout(0, 8));
-            top.add(filters, BorderLayout.NORTH);
-            top.add(totals, BorderLayout.SOUTH);
-
-            roleBox.addActionListener(e -> reload());
-            onTextChange(nameField, this::reload);
-
-            add(top, BorderLayout.NORTH);
-            add(new JScrollPane(makeTable(model)), BorderLayout.CENTER);
-            reload();
+    private void loadAdministrator() {
+        User admin = findAdministrator(txtAdminId.getText());
+        if (admin == null) {
+            showError("No administrator has that ID.");
+            return;
         }
+        txtAdminId.setText(admin.getID());
+        txtAdminName.setText(admin.getName());
+        txtAdminContact.setText(admin.getContact());
+        txtAdminPassword.setText("");
+    }
 
-        private void reload() {
-            String role = roleValues.get(Math.max(0, roleBox.getSelectedIndex()));
-            List<User> staff = userService.searchUser("", role).stream().filter(u -> Roles.ALL_STAFF.contains(u.getRole()))
-                    .filter(u -> u.getName().toLowerCase(java.util.Locale.ROOT).contains(nameField.getText().trim().toLowerCase(java.util.Locale.ROOT)))
-                    .collect(java.util.stream.Collectors.toList());
-            model.setRowCount(0);
-            for (User u : staff) {
-                model.addRow(new Object[] {u.getID(), u.getName(), Roles.display(u.getRole()), u.getContact()});
-            }
-            totalLabel.setText("Total staff shown: " + staff.size());
-
-            StringBuilder sb = new StringBuilder();
-            Map<String, Integer> totals = new java.util.LinkedHashMap<>();
-            for (String staffRole : Roles.ALL_STAFF) totals.put(staffRole, 0);
-            for (User u : staff) totals.merge(u.getRole(), 1, Integer::sum);
-            for (Map.Entry<String, Integer> e : totals.entrySet()) {
-                if (e.getValue() > 0) {
-                    sb.append(sb.length() > 0 ? ",  " : "").append(Roles.display(e.getKey())).append(" ").append(e.getValue());
-                }
-            }
-            breakdownLabel.setText(sb.length() == 0 ? "No staff match these filters." : sb.toString());
+    private void updateAdministrator() {
+        User existing = findAdministrator(txtAdminId.getText());
+        if (existing == null) {
+            showError("No administrator has that ID.");
+            return;
+        }
+        String password = new String(txtAdminPassword.getPassword());
+        if (password.length() == 0) {
+            password = existing.getPassword();
+        }
+        try {
+            Administrator updated = new Administrator(existing.getID(), txtAdminName.getText().trim(),
+                    txtAdminContact.getText().trim(), password);
+            userService.updateUser(updated);
+            showMessage("Administrator " + updated.getID() + " was updated.");
+            clearAdminForm();
+            showAllAdministrators();
+        } catch (IllegalArgumentException e) {
+            showError(e.getMessage());
+        } catch (IOException e) {
+            showError("File error: " + e.getMessage());
         }
     }
 
-    // ============================================================================================
-    // Tab 3: revenue report (monthly / yearly revenue and registration counts)
-    // ============================================================================================
-    private class RevenueReportPanel extends JPanel {
-        private final JSpinner yearSpinner =
-                new JSpinner(new SpinnerNumberModel(LocalDate.now().getYear(), 2000, 2100, 1));
-        private final JComboBox<String> monthBox = new JComboBox<>();
-        private final DefaultTableModel model =
-                readOnlyModel("Month", "Revenue", "Payments", "Registrations", "Cancelled");
-        private final JTable table = makeTable(model);
-        private final JLabel headline = new JLabel(" ");
-        private final JLabel detail = new JLabel(" ");
+    private void deleteAdministrator() {
+        User existing = findAdministrator(txtAdminId.getText());
+        if (existing == null) {
+            showError("No administrator has that ID.");
+            return;
+        }
+        if (!chkConfirmDelete.isSelected()) {
+            showError("Tick \"Tick to confirm delete\" first, then press Delete.");
+            return;
+        }
+        try {
+            userService.deleteUser(existing.getID());
+            showMessage("Administrator " + existing.getID() + " was deleted.");
+            clearAdminForm();
+            showAllAdministrators();
+        } catch (IllegalArgumentException e) {
+            showError(e.getMessage());
+        } catch (IOException e) {
+            showError("File error: " + e.getMessage());
+        }
+    }
 
-        RevenueReportPanel() {
-            super(new BorderLayout(0, 8));
-            setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+    private void showAllAdministrators() {
+        showAdministratorList(userService.viewUsersByRole("Administrator"), "All administrators");
+    }
 
-            yearSpinner.setEditor(new JSpinner.NumberEditor(yearSpinner, "#")); // 2026, not 2,026
-            monthBox.addItem("Whole year");
-            for (Month m : Month.values()) {
-                monthBox.addItem(m.getDisplayName(TextStyle.FULL, Locale.ENGLISH));
+    private void searchAdministrators() {
+        ArrayList<User> found = userService.searchUser(txtSearch.getText());
+        ArrayList<User> admins = new ArrayList<User>();
+        for (int i = 0; i < found.size(); i++) {
+            if (found.get(i).getRole().equals("Administrator")) {
+                admins.add(found.get(i));
             }
+        }
+        showAdministratorList(admins, "Search results for \"" + txtSearch.getText().trim() + "\"");
+    }
 
-            JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-            JLabel yearLabel = new JLabel("Year");
-            yearLabel.setLabelFor(yearSpinner);
-            JLabel monthLabel = new JLabel("Month");
-            monthLabel.setLabelFor(monthBox);
-            filters.add(yearLabel);
-            filters.add(yearSpinner);
-            filters.add(monthLabel);
-            filters.add(monthBox);
+    private void showAdministratorList(ArrayList<User> admins, String title) {
+        String text = title + "\n\n";
+        text += TextUtil.pad("ID", 10) + TextUtil.pad("Name", 30) + "Contact\n";
+        for (int i = 0; i < admins.size(); i++) {
+            User u = admins.get(i);
+            text += TextUtil.pad(u.getID(), 10) + TextUtil.pad(u.getName(), 30) + u.getContact() + "\n";
+        }
+        text += "\nTotal: " + admins.size() + "\n";
+        areaAdmins.setText(text);
+        areaAdmins.setCaretPosition(0);
+    }
 
-            headline.setFont(headline.getFont().deriveFont(Font.BOLD, 20f));
-            JPanel summary = new JPanel(new GridLayout(2, 1));
-            summary.add(headline);
-            summary.add(detail);
+    private void buildStaffPanel() {
+        staffPanel = new JPanel(null);
 
-            JPanel top = new JPanel(new BorderLayout(0, 8));
-            top.add(filters, BorderLayout.NORTH);
-            top.add(summary, BorderLayout.SOUTH);
+        radioRoleValues = new String[] {"ALL", "Manager", "Administrator", "Instructor",
+            "Facilities Officer", "Attendance Officer"};
+        String[] radioTexts = {"All", "Manager", "Administrator", "Instructor", "Facilities Officer", "Attendance Officer"};
+        int[] radioX = {10, 70, 160, 285, 390, 550};
+        int[] radioWidth = {55, 85, 120, 100, 155, 135};
 
-            DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
-                @Override
-                public Component getTableCellRendererComponent(JTable t, Object value, boolean selected,
-                                                               boolean focus, int row, int col) {
-                    Component c = super.getTableCellRendererComponent(t, value, selected, focus, row, col);
-                    setHorizontalAlignment(col == 0 ? LEFT : RIGHT);
-                    setFont(getFont().deriveFont(row == 12 ? Font.BOLD : Font.PLAIN)); // last row is the year total
-                    return c;
-                }
-            };
-            for (int i = 0; i < table.getColumnCount(); i++) {
-                table.getColumnModel().getColumn(i).setCellRenderer(renderer);
-            }
+        JLabel lblRole = new JLabel("Filter by role:");
+        lblRole.setBounds(10, 10, 200, 25);
+        staffPanel.add(lblRole);
 
-            JLabel note = new JLabel("Revenue counts payments with status PAID, by payment date. "
-                    + "Registrations are counted by booking date.");
-            note.setForeground(Color.GRAY);
-
-            yearSpinner.addChangeListener(e -> reload());
-            monthBox.addActionListener(e -> reload());
-
-            add(top, BorderLayout.NORTH);
-            add(new JScrollPane(table), BorderLayout.CENTER);
-            add(note, BorderLayout.SOUTH);
-            reload();
+        radioRoles = new JRadioButton[radioTexts.length];
+        ButtonGroup group = new ButtonGroup();
+        for (int i = 0; i < radioTexts.length; i++) {
+            radioRoles[i] = new JRadioButton(radioTexts[i], i == 0);
+            radioRoles[i].setBounds(radioX[i], 40, radioWidth[i], 25);
+            group.add(radioRoles[i]);
+            staffPanel.add(radioRoles[i]);
         }
 
-        private void reload() {
-            int year = (Integer) yearSpinner.getValue();
-            int selectedMonth = monthBox.getSelectedIndex(); // 0 = whole year, 1..12 = month
+        JLabel lblName = new JLabel("Filter by name:");
+        lblName.setBounds(10, 80, 100, 25);
+        txtStaffName = new JTextField(20);
+        txtStaffName.setBounds(115, 80, 220, 25);
+        JButton btnGenerate = new JButton("Generate report");
+        btnGenerate.setBounds(350, 77, 150, 30);
+        btnGenerate.addActionListener(e -> {
+            generateStaffReport();
+        });
 
-            BigDecimal[] revenue = paymentService.getMonthlyRevenue(year);
-            int[] payments = paymentService.getMonthlyPaymentCount(year);
-            int[] registrations = registrationService.getMonthlyRegistrations(year);
-            int[] cancelled = registrationService.getMonthlyCancelled(year);
+        areaStaff = createOutputArea();
+        JScrollPane scroll = new JScrollPane(areaStaff);
+        scroll.setBounds(10, 125, 665, 420);
 
-            BigDecimal totalRevenue = BigDecimal.ZERO;
-            int totalPayments = 0;
-            int totalRegistrations = 0;
-            int totalCancelled = 0;
+        staffPanel.add(lblName);
+        staffPanel.add(txtStaffName);
+        staffPanel.add(btnGenerate);
+        staffPanel.add(scroll);
+    }
 
-            model.setRowCount(0);
-            for (int i = 0; i < 12; i++) {
-                model.addRow(new Object[] {
-                    Month.of(i + 1).getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-                    revenue[i].setScale(2).toPlainString(), payments[i], registrations[i], cancelled[i]});
-                totalRevenue = totalRevenue.add(revenue[i]);
-                totalPayments += payments[i];
-                totalRegistrations += registrations[i];
-                totalCancelled += cancelled[i];
+    private void generateStaffReport() {
+        String role = "ALL";
+        for (int i = 0; i < radioRoles.length; i++) {
+            if (radioRoles[i].isSelected()) {
+                role = radioRoleValues[i];
             }
-            model.addRow(new Object[] {"Total " + year, totalRevenue.setScale(2).toPlainString(),
-                totalPayments, totalRegistrations, totalCancelled});
+        }
+        areaStaff.setText(userService.generateStaffReport(role, txtStaffName.getText()));
+        areaStaff.setCaretPosition(0);
+    }
 
-            if (selectedMonth == 0) {
-                headline.setText("Revenue " + year + ": " + totalRevenue.setScale(2).toPlainString());
-                detail.setText(totalPayments + " payments received,  " + totalRegistrations
-                        + " registrations (" + totalCancelled + " cancelled)");
-                table.clearSelection();
+    private void buildRevenuePanel() {
+        revenuePanel = new JPanel(null);
+
+        JLabel lblYear = new JLabel("Year");
+        JLabel lblMonth = new JLabel("Month (1-12, blank = whole year)");
+        txtYear = new JTextField(String.valueOf(LocalDate.now().getYear()), 6);
+        txtMonth = new JTextField(3);
+        JButton btnGenerate = new JButton("Generate report");
+
+        lblYear.setBounds(10, 10, 40, 25);
+        txtYear.setBounds(55, 10, 70, 25);
+        lblMonth.setBounds(150, 10, 230, 25);
+        txtMonth.setBounds(385, 10, 50, 25);
+        btnGenerate.setBounds(455, 7, 150, 30);
+
+        areaRevenue = createOutputArea();
+        JScrollPane scroll = new JScrollPane(areaRevenue);
+        scroll.setBounds(10, 55, 665, 490);
+
+        btnGenerate.addActionListener(e -> {
+            generateRevenueReport();
+        });
+
+        revenuePanel.add(lblYear);
+        revenuePanel.add(txtYear);
+        revenuePanel.add(lblMonth);
+        revenuePanel.add(txtMonth);
+        revenuePanel.add(btnGenerate);
+        revenuePanel.add(scroll);
+    }
+
+    private void generateRevenueReport() {
+        int year;
+        int month = 0;
+        try {
+            year = Integer.parseInt(txtYear.getText().trim());
+            if (txtMonth.getText().trim().length() > 0) {
+                month = Integer.parseInt(txtMonth.getText().trim());
+            }
+        } catch (NumberFormatException e) {
+            showError("Year and month must be whole numbers.");
+            return;
+        }
+        if (year < 2000 || year > 2100) {
+            showError("Year must be between 2000 and 2100.");
+            return;
+        }
+        if (month < 0 || month > 12) {
+            showError("Month must be from 1 to 12, or blank for the whole year.");
+            return;
+        }
+
+        try {
+            String report;
+            if (month == 0) {
+                report = buildYearlyReport(year);
             } else {
-                int i = selectedMonth - 1;
-                headline.setText("Revenue " + Month.of(selectedMonth).getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-                        + " " + year + ": " + revenue[i].setScale(2).toPlainString());
-                detail.setText(payments[i] + " payments received,  " + registrations[i]
-                        + " registrations (" + cancelled[i] + " cancelled)");
-                table.setRowSelectionInterval(i, i);
+                report = paymentService.generateRevenueReport(month, year) + "\n";
+                report += "Registrations: " + countRegistrations(month, year) + "\n";
+                report += "Cancelled registrations: " + countCancelled(month, year) + "\n";
+            }
+            areaRevenue.setText(report);
+            areaRevenue.setCaretPosition(0);
+        } catch (IllegalArgumentException e) {
+            showError(e.getMessage());
+        } catch (IOException e) {
+            showError("File error: " + e.getMessage());
+        }
+    }
+
+    private String buildYearlyReport(int year) throws IOException {
+        String report = "REVENUE REPORT - " + year + "\n\n";
+        report += TextUtil.pad("Month", 14) + TextUtil.padLeft("Revenue", 12) + TextUtil.padLeft("Payments", 11)
+                + TextUtil.padLeft("Registrations", 16) + TextUtil.padLeft("Cancelled", 11) + "\n";
+
+        double totalRevenue = 0;
+        int totalPayments = 0;
+        int totalRegistrations = 0;
+        int totalCancelled = 0;
+
+        for (int month = 1; month <= 12; month++) {
+            double revenue = getRevenue(month, year);
+            int payments = countPayments(month, year);
+            int registrations = countRegistrations(month, year);
+            int cancelled = countCancelled(month, year);
+
+            report += TextUtil.pad(TextUtil.MONTH_NAMES[month - 1], 14) + TextUtil.padLeft(String.valueOf(revenue), 12)
+                    + TextUtil.padLeft(String.valueOf(payments), 11) + TextUtil.padLeft(String.valueOf(registrations), 16)
+                    + TextUtil.padLeft(String.valueOf(cancelled), 11) + "\n";
+
+            totalRevenue = totalRevenue + revenue;
+            totalPayments += payments;
+            totalRegistrations += registrations;
+            totalCancelled += cancelled;
+        }
+
+        report += "\n" + TextUtil.pad("Total " + year, 14) + TextUtil.padLeft(String.valueOf(Math.round(totalRevenue * 100) / 100.0), 12)
+                + TextUtil.padLeft(String.valueOf(totalPayments), 11) + TextUtil.padLeft(String.valueOf(totalRegistrations), 16)
+                + TextUtil.padLeft(String.valueOf(totalCancelled), 11) + "\n";
+        return report;
+    }
+
+    // The student's PaymentService only gives a text report, so these small helpers
+    // count the numbers for the monthly table. Only "Paid" payments are counted.
+    private double getRevenue(int month, int year) throws IOException {
+        double total = 0;
+        List<Payment> payments = paymentService.searchPayments(null, null, "Paid", null, null);
+        for (int i = 0; i < payments.size(); i++) {
+            Payment p = payments.get(i);
+            if (p.getPaymentDate().getYear() == year && p.getPaymentDate().getMonthValue() == month) {
+                total = total + p.getAmount();
             }
         }
+        return Math.round(total * 100) / 100.0;
+    }
+
+    private int countPayments(int month, int year) throws IOException {
+        int total = 0;
+        List<Payment> payments = paymentService.searchPayments(null, null, "Paid", null, null);
+        for (int i = 0; i < payments.size(); i++) {
+            Payment p = payments.get(i);
+            if (p.getPaymentDate().getYear() == year && p.getPaymentDate().getMonthValue() == month) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    // All bookings made in that month (Booked and Cancelled)
+    private int countRegistrations(int month, int year) throws IOException {
+        int total = 0;
+        List<ClassRegistration> list = registrationService.searchRegistration(null, null);
+        for (int i = 0; i < list.size(); i++) {
+            ClassRegistration r = list.get(i);
+            if (r.getBookingDate().getYear() == year && r.getBookingDate().getMonthValue() == month) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    // Only the bookings with status Cancelled
+    private int countCancelled(int month, int year) throws IOException {
+        int total = 0;
+        List<ClassRegistration> list = registrationService.searchRegistration(null, null);
+        for (int i = 0; i < list.size(); i++) {
+            ClassRegistration r = list.get(i);
+            if (r.getBookingDate().getYear() == year && r.getBookingDate().getMonthValue() == month
+                    && r.getStatus().equals("Cancelled")) {
+                total++;
+            }
+        }
+        return total;
     }
 }

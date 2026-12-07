@@ -1,0 +1,29 @@
+Member 2 - Administrator + User Management (version 2)
+Owner classes: User, Administrator, UserService, AdministratorFrame
+
+All files are byte-for-byte copies (no edits, no reformatting, no package changes) unless a note says otherwise.
+
+FILE (size bytes, sha1 first 10)  <-  SOURCE
+  README.txt (502 B, 26ce4c55f1)  <-  Admin_v2.zip -> README.txt
+  com/mycompany/assignment/Administrator.java (314 B, d565f40d82)  <-  Admin_v2.zip -> com/mycompany/assignment/Administrator.java
+  com/mycompany/assignment/AdministratorFrame.java (1851 B, 87d172a35b)  <-  Admin_v2.zip -> com/mycompany/assignment/AdministratorFrame.java
+  com/mycompany/assignment/AttendanceOfficer.java (327 B, 27650139b7)  <-  Admin_v2.zip -> com/mycompany/assignment/AttendanceOfficer.java
+  com/mycompany/assignment/FacilitiesOfficer.java (327 B, 449bcf6bcd)  <-  Admin_v2.zip -> com/mycompany/assignment/FacilitiesOfficer.java
+  com/mycompany/assignment/Instructor.java (1208 B, 3b4a804693)  <-  Admin_v2.zip -> com/mycompany/assignment/Instructor.java
+  com/mycompany/assignment/Manager.java (296 B, 8e82cc6978)  <-  Admin_v2.zip -> com/mycompany/assignment/Manager.java
+  com/mycompany/assignment/PaymentPanel.java (3508 B, bca8c60320)  <-  Admin_v2.zip -> com/mycompany/assignment/PaymentPanel.java
+  com/mycompany/assignment/Student.java (717 B, 37852752d6)  <-  Admin_v2.zip -> com/mycompany/assignment/Student.java
+  com/mycompany/assignment/User.java (2396 B, bd2bcfaefe)  <-  Admin_v2.zip -> com/mycompany/assignment/User.java
+  com/mycompany/assignment/UserPanel.java (6927 B, f885645787)  <-  Admin_v2.zip -> com/mycompany/assignment/UserPanel.java
+  com/mycompany/assignment/UserService.java (5695 B, 99ae1c4e13)  <-  Admin_v2.zip -> com/mycompany/assignment/UserService.java
+
+NOTES
+- Whole contents of D:\Downloads\Java\Assignment\Admin_v2.zip kept as extracted (zip modified 2026-12-06 22:31 MYT; files inside dated 2026-12-03 20:34-20:40).
+- Package is com.mycompany.assignment (NetBeans). Read his README.txt for the file formats (users.txt: ROLE|ID|name|contact|password|extra).
+- Owner classes present: User, Administrator, UserService, AdministratorFrame.
+- Other files in the zip, also written by Member 2: UserPanel, PaymentPanel (his GUI tabs, replace the older UserManagementPanel/PaymentsPanel/PaymentRecordReader of version 1),
+  and tiny role classes Manager, Student, Instructor, FacilitiesOfficer, AttendanceOfficer so his program runs alone.
+  These stand-in role classes overlap with other members' classes (Student -> 3-Student, Manager -> 1-Manager-MainSystem, FacilitiesOfficer -> 5, AttendanceOfficer -> 6, Instructor -> 4).
+  They are kept here because the author is Member 2.
+- Version 1 of Administrator (Administrator/ folder in the repo, plus PasswordUtil, Roles, ValidationUtil, PaymentRecordReader, UserManagementPanel, PaymentsPanel) is NOT copied here;
+  it is still in the repo at Administrator/com/mycompany/assignment/ (commit f054458 and later).

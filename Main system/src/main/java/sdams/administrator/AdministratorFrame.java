@@ -1,71 +1,53 @@
 package sdams.administrator;
-import sdams.general.Roles;
-import sdams.general.User;
-import sdams.general.UserService;
-import sdams.student.Student;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import javax.swing.BorderFactory;
+import java.io.IOException;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
-import javax.swing.SwingUtilities;
-import javax.swing.WindowConstants;
+import sdams.student.User;
 
 public class AdministratorFrame extends JFrame {
-    private final User currentUser;
-    private Runnable onLogout;
 
-    public AdministratorFrame(UserService userService, User currentUser) {
-        super("SDAMS - Administrator");
-        if (currentUser == null || !Roles.ADMINISTRATOR.equals(currentUser.getRole())) {
-            throw new IllegalArgumentException("AdministratorFrame needs a logged-in Administrator");
-        }
-        this.currentUser = currentUser;
+    public AdministratorFrame(UserService service, User currentUser) {
+        setTitle("SDAMS - Administrator");
+        setSize(900, 550);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
+        PaymentPanel paymentPanel = new PaymentPanel(service);
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Staff", new UserManagementPanel(userService, Roles.MANAGED_STAFF, "Staff Member"));
-        tabs.addTab("Students", new UserManagementPanel(userService, java.util.Arrays.asList(Roles.STUDENT), "Student"));
-        PaymentsPanel payments = new PaymentsPanel(new PaymentRecordReader(userService));
-        tabs.addTab("Payments", payments);
-        tabs.addChangeListener(e -> {
-            if (tabs.getSelectedComponent() == payments) {
-                payments.reload();
-            }
-        });
+        tabs.addTab("Staff", new UserPanel(service, false));
+        tabs.addTab("Students", new UserPanel(service, true));
+        tabs.addTab("Payment Records", paymentPanel);
+        tabs.addChangeListener(e -> paymentPanel.loadPayments());
 
-        JPanel bar = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        bar.setBorder(BorderFactory.createEmptyBorder(0, 8, 4, 8));
-        bar.add(new JLabel("Logged in as " + currentUser.getName() + " (" + currentUser.getID() + ")"));
-        JButton logout = new JButton("Logout");
-        logout.addActionListener(e -> {
-            int choice = JOptionPane.showConfirmDialog(this, "Confirm Logout?", "System Message",
-                    JOptionPane.YES_NO_OPTION);
+        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        bottom.add(new JLabel("Logged in as: " + currentUser.getName()));
+        JButton btnLogout = new JButton("Logout");
+        bottom.add(btnLogout);
+
+        add(tabs, BorderLayout.CENTER);
+        add(bottom, BorderLayout.SOUTH);
+
+        btnLogout.addActionListener(e -> {
+            int choice = JOptionPane.showConfirmDialog(this, "Do you want to logout?", "Logout", JOptionPane.YES_NO_OPTION);
             if (choice == JOptionPane.YES_OPTION) {
                 dispose();
-                if (onLogout != null) {
-                    onLogout.run();
-                }
             }
         });
-        bar.add(logout);
-
-        getContentPane().add(tabs, BorderLayout.CENTER);
-        getContentPane().add(bar, BorderLayout.SOUTH);
-        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setSize(900, 620);
-        setLocationRelativeTo(null);
     }
 
-    public void setOnLogout(Runnable onLogout) {
-        this.onLogout = onLogout;
-    }
-
-    public User getCurrentUser() {
-        return currentUser;
+    public static void main(String[] args) {
+        try {
+            UserService service = new UserService();
+            new AdministratorFrame(service, service.findById("A001")).setVisible(true);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null, "Cannot read users.txt");
+        }
     }
 }

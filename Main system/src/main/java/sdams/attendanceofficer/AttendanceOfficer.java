@@ -1,24 +1,20 @@
 package sdams.attendanceofficer;
 
-import sdams.general.Roles;
-import sdams.general.User;
+import sdams.student.User;
 
-/**
- * Class diagram: AttendanceOfficer - a User who records and manages class attendance.
- * Inherits every account field and method from User and only supplies its role.
- */
 public class AttendanceOfficer extends User {
 
-    public AttendanceOfficer(String userID, String name, String contactNum, String passwordHash) {
-        super(userID, name, contactNum, passwordHash);
-        if (userID == null || !userID.matches("T\\d{3}")) {
-            throw new IllegalArgumentException("Attendance Officer ID must follow the format T001.");
+    public AttendanceOfficer(String userID, String name, String contactNum, String password) {
+        super(userID, name, contactNum, password);
+        // Attendance Officer IDs start with T, for example T001
+        if (!userID.startsWith("T")) {
+            throw new IllegalArgumentException("Attendance Officer ID must start with T, for example T001.");
         }
     }
 
-    // UML: method overriding (polymorphism through User.getRole())
+    // getRole() is abstract in User, so every type of user must say what role it is
     @Override
     public String getRole() {
-        return Roles.ATTENDANCE_OFFICER;
+        return "Attendance Officer";
     }
 }

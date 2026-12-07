@@ -17,18 +17,32 @@ public class Equipment {
         equipmentName = Facilities_Validation.valid_string(Name,"EquipmentName");
         this.category = Facilities_Validation.valid_string(category,"Category");
         quantity = Facilities_Validation.valid_int(qty,"Quantity");
-        this.remark = remark;
+        // remark may be left empty; never keep null because writeUTF(null) would crash when saving
+        if (remark == null) {
+            this.remark = "";
+        } else {
+            this.remark = remark.trim();
+        }
     }
     
-    public void updateEquipmentName(String name){
-        equipmentName = Facilities_Validation.valid_string(category,"Category");
+    public void setEquipmentName(String input){
+        equipmentName = Facilities_Validation.valid_string(input,"Name");
     }
     
-    public void updateQuantity(int qty){
-        quantity = Facilities_Validation.valid_int(qty,"Quantity");
+    public void setQuantity(int input){
+        quantity = Facilities_Validation.valid_int(input,"Quantity");
     }
-    public void updateRemark(String remark){
-        this.remark = remark;
+    
+    public void setCategory(String input){
+        category = Facilities_Validation.valid_string(input,"Category");
+    }
+            
+    public void setRemark(String input){
+        if (input == null) {
+            this.remark = "";
+        } else {
+            this.remark = input.trim();
+        }
     }
     
     public String viewEquipment(){

@@ -3,10 +3,18 @@
   <groupId>sdams</groupId>
   <artifactId>sdams-integrated</artifactId>
   <version>1.0-SNAPSHOT</version>
-  <properties>
+    <dependencies>
+        <dependency>
+            <groupId>at.co.svc.jareto</groupId>
+            <artifactId>jareto-common</artifactId>
+            <version>2.0.0</version>
+            <type>jar</type>
+        </dependency>
+    </dependencies>
+    <properties>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <exec.mainClass>sdams.general.LoginFrame</exec.mainClass>
+    <exec.mainClass>sdams.login.LoginFrame</exec.mainClass>
   </properties>
 </project>

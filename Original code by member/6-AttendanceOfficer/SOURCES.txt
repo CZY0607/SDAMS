@@ -1,0 +1,17 @@
+Member 6 - Attendance Officer
+Owner classes: AttendanceOfficer, Attendance, AttendanceService, AttendanceOfficerFrame
+
+All files are byte-for-byte copies (no edits, no reformatting, no package changes) unless a note says otherwise.
+
+FILE (size bytes, sha1 first 10)  <-  SOURCE
+  Attendance.java (3039 B, 99791bb959)  <-  https://github.com/CZY0607/SDAMS commit 6ae1436 path Main system/src/main/java/sdams/attendanceofficer/Attendance.java
+  AttendanceOfficer.java (807 B, 039765bbf8)  <-  https://github.com/CZY0607/SDAMS commit 6ae1436 path Main system/src/main/java/sdams/attendanceofficer/AttendanceOfficer.java
+  AttendanceOfficerFrame.java (25505 B, cf34eab0a4)  <-  https://github.com/CZY0607/SDAMS commit 6ae1436 path Main system/src/main/java/sdams/attendanceofficer/AttendanceOfficerFrame.java
+  AttendanceService.java (18817 B, ded617dd5d)  <-  https://github.com/CZY0607/SDAMS commit 6ae1436 path Main system/src/main/java/sdams/attendanceofficer/AttendanceService.java
+
+NOTES
+- Source: commit 6ae1436 "Add Attendance Officer module" (2026-12-03 14:17, author name "Attendance Officer"), merged by pull request #1 (b9d263f), paths Main system/src/main/java/sdams/attendanceofficer/. Files are unchanged at HEAD f558b44.
+- THIS IS THE ONLY VERSION AVAILABLE. No separate standalone original or version-2 exists in the repo history or in D:\Downloads\Java\Assignment (searched). It was written directly inside the Main system,
+  so it imports sdams.general.FileStore/User/UserService, sdams.instructor.TrainingClass(Service), sdams.student.ClassRegistration(Service)/Student.
+- The commit message carries a "Co-Authored-By: Claude" trailer, and the code uses lambdas, method references, Locale, String.format, StringBuilder, Optional and java.util.List (all outside the syllabus list you gave) - he probably needs to send a version 2 like the others.
+- The same commit ALSO edited three files that are not his: Main.java (+2 lines), UserService.java (+1 import, role switch), StudentDashboard.java (rating check now uses AttendanceService::hasAttended). Those edits are NOT copied here (not his files).

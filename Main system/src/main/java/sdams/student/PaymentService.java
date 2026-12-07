@@ -1,9 +1,7 @@
 package sdams.student;
 
 
-
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,13 +15,12 @@ public class PaymentService {
 
     public PaymentService() {}
 
-    public void makePayment(String registrationID, String studentID, BigDecimal amount, String method) throws IOException,
+    public void makePayment(String registrationID, String studentID, double amount, String method) throws IOException,
             RegistrationException {
-        //Validate all the IDs and the payment method.
         Validator.checkID(registrationID, "Registration ID", "R");
         Validator.checkID(studentID, "Student ID", "S");
         Validator.checkAmount(amount, "Payment Amount");
-        Validator.validateStatus(method, "Payment Method", "Card", "Cash", "Banking", "E-Wallet");
+        Validator.validateStatus(method, "Payment Method", new String[] {"Card", "Cash", "Banking", "E-Wallet"});
 
 
         ClassRegistrationService registrationService = new ClassRegistrationService();
@@ -102,33 +99,33 @@ public class PaymentService {
 
     public String generateRevenueReport(Integer month, Integer year) throws IOException {
 
-        if (year == null || year < 1) {
+        if (year < 1) {
             throw new IllegalArgumentException("Invalid year. Year must be a positive number.");
         }
 
-        if (month != null && (month < 1 || month > 12)) {
+        if (month != 0 && (month < 1 || month > 12)) {
             throw new IllegalArgumentException("Month must be between 1 and 12.");
         }
 
 
         List<Payment> payments = loadAllPayments();
-        BigDecimal totalRevenue = BigDecimal.ZERO;
+        double totalRevenue = 0;
 
         int totalPayments = 0;
 
         for (Payment payment : payments) {
             boolean yearsMatch = payment.getPaymentDate().getYear() == year;
-            boolean monthsMatch = month == null || payment.getPaymentDate().getMonthValue() == month;
+            boolean monthsMatch = month == 0 || payment.getPaymentDate().getMonthValue() == month;
 
             if (yearsMatch && monthsMatch && payment.getStatus().equals("Paid")) {
-                totalRevenue = totalRevenue.add(payment.getAmount());
+                totalRevenue += payment.getAmount();
                 totalPayments++;
             }
         }
 
         String reportPeriod;
 
-        if (month == null) {
+        if (month == 0) {
             reportPeriod = "Year " + year;
         }
         else {
@@ -150,12 +147,11 @@ public class PaymentService {
             String[] stringParts = record.getFields();
 
             try {
-                //Each Payment object is nicely placed and returned
                 Payment payment = new Payment(
                         stringParts[0], //Payment ID
                         stringParts[1], //Registration ID
                         stringParts[2], //Student ID
-                        new BigDecimal(stringParts[3]), //Payment Amount
+                        Double.parseDouble(stringParts[3]), //Payment Amount
                         LocalDate.parse(stringParts[4]), //Payment Date
                         stringParts[5], //Payment Method
                         stringParts[6] //Payment Status
@@ -165,9 +161,8 @@ public class PaymentService {
 
             }
 
-            //When adding payments could result in a DateTimeException catching them is the best option
             catch (IllegalArgumentException | java.time.DateTimeException e) {
-                throw new IOException("Invalid payment data on line " + record.getLineNumber() + ": " + e.getMessage(), e);
+                throw new IOException("Invalid payment data on line " + record.getLineNumber() + ": " + e.getMessage());
             }
         }
 
@@ -224,31 +219,29 @@ public class PaymentService {
     public List<Payment> searchPayments(String studentID, String method, String status, LocalDate startDate,
                                         LocalDate endDate) throws IOException {
 
-        if (studentID != null && !studentID.isBlank()) {
+        if (studentID != null && !studentID.trim().isEmpty()) {
             Validator.checkID((studentID), "Student ID", "S");
         }
 
-        if (method != null && !method.isBlank()) {
-            Validator.validateStatus(method, "Payment Method", "Card", "Cash", "Banking", "E-Wallet");
+        if (method != null && !method.trim().isEmpty()) {
+            Validator.validateStatus(method, "Payment Method", new String[] {"Card", "Cash", "Banking", "E-Wallet"});
         }
 
-        if (status != null && !status.isBlank()) {
-            Validator.validateStatus(status, "Payment Status", "Paid", "Refunded");
+        if (status != null && !status.trim().isEmpty()) {
+            Validator.validateStatus(status, "Payment Status", new String[] {"Paid", "Refunded"});
         }
 
         if (startDate != null && endDate != null && startDate.isAfter(endDate)) {
             throw new IllegalArgumentException("Start date cannot be after end date.");
         }
 
-        //Load all the payments
         List<Payment> payments = loadAllPayments();
-
         List<Payment> filteredPayments = new ArrayList<>();
 
         for (Payment payment : payments) {
             boolean studentMatch = studentID == null || studentID.isBlank() || payment.getStudentID().equals(studentID);
-            boolean methodMatch = method == null || method.isBlank() || payment.getPaymentMethod().equals(method);
-            boolean statusMatch = status == null || status.isBlank() || payment.getStatus().equals(status);
+            boolean methodMatch = method == null || method.trim().isEmpty() || payment.getPaymentMethod().equals(method);
+            boolean statusMatch = status == null || status.trim().isEmpty() || payment.getStatus().equals(status);
             boolean startDateMatch = startDate == null || !payment.getPaymentDate().isBefore(startDate);
             boolean endDateMatch = endDate == null || !payment.getPaymentDate().isAfter(endDate);
 

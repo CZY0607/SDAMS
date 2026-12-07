@@ -1,7 +1,6 @@
 package sdams.student;
 
 
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -10,20 +9,10 @@ import java.util.List;
 public class ClassRegistrationService {
     private static final String REGISTRATIONS_FILE = "registrations.txt";
 
-    /**
-     * Empty constructor since this is a service class
-     */
     public ClassRegistrationService() {
 
     }
 
-    /**
-     * Books a class properly for a student with all necessary validations
-     * @param studentID student ID
-     * @param classID class ID
-     * @throws IOException throws an exception since we are opening and closing files
-     * @throws RegistrationException proper exception
-     */
     public void bookClass(String studentID, String classID) throws IOException, RegistrationException {
         Validator.checkID(studentID, "Student ID", "S");
         Validator.checkID(classID, "Class ID", "C");
@@ -54,13 +43,6 @@ public class ClassRegistrationService {
 
     }
 
-    /**
-     * Cancels a booking with proper validation and checks that are necessary before cancelling.
-     * @param registrationID registration ID
-     * @param studentID student ID
-     * @throws IOException IOException
-     * @throws RegistrationException RegistrationException to match the output
-     */
     public void cancelBooking(String registrationID, String studentID) throws IOException, RegistrationException {
 
         Validator.checkID(registrationID, "Registration ID", "R");
@@ -99,44 +81,34 @@ public class ClassRegistrationService {
 
     }
 
-    /**
-     * Search registrations based on class ID and student ID with proper checks in place.
-     * @param classID class ID
-     * @param studentID student ID
-     * @return an ArrayList of ClassRegistration objects after searching for them
-     * @throws IOException IOException
-     */
     public List<ClassRegistration> searchRegistration(String classID, String studentID) throws IOException {
+        String cleanedClassID = "";
+        if (classID != null) {
+            cleanedClassID = classID.trim();
+        }
 
+        String cleanedStudentID = "";
+        if (studentID != null) {
+            cleanedStudentID = studentID.trim();
+        }
 
-        //Both the classID and the studentID is trimmed and cleaned to match the ID format
-        String cleanedClassID = (classID == null) ? "" : classID.trim();
-        String cleanedStudentID = (studentID == null) ? "" : studentID.trim();
-
-        //After that we validate the cleaned inputs both student and class IDs
-        if (!(cleanedClassID.isEmpty())) {
+        if (!cleanedClassID.isEmpty()) {
             Validator.checkID(cleanedClassID, "Class ID", "C");
         }
+
 
         if (!(cleanedStudentID.isEmpty())) {
             Validator.checkID(cleanedStudentID, "Student ID", "S");
         }
 
 
-        //Load the registrations in a List
         List<ClassRegistration> loadedRegistrations = loadAllRegistrations();
-
-
-        //A new and empty list to filter and add the registrations
         List<ClassRegistration> filteredRegistrations = new ArrayList<>();
 
 
-        //Run the for each loop again the loadedRegistrations
         for (ClassRegistration registration : loadedRegistrations) {
-
-            //Easier boolean check which would simply ignore the null values and filter by that option.
-            boolean classIDMatch = cleanedClassID.isBlank() || registration.getClassID().equals(cleanedClassID);
-            boolean studentIDMatch = cleanedStudentID.isBlank() || registration.getStudentID().equals(cleanedStudentID);
+            boolean classIDMatch = cleanedClassID.isEmpty() || registration.getClassID().equals(cleanedClassID);
+            boolean studentIDMatch = cleanedStudentID.isEmpty() || registration.getStudentID().equals(cleanedStudentID);
 
             if (classIDMatch && studentIDMatch) {
                 filteredRegistrations.add(registration);
@@ -146,12 +118,6 @@ public class ClassRegistrationService {
 
     }
 
-    /**
-     * Views the registrations filtering by student with their student ID
-     * @param studentID filters based on student ID
-     * @return an ArrayList with ClassRegistration objects filtered by student
-     * @throws IOException IOException
-     */
     public List<ClassRegistration> viewByStudent(String studentID) throws IOException {
         //Validate the studentID first before viewing it by student
         Validator.checkID(studentID, "Student ID", "S");
@@ -169,14 +135,6 @@ public class ClassRegistrationService {
         return filteredRegistrations;
     }
 
-    /**
-     * Reschedules a class with proper checks and validations in place to avoid any errors
-     * @param registrationID registration ID
-     * @param studentID student ID
-     * @param newClassID new class ID to be rescheduled to
-     * @throws IOException IOException
-     * @throws RegistrationException RegistrationException
-     */
     public void rescheduleClass(String registrationID, String studentID, String newClassID) throws IOException, RegistrationException {
         Validator.checkID(registrationID, "Registration ID", "R");
         Validator.checkID(studentID, "Student ID", "S");
@@ -220,11 +178,6 @@ public class ClassRegistrationService {
 
     }
 
-    /**
-     * Private helper method to load all registrations from the registrations.txt properly
-     * @return an ArrayList of ClassRegistration objects
-     * @throws IOException IOException
-     */
     private List<ClassRegistration> loadAllRegistrations() throws IOException {
 
         List<FileRecord> records = FileHelper.loadAll(REGISTRATIONS_FILE, 5);
@@ -234,8 +187,6 @@ public class ClassRegistrationService {
         for (FileRecord record : records) {
             String[] stringParts = record.getFields();
             try {
-                //Each ClassRegistration object is nicely placed and returned
-                //Structure is like reID|studentID|classID|date|status
                 ClassRegistration registration = new ClassRegistration(
                         stringParts[0], //Registration ID
                         stringParts[2], //Class ID
@@ -245,9 +196,8 @@ public class ClassRegistrationService {
                 );
                 registrations.add(registration);
             }
-            //When adding registrations could result in a DateTimeException catching them is the best option
             catch (IllegalArgumentException | java.time.DateTimeException e) {
-                throw new IOException("Invalid registration data on line " + record.getLineNumber() + ": " + e.getMessage(), e);
+                throw new IOException("Invalid registration data on line " + record.getLineNumber() + ": " + e.getMessage());
             }
 
         }
@@ -255,11 +205,6 @@ public class ClassRegistrationService {
         return registrations;
     }
 
-    /**
-     * Private helper method to save all registrations properly into registrations.txt
-     * @param newRegistrations new ArrayList with ClassRegistration objects to be saved
-     * @throws IOException IOException
-     */
     private void saveAllRegistrations(List<ClassRegistration> newRegistrations) throws IOException {
         //Save all the registrations to the registrations file following the proper format.
         List<String> records = new ArrayList<>();
@@ -276,13 +221,6 @@ public class ClassRegistrationService {
         FileHelper.saveAll(REGISTRATIONS_FILE, records);
     }
 
-    /**
-     * Finds registrations based on the registration ID
-     * @param registrationID registration ID
-     * @return an object of ClassRegistration if found
-     * @throws IOException IOException
-     * @throws RegistrationException RegistrationException
-     */
     public ClassRegistration findRegistration(String registrationID) throws IOException, RegistrationException {
         Validator.checkID(registrationID, "Registration ID", "R");
 

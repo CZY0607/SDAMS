@@ -1,0 +1,38 @@
+Member 3 - Student (version 2 by the student; commits 3fe17255 "Student and Login" + 1d361551 "Update BookClassesPanel.java", state as of 1d361551)
+Owner classes: Student, ClassRegistration, ClassRegistrationService, Payment, PaymentService, InstructorRating, InstructorRatingService, StudentFrame (= StudentDashboard here)
+
+All files are byte-for-byte copies (no edits, no reformatting, no package changes) unless a note says otherwise.
+
+FILE (size bytes, sha1 first 10)  <-  SOURCE
+  BookClassesPanel.java (9841 B, 46dc9edbaa)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/BookClassesPanel.java
+  ClassInfo.java (772 B, 48c883238a)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/ClassInfo.java
+  ClassRegistration.java (2283 B, 17111a99d6)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/ClassRegistration.java
+  ClassRegistrationService.java (9262 B, 65a860f86a)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/ClassRegistrationService.java
+  FileHelper.java (2079 B, 54285ab23b)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/FileHelper.java
+  FileRecord.java (361 B, 090fa97b95)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/FileRecord.java
+  InstructorRating.java (1608 B, df7d955814)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/InstructorRating.java
+  InstructorRatingService.java (10024 B, d2b9b7699c)  <-  pasted by Zhi Ying in message t22u (text from Member 4, the Instructor). Saved as pasted, not edited.
+  Payment.java (2186 B, 9be4f4dc6a)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/Payment.java
+  PaymentService.java (9304 B, 90e8fd0142)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/PaymentService.java
+  PaymentsPanel.java (13621 B, 6e0ecce0cc)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/PaymentsPanel.java
+  RatingPanel.java (9358 B, 4830a91339)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/RatingPanel.java
+  ReadOnlyTableModel.java (292 B, 68c5d55fab)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/ReadOnlyTableModel.java
+  RegistrationException.java (140 B, a18214887d)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/RegistrationException.java
+  Student.java (868 B, 14afb0ffb8)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/Student.java
+  StudentDashboard.java (5233 B, 4f2a7d19cc)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/StudentDashboard.java
+  User.java (4567 B, 486535eeac)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/User.java
+  Validator.java (3961 B, b32c1000f5)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/Validator.java
+  _reference/InstructorRatingService.student-v2.java.txt (6924 B, 70cad41cad)  <-  https://github.com/CZY0607/SDAMS commit 1d361551 path Student_and_Login/src/InstructorRatingService.java (student's own version 2, identical to commit 3fe17255)
+
+NOTES
+- 1d361551 only touched BookClassesPanel.java (it removed 45 lines). The Student_and_Login/ tree at 1d361551 is identical to the tree at repo HEAD f558b44.
+- All files are DEFAULT PACKAGE (no package line), flat folder.
+- InstructorRatingService.java: it is the text Member 4 (Instructor) pasted in t22u, which starts with "package sdams.student;". The student's own version 2 of this file is in _reference/InstructorRatingService.student-v2.java.txt (renamed .txt only so it is not compiled; content is byte-identical to the commit).
+  Member 4's version needs: Validator.checkFreeText returning String (present in v2 Validator), ClassRegistrationService.searchRegistration(classID, studentID) (present), RegistrationException, FileHelper.loadAll/saveAll, FileRecord (all present).
+  It uses lambdas/BiPredicate/java.nio.file (not syllabus) and a "package sdams.student;" line that the other v2 student files do not have.
+- InstructorRating.java: the repo has Member 4's older edit of it (commits c78e4e8, 4253f19 - package sdams.student, @author Cheong Wen Kang), but the student's version 2 replaced it.
+  Member 4's pasted service only needs the 7-argument constructor and getters, which the student's v2 InstructorRating already has, so the student's v2 InstructorRating.java is kept unchanged (no matching modified copy of InstructorRating was provided).
+- User.java here is the STUDENT's own User (needed by Student.java and LoginFrame.java). The task table gives User to Member 2 (see 2-Administrator): ownership ambiguous.
+- Helpers by the student kept here: ClassInfo, FileHelper, FileRecord, ReadOnlyTableModel, RegistrationException, Validator.
+- Student GUI: StudentDashboard (the StudentFrame), BookClassesPanel, PaymentsPanel, RatingPanel.
+- LoginFrame.java is in ../3-Student-Login.

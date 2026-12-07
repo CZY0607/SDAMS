@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudentDashboard.java — before and after</title>
+<style>
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ececec;
+  color: #222;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.page {
+  padding: 16px 18px 28px 18px;
+}
+.topnav {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.topnav a { color: #0b5eb5; text-decoration: none; }
+.topnav a:hover { text-decoration: underline; }
+h1 {
+  font-size: 22px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+.path {
+  color: #555;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.note {
+  background: #fff8d6;
+  border: 1px solid #e6d48a;
+  border-left: 5px solid #d4b106;
+  padding: 10px 14px;
+  margin: 0 0 14px 0;
+  line-height: 1.45;
+  max-width: 1100px;
+}
+.legend {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  margin: 0 0 14px 0;
+  font-size: 13px;
+}
+.legend strong { margin-right: 8px; }
+.swatch {
+  display: inline-block;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  padding: 1px 8px;
+  margin: 0 14px 0 4px;
+  border: 1px solid #bbb;
+  vertical-align: middle;
+}
+.swatch.del { background: #f8c8c8; }
+.swatch.chg { background: #f7c6ce; }
+.swatch.add { background: #c8f0c8; }
+.swatch.same { background: #fff; }
+.hint { color: #555; margin-left: 6px; }
+
+table.diff {
+  width: max(100%, 1700px);
+  min-width: 1700px;
+  border-collapse: collapse;
+  border: 1px solid #b0b0b0;
+  background: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  table-layout: auto;
+  line-height: 1.45;
+}
+table.diff thead th {
+  background: #3d4f66;
+  color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 8px;
+  text-align: center;
+  border-bottom: 1px solid #2c3b4d;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+table.diff th.diff_next,
+table.diff td.diff_next {
+  width: 22px !important;
+  min-width: 22px;
+  max-width: 24px;
+  background: #e8edf3;
+  border-right: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+  text-align: center;
+  font-size: 11px;
+  color: #4a6280;
+}
+table.diff td.diff_header {
+  width: 42px !important;
+  min-width: 42px;
+  max-width: 48px;
+  text-align: right;
+  color: #666;
+  background: #f0f0f0;
+  padding: 0 7px;
+  border-right: 1px solid #ddd;
+  font-weight: normal;
+  user-select: none;
+}
+table.diff thead th.diff_header {
+  background: #3d4f66;
+  color: #fff;
+  width: auto;
+  max-width: none;
+}
+table.diff td {
+  vertical-align: top;
+  padding: 0 10px;
+  border-bottom: 1px solid #f2f2f2;
+}
+table.diff td[nowrap] {
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  width: 46%;
+}
+.diff_add { background-color: #c8f0c8; }
+.diff_chg { background-color: #f7c6ce; }
+.diff_sub { background-color: #f8c8c8; }
+span.diff_add { background-color: #8ee08e; }
+span.diff_chg { background-color: #f3a8b4; }
+span.diff_sub { background-color: #f3a0a0; text-decoration: line-through; }
+#section-login {
+  outline: 2px solid #0b5eb5;
+  outline-offset: -2px;
+}
+.index-list {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-width: 980px;
+}
+.index-list li {
+  border-top: 1px solid #e5e5e5;
+  padding: 12px 16px;
+}
+.index-list li:first-child { border-top: none; }
+.index-list a.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b5eb5;
+  text-decoration: none;
+  font-family: Consolas, "Courier New", monospace;
+}
+.index-list a.title:hover { text-decoration: underline; }
+.index-list .one-line {
+  margin: 4px 0 0 0;
+  color: #333;
+  line-height: 1.4;
+}
+.index-list .meta { color: #666; font-size: 12px; margin-top: 3px; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topnav"><a href="index.html">&larr; All files</a></div>
+  <h1>StudentDashboard.java</h1>
+  <div class="path">sdams/student/StudentDashboard.java</div>
+  <div class="note">The last constructor parameter is now AuthenticationService instead of the users list, because that list was only used so logout could reopen LoginFrame. Logout now calls auth.logout() and then opens new LoginFrame(auth). The LoginFrame import was also added.</div>
+  <div class="legend">
+    <strong>How to read this:</strong>
+    old code is on the left, new code is on the right.
+    <span class="swatch del">removed</span>
+    <span class="swatch chg">changed</span>
+    <span class="swatch add">added</span>
+    <span class="swatch same">unchanged</span>
+    <span class="hint">Pink / red = removed or changed. Green = added. Line numbers are on both sides.</span>
+    &nbsp; This file:
+    0 line(s) removed,
+    5 line(s) changed,
+    2 line(s) added.
+  </div>
+  
+    <table class="diff" id="difflib_chg_to2__top"
+           cellspacing="0" cellpadding="0" rules="groups" >
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <thead><tr><th class="diff_next"><br /></th><th colspan="2" class="diff_header">Before (old)</th><th class="diff_next"><br /></th><th colspan="2" class="diff_header">After (new)</th></tr></thead>
+        <tbody>
+            <tr><td class="diff_next"><a href="#difflib_chg_to2__0">f</a></td><td class="diff_header" id="from2_1">1</td><td nowrap="nowrap">package&nbsp;sdams.student;</td><td class="diff_next"><a href="#difflib_chg_to2__0">f</a></td><td class="diff_header" id="to2_1">1</td><td nowrap="nowrap">package&nbsp;sdams.student;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_2">2</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_2">2</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_3">3</td><td nowrap="nowrap">import&nbsp;java.util.List;</td><td class="diff_next"></td><td class="diff_header" id="to2_3">3</td><td nowrap="nowrap">import&nbsp;java.util.List;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_4">4</td><td nowrap="nowrap">import&nbsp;javax.swing.*;</td><td class="diff_next"></td><td class="diff_header" id="to2_4">4</td><td nowrap="nowrap">import&nbsp;javax.swing.*;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_5">5</td><td nowrap="nowrap">import&nbsp;java.awt.*;</td><td class="diff_next"></td><td class="diff_header" id="to2_5">5</td><td nowrap="nowrap">import&nbsp;java.awt.*;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_6">6</td><td nowrap="nowrap">import&nbsp;java.io.IOException;</td><td class="diff_next"></td><td class="diff_header" id="to2_6">6</td><td nowrap="nowrap">import&nbsp;java.io.IOException;</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to2__0"><a href="#difflib_chg_to2__1">n</a></td><td class="diff_header"></td><td nowrap="nowrap"></td><td class="diff_next"><a href="#difflib_chg_to2__1">n</a></td><td class="diff_header" id="to2_7">7</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;sdams.login.AuthenticationService;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header"></td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_8">8</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;sdams.login.LoginFrame;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_7">7</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_9">9</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_8">8</td><td nowrap="nowrap">public&nbsp;class&nbsp;StudentDashboard&nbsp;extends&nbsp;JFrame&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_10">10</td><td nowrap="nowrap">public&nbsp;class&nbsp;StudentDashboard&nbsp;extends&nbsp;JFrame&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_9">9</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Student&nbsp;student;</td><td class="diff_next"></td><td class="diff_header" id="to2_11">11</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Student&nbsp;student;</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to2__1"><a href="#difflib_chg_to2__2">n</a></td><td class="diff_header" id="from2_10">10</td><td nowrap="nowrap"><span class="diff_sub">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;List&lt;User&gt;&nbsp;users;</span></td><td class="diff_next"><a href="#difflib_chg_to2__2">n</a></td><td class="diff_header" id="to2_12">12</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;AuthenticationService&nbsp;auth;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_11">11</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;BookClassesPanel&nbsp;bookClassesPanel;</td><td class="diff_next"></td><td class="diff_header" id="to2_13">13</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;BookClassesPanel&nbsp;bookClassesPanel;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_12">12</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;List&lt;ClassInfo&gt;&nbsp;classes;</td><td class="diff_next"></td><td class="diff_header" id="to2_14">14</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;List&lt;ClassInfo&gt;&nbsp;classes;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_13">13</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;PaymentsPanel&nbsp;paymentsPanel;</td><td class="diff_next"></td><td class="diff_header" id="to2_15">15</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;PaymentsPanel&nbsp;paymentsPanel;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_14">14</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;RatingPanel&nbsp;ratingPanel;</td><td class="diff_next"></td><td class="diff_header" id="to2_16">16</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;RatingPanel&nbsp;ratingPanel;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_15">15</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_17">17</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_16">16</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;JTabbedPane&nbsp;tabbedPane;</td><td class="diff_next"></td><td class="diff_header" id="to2_18">18</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;JTabbedPane&nbsp;tabbedPane;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_17">17</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;JButton&nbsp;logoutButton;</td><td class="diff_next"></td><td class="diff_header" id="to2_19">19</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;JButton&nbsp;logoutButton;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_18">18</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_20">20</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_19">19</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;HEADER_BG&nbsp;=&nbsp;new&nbsp;Color(13,&nbsp;48,&nbsp;96);</td><td class="diff_next"></td><td class="diff_header" id="to2_21">21</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;HEADER_BG&nbsp;=&nbsp;new&nbsp;Color(13,&nbsp;48,&nbsp;96);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_20">20</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;PRIMARY_BTN&nbsp;=&nbsp;new&nbsp;Color(11,&nbsp;94,&nbsp;181);</td><td class="diff_next"></td><td class="diff_header" id="to2_22">22</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;PRIMARY_BTN&nbsp;=&nbsp;new&nbsp;Color(11,&nbsp;94,&nbsp;181);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_21">21</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;CONTENT_BG&nbsp;=&nbsp;new&nbsp;Color(244,&nbsp;246,&nbsp;250);</td><td class="diff_next"></td><td class="diff_header" id="to2_23">23</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;CONTENT_BG&nbsp;=&nbsp;new&nbsp;Color(244,&nbsp;246,&nbsp;250);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_22">22</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;NAV_BG&nbsp;=&nbsp;new&nbsp;Color(222,&nbsp;229,&nbsp;239);</td><td class="diff_next"></td><td class="diff_header" id="to2_24">24</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;NAV_BG&nbsp;=&nbsp;new&nbsp;Color(222,&nbsp;229,&nbsp;239);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_23">23</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;TABLE_HEADER_BG&nbsp;=&nbsp;new&nbsp;Color(228,&nbsp;236,&nbsp;247);</td><td class="diff_next"></td><td class="diff_header" id="to2_25">25</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;TABLE_HEADER_BG&nbsp;=&nbsp;new&nbsp;Color(228,&nbsp;236,&nbsp;247);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_24">24</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;WHITE_BG&nbsp;=&nbsp;new&nbsp;Color(255,&nbsp;255,&nbsp;255);</td><td class="diff_next"></td><td class="diff_header" id="to2_26">26</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;WHITE_BG&nbsp;=&nbsp;new&nbsp;Color(255,&nbsp;255,&nbsp;255);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_25">25</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;ACTIVE_STATUS_BG&nbsp;=&nbsp;new&nbsp;Color(217,&nbsp;245,&nbsp;229);</td><td class="diff_next"></td><td class="diff_header" id="to2_27">27</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;ACTIVE_STATUS_BG&nbsp;=&nbsp;new&nbsp;Color(217,&nbsp;245,&nbsp;229);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_26">26</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;ACTIVE_STATUS_TEXT&nbsp;=&nbsp;new&nbsp;Color(8,&nbsp;125,&nbsp;50);</td><td class="diff_next"></td><td class="diff_header" id="to2_28">28</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;ACTIVE_STATUS_TEXT&nbsp;=&nbsp;new&nbsp;Color(8,&nbsp;125,&nbsp;50);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_27">27</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;DISABLED_BTN&nbsp;=&nbsp;new&nbsp;Color(232,&nbsp;236,&nbsp;243);</td><td class="diff_next"></td><td class="diff_header" id="to2_29">29</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;DISABLED_BTN&nbsp;=&nbsp;new&nbsp;Color(232,&nbsp;236,&nbsp;243);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_28">28</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;MAIN_TEXT&nbsp;=&nbsp;new&nbsp;Color(16,&nbsp;24,&nbsp;40);</td><td class="diff_next"></td><td class="diff_header" id="to2_30">30</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;final&nbsp;Color&nbsp;MAIN_TEXT&nbsp;=&nbsp;new&nbsp;Color(16,&nbsp;24,&nbsp;40);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_29">29</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_31">31</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to2__2"><a href="#difflib_chg_to2__3">n</a></td><td class="diff_header" id="from2_30">30</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;StudentDashboard(Student&nbsp;student,&nbsp;List&lt;ClassInfo&gt;&nbsp;classes,&nbsp;<span class="diff_chg">L</span>i<span class="diff_chg">s</span>t<span class="diff_chg">&lt;Us</span>er<span class="diff_chg">&gt;&nbsp;</span>u<span class="diff_chg">sers</span>)&nbsp;{</td><td class="diff_next"><a href="#difflib_chg_to2__3">n</a></td><td class="diff_header" id="to2_32">32</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;StudentDashboard(Student&nbsp;student,&nbsp;List&lt;ClassInfo&gt;&nbsp;classes,&nbsp;<span class="diff_chg">Authent</span>i<span class="diff_chg">ca</span>t<span class="diff_chg">ionS</span>er<span class="diff_chg">vice&nbsp;a</span>u<span class="diff_chg">th</span>)&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_31">31</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.student&nbsp;=&nbsp;student;</td><td class="diff_next"></td><td class="diff_header" id="to2_33">33</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.student&nbsp;=&nbsp;student;</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to2__3"><a href="#difflib_chg_to2__4">n</a></td><td class="diff_header" id="from2_32">32</td><td nowrap="nowrap"><span class="diff_sub">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.users&nbsp;=&nbsp;users;</span></td><td class="diff_next"><a href="#difflib_chg_to2__4">n</a></td><td class="diff_header" id="to2_34">34</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.auth&nbsp;=&nbsp;auth;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_33">33</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.classes&nbsp;=&nbsp;classes;</td><td class="diff_next"></td><td class="diff_header" id="to2_35">35</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.classes&nbsp;=&nbsp;classes;</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_34">34</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_36">36</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_35">35</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_37">37</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_36">36</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setTitle("Main&nbsp;Dashboard");</td><td class="diff_next"></td><td class="diff_header" id="to2_38">38</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setTitle("Main&nbsp;Dashboard");</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_37">37</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setSize(1100,&nbsp;730);</td><td class="diff_next"></td><td class="diff_header" id="to2_39">39</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setSize(1100,&nbsp;730);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_38">38</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setMinimumSize(new&nbsp;Dimension(900,&nbsp;580));</td><td class="diff_next"></td><td class="diff_header" id="to2_40">40</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setMinimumSize(new&nbsp;Dimension(900,&nbsp;580));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_39">39</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setLocationRelativeTo(null);</td><td class="diff_next"></td><td class="diff_header" id="to2_41">41</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setLocationRelativeTo(null);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_40">40</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setDefaultCloseOperation(EXIT_ON_CLOSE);</td><td class="diff_next"></td><td class="diff_header" id="to2_42">42</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setDefaultCloseOperation(EXIT_ON_CLOSE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_41">41</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setLayout(new&nbsp;BorderLayout());</td><td class="diff_next"></td><td class="diff_header" id="to2_43">43</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setLayout(new&nbsp;BorderLayout());</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_42">42</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;getContentPane().setBackground(CONTENT_BG);</td><td class="diff_next"></td><td class="diff_header" id="to2_44">44</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;getContentPane().setBackground(CONTENT_BG);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_43">43</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_45">45</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_44">44</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_46">46</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_45">45</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;mainPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;BorderLayout());</td><td class="diff_next"></td><td class="diff_header" id="to2_47">47</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;mainPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;BorderLayout());</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_46">46</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.setBackground(CONTENT_BG);</td><td class="diff_next"></td><td class="diff_header" id="to2_48">48</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.setBackground(CONTENT_BG);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_47">47</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_49">49</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_48">48</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;headerPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;BorderLayout());</td><td class="diff_next"></td><td class="diff_header" id="to2_50">50</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;headerPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;BorderLayout());</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_49">49</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBackground(new&nbsp;Color(13,&nbsp;48,96));</td><td class="diff_next"></td><td class="diff_header" id="to2_51">51</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBackground(new&nbsp;Color(13,&nbsp;48,96));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_50">50</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBorder(BorderFactory.createEmptyBorder(18,&nbsp;25,&nbsp;18,&nbsp;25));</td><td class="diff_next"></td><td class="diff_header" id="to2_52">52</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBorder(BorderFactory.createEmptyBorder(18,&nbsp;25,&nbsp;18,&nbsp;25));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_51">51</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_53">53</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_52">52</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;studentPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;GridLayout(2,1,0,5));</td><td class="diff_next"></td><td class="diff_header" id="to2_54">54</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JPanel&nbsp;studentPanel&nbsp;=&nbsp;new&nbsp;JPanel(new&nbsp;GridLayout(2,1,0,5));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_53">53</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.setOpaque(false);</td><td class="diff_next"></td><td class="diff_header" id="to2_55">55</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.setOpaque(false);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_54">54</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_56">56</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_55">55</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JLabel&nbsp;welcomeLabel&nbsp;=&nbsp;new&nbsp;JLabel("Welcome&nbsp;"&nbsp;+&nbsp;student.getName()&nbsp;+&nbsp;"!");</td><td class="diff_next"></td><td class="diff_header" id="to2_57">57</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JLabel&nbsp;welcomeLabel&nbsp;=&nbsp;new&nbsp;JLabel("Welcome&nbsp;"&nbsp;+&nbsp;student.getName()&nbsp;+&nbsp;"!");</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_56">56</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);</td><td class="diff_next"></td><td class="diff_header" id="to2_58">58</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_57">57</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;22));</td><td class="diff_next"></td><td class="diff_header" id="to2_59">59</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;22));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_58">58</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setForeground(Color.WHITE);</td><td class="diff_next"></td><td class="diff_header" id="to2_60">60</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;welcomeLabel.setForeground(Color.WHITE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_59">59</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_61">61</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_60">60</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JLabel&nbsp;studentIDLabel&nbsp;=&nbsp;new&nbsp;JLabel("Student&nbsp;ID:&nbsp;"&nbsp;+&nbsp;student.getID()&nbsp;+&nbsp;"&nbsp;|&nbsp;"&nbsp;+&nbsp;"&nbsp;Enrollment&nbsp;S</td><td class="diff_next"></td><td class="diff_header" id="to2_62">62</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JLabel&nbsp;studentIDLabel&nbsp;=&nbsp;new&nbsp;JLabel("Student&nbsp;ID:&nbsp;"&nbsp;+&nbsp;student.getID()&nbsp;+&nbsp;"&nbsp;|&nbsp;"&nbsp;+&nbsp;"&nbsp;Enrollment&nbsp;S</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">tatus:&nbsp;"&nbsp;+&nbsp;student.getEnrollmentStatus());</td><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">tatus:&nbsp;"&nbsp;+&nbsp;student.getEnrollmentStatus());</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_61">61</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentIDLabel.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;18));</td><td class="diff_next"></td><td class="diff_header" id="to2_63">63</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentIDLabel.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;18));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_62">62</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentIDLabel.setForeground(Color.WHITE);</td><td class="diff_next"></td><td class="diff_header" id="to2_64">64</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentIDLabel.setForeground(Color.WHITE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_63">63</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_65">65</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_64">64</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.add(welcomeLabel);</td><td class="diff_next"></td><td class="diff_header" id="to2_66">66</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.add(welcomeLabel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_65">65</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.add(studentIDLabel);</td><td class="diff_next"></td><td class="diff_header" id="to2_67">67</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.add(studentIDLabel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_66">66</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBackground(HEADER_BG);</td><td class="diff_next"></td><td class="diff_header" id="to2_68">68</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.setBackground(HEADER_BG);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_67">67</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.setBackground(HEADER_BG);</td><td class="diff_next"></td><td class="diff_header" id="to2_69">69</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studentPanel.setBackground(HEADER_BG);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_68">68</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_70">70</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_69">69</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.add(studentPanel,&nbsp;BorderLayout.WEST);</td><td class="diff_next"></td><td class="diff_header" id="to2_71">71</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.add(studentPanel,&nbsp;BorderLayout.WEST);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_70">70</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_72">72</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_71">71</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton&nbsp;=&nbsp;new&nbsp;JButton("Logout");</td><td class="diff_next"></td><td class="diff_header" id="to2_73">73</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton&nbsp;=&nbsp;new&nbsp;JButton("Logout");</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_72">72</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;18));</td><td class="diff_next"></td><td class="diff_header" id="to2_74">74</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;18));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_73">73</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setForeground(MAIN_TEXT);</td><td class="diff_next"></td><td class="diff_header" id="to2_75">75</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setForeground(MAIN_TEXT);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_74">74</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setFocusPainted(false);</td><td class="diff_next"></td><td class="diff_header" id="to2_76">76</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setFocusPainted(false);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_75">75</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setBorderPainted(false);</td><td class="diff_next"></td><td class="diff_header" id="to2_77">77</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setBorderPainted(false);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_76">76</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setOpaque(true);</td><td class="diff_next"></td><td class="diff_header" id="to2_78">78</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setOpaque(true);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_77">77</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setPreferredSize(new&nbsp;Dimension(110,&nbsp;40));</td><td class="diff_next"></td><td class="diff_header" id="to2_79">79</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.setPreferredSize(new&nbsp;Dimension(110,&nbsp;40));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_78">78</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_80">80</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_79">79</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.add(logoutButton,&nbsp;BorderLayout.EAST);</td><td class="diff_next"></td><td class="diff_header" id="to2_81">81</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headerPanel.add(logoutButton,&nbsp;BorderLayout.EAST);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_80">80</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.add(headerPanel,&nbsp;BorderLayout.NORTH);</td><td class="diff_next"></td><td class="diff_header" id="to2_82">82</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.add(headerPanel,&nbsp;BorderLayout.NORTH);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_81">81</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_83">83</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_82">82</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ClassRegistrationService&nbsp;registrationService&nbsp;=&nbsp;new&nbsp;ClassRegistrationService();</td><td class="diff_next"></td><td class="diff_header" id="to2_84">84</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ClassRegistrationService&nbsp;registrationService&nbsp;=&nbsp;new&nbsp;ClassRegistrationService();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_83">83</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PaymentService&nbsp;paymentService&nbsp;=&nbsp;new&nbsp;PaymentService();</td><td class="diff_next"></td><td class="diff_header" id="to2_85">85</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PaymentService&nbsp;paymentService&nbsp;=&nbsp;new&nbsp;PaymentService();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_84">84</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InstructorRatingService&nbsp;ratingService&nbsp;=&nbsp;new&nbsp;InstructorRatingService();</td><td class="diff_next"></td><td class="diff_header" id="to2_86">86</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InstructorRatingService&nbsp;ratingService&nbsp;=&nbsp;new&nbsp;InstructorRatingService();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_85">85</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_87">87</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_86">86</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_88">88</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_87">87</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bookClassesPanel&nbsp;=&nbsp;new&nbsp;BookClassesPanel(student,&nbsp;registrationService,&nbsp;classes,&nbsp;this);</td><td class="diff_next"></td><td class="diff_header" id="to2_89">89</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bookClassesPanel&nbsp;=&nbsp;new&nbsp;BookClassesPanel(student,&nbsp;registrationService,&nbsp;classes,&nbsp;this);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_88">88</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paymentsPanel&nbsp;=&nbsp;new&nbsp;PaymentsPanel(student,&nbsp;registrationService,&nbsp;paymentService,&nbsp;classes,&nbsp;thi</td><td class="diff_next"></td><td class="diff_header" id="to2_90">90</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paymentsPanel&nbsp;=&nbsp;new&nbsp;PaymentsPanel(student,&nbsp;registrationService,&nbsp;paymentService,&nbsp;classes,&nbsp;thi</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">s);</td><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">s);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_89">89</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ratingPanel&nbsp;=&nbsp;new&nbsp;RatingPanel(student,&nbsp;registrationService,&nbsp;ratingService,&nbsp;classes,&nbsp;this);</td><td class="diff_next"></td><td class="diff_header" id="to2_91">91</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ratingPanel&nbsp;=&nbsp;new&nbsp;RatingPanel(student,&nbsp;registrationService,&nbsp;ratingService,&nbsp;classes,&nbsp;this);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_90">90</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_92">92</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_91">91</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane&nbsp;=&nbsp;new&nbsp;JTabbedPane();</td><td class="diff_next"></td><td class="diff_header" id="to2_93">93</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane&nbsp;=&nbsp;new&nbsp;JTabbedPane();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_92">92</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;16));</td><td class="diff_next"></td><td class="diff_header" id="to2_94">94</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setFont(new&nbsp;Font("Arial",&nbsp;Font.BOLD,&nbsp;16));</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_93">93</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setBackground(NAV_BG);</td><td class="diff_next"></td><td class="diff_header" id="to2_95">95</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setBackground(NAV_BG);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_94">94</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setForeground(MAIN_TEXT);</td><td class="diff_next"></td><td class="diff_header" id="to2_96">96</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.setForeground(MAIN_TEXT);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_95">95</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_97">97</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_96">96</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Book&nbsp;Classes",&nbsp;bookClassesPanel);</td><td class="diff_next"></td><td class="diff_header" id="to2_98">98</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Book&nbsp;Classes",&nbsp;bookClassesPanel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_97">97</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Payments",&nbsp;paymentsPanel);</td><td class="diff_next"></td><td class="diff_header" id="to2_99">99</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Payments",&nbsp;paymentsPanel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_98">98</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Ratings",&nbsp;ratingPanel);</td><td class="diff_next"></td><td class="diff_header" id="to2_100">100</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tabbedPane.addTab("Ratings",&nbsp;ratingPanel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_99">99</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_101">101</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_100">100</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.add(tabbedPane,&nbsp;BorderLayout.CENTER);</td><td class="diff_next"></td><td class="diff_header" id="to2_102">102</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mainPanel.add(tabbedPane,&nbsp;BorderLayout.CENTER);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_101">101</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_103">103</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_102">102</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.addActionListener(e&nbsp;-&gt;&nbsp;logout());</td><td class="diff_next"></td><td class="diff_header" id="to2_104">104</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logoutButton.addActionListener(e&nbsp;-&gt;&nbsp;logout());</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_103">103</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_105">105</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_104">104</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_106">106</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_105">105</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add(mainPanel);</td><td class="diff_next"></td><td class="diff_header" id="to2_107">107</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add(mainPanel);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_106">106</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_108">108</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_107">107</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;refreshAll();</td><td class="diff_next"></td><td class="diff_header" id="to2_109">109</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;refreshAll();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_108">108</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_110">110</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_109">109</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_111">111</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_110">110</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_112">112</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_111">111</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;refreshAll()&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_113">113</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;refreshAll()&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_112">112</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_114">114</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_113">113</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bookClassesPanel.reloadTable();</td><td class="diff_next"></td><td class="diff_header" id="to2_115">115</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bookClassesPanel.reloadTable();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_114">114</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paymentsPanel.reloadTable();</td><td class="diff_next"></td><td class="diff_header" id="to2_116">116</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paymentsPanel.reloadTable();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_115">115</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ratingPanel.reloadTable();</td><td class="diff_next"></td><td class="diff_header" id="to2_117">117</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ratingPanel.reloadTable();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_116">116</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_118">118</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_117">117</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_119">119</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_118">118</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;catch&nbsp;(IOException&nbsp;e)&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_120">120</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;catch&nbsp;(IOException&nbsp;e)&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_119">119</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JOptionPane.showMessageDialog(null,&nbsp;e.getMessage(),&nbsp;"File&nbsp;Error",&nbsp;JOptionPane.ERROR_MESS</td><td class="diff_next"></td><td class="diff_header" id="to2_121">121</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JOptionPane.showMessageDialog(null,&nbsp;e.getMessage(),&nbsp;"File&nbsp;Error",&nbsp;JOptionPane.ERROR_MESS</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">AGE);</td><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">AGE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_120">120</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_122">122</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_121">121</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_123">123</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_122">122</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;catch&nbsp;(IllegalArgumentException&nbsp;|&nbsp;IllegalStateException&nbsp;e)&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_124">124</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;catch&nbsp;(IllegalArgumentException&nbsp;|&nbsp;IllegalStateException&nbsp;e)&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_123">123</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JOptionPane.showMessageDialog(null,&nbsp;e.getMessage(),&nbsp;"Invalid&nbsp;data",&nbsp;JOptionPane.WARNING_</td><td class="diff_next"></td><td class="diff_header" id="to2_125">125</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JOptionPane.showMessageDialog(null,&nbsp;e.getMessage(),&nbsp;"Invalid&nbsp;data",&nbsp;JOptionPane.WARNING_</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">MESSAGE);</td><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">MESSAGE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_124">124</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_126">126</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_125">125</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_127">127</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_126">126</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_128">128</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_127">127</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;void&nbsp;logout()&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_129">129</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;void&nbsp;logout()&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_128">128</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;confirmation&nbsp;=&nbsp;JOptionPane.showConfirmDialog(this,&nbsp;"Are&nbsp;you&nbsp;sure&nbsp;you&nbsp;want&nbsp;to&nbsp;logout?",&nbsp;"</td><td class="diff_next"></td><td class="diff_header" id="to2_130">130</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;confirmation&nbsp;=&nbsp;JOptionPane.showConfirmDialog(this,&nbsp;"Are&nbsp;you&nbsp;sure&nbsp;you&nbsp;want&nbsp;to&nbsp;logout?",&nbsp;"</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">Logout&nbsp;Confirmation",&nbsp;JOptionPane.YES_NO_OPTION,&nbsp;JOptionPane.QUESTION_MESSAGE);</td><td class="diff_next"></td><td class="diff_header">></td><td nowrap="nowrap">Logout&nbsp;Confirmation",&nbsp;JOptionPane.YES_NO_OPTION,&nbsp;JOptionPane.QUESTION_MESSAGE);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_129">129</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(confirmation&nbsp;==&nbsp;JOptionPane.YES_OPTION)&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to2_131">131</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(confirmation&nbsp;==&nbsp;JOptionPane.YES_OPTION)&nbsp;{</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to2__4"><a href="#difflib_chg_to2__top">t</a></td><td class="diff_header"></td><td nowrap="nowrap"></td><td class="diff_next"><a href="#difflib_chg_to2__top">t</a></td><td class="diff_header" id="to2_132">132</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth.logout();</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_130">130</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LoginFrame&nbsp;loginFrame&nbsp;=&nbsp;new&nbsp;LoginFrame(u<span class="diff_chg">sers</span>);</td><td class="diff_next"></td><td class="diff_header" id="to2_133">133</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LoginFrame&nbsp;loginFrame&nbsp;=&nbsp;new&nbsp;LoginFrame(<span class="diff_add">a</span>u<span class="diff_chg">th</span>);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_131">131</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loginFrame.setVisible(true);</td><td class="diff_next"></td><td class="diff_header" id="to2_134">134</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loginFrame.setVisible(true);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_132">132</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dispose();</td><td class="diff_next"></td><td class="diff_header" id="to2_135">135</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dispose();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_133">133</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_136">136</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_134">134</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_137">137</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_135">135</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_138">138</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_136">136</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to2_139">139</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_137">137</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_140">140</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_138">138</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to2_141">141</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from2_139">139</td><td nowrap="nowrap">}</td><td class="diff_next"></td><td class="diff_header" id="to2_142">142</td><td nowrap="nowrap">}</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

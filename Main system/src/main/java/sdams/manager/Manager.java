@@ -1,15 +1,15 @@
 package sdams.manager;
-import sdams.general.Roles;
-import sdams.general.User;
 
-/** Class diagram: Manager extends User. */
+import sdams.student.User;
+
 public class Manager extends User {
-    public Manager(String userID, String name, String contactNum, String passwordHash) {
-        super(userID, name, contactNum, passwordHash);
+
+    public Manager(String userID, String name, String contactNum, String password) {
+        super(userID, name, contactNum, password);
     }
 
     @Override
     public String getRole() {
-        return Roles.MANAGER;
+        return "Manager";
     }
 }

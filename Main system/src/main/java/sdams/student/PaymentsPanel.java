@@ -1,18 +1,10 @@
 package sdams.student;
 
-
-
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.net.CookieHandler;
 import java.time.DateTimeException;
 import java.time.LocalDate;
-import java.util.Map;
 import java.util.List;
 
 
@@ -32,7 +24,7 @@ public class PaymentsPanel extends JPanel {
     private Student student;
     private ClassRegistrationService registrationService;
     private PaymentService paymentService;
-    private Map<String, BigDecimal> prices;
+    private List<ClassInfo> classes;
     private StudentDashboard dashboard;
     private boolean updateRegistrationBox = false;
 
@@ -45,14 +37,14 @@ public class PaymentsPanel extends JPanel {
     private JTextField startDateField;
     private JTextField endDateField;
     private JTable table;
-    private DefaultTableModel tableModel;
+    private ReadOnlyTableModel tableModel;
 
     public PaymentsPanel(Student student, ClassRegistrationService registrationService, PaymentService paymentService,
-                         Map<String, BigDecimal> prices, StudentDashboard dashboard) {
+                         List<ClassInfo> classes, StudentDashboard dashboard) {
         this.student = student;
         this.registrationService = registrationService;
         this.paymentService = paymentService;
-        this.prices = prices;
+        this.classes = classes;
         this.dashboard = dashboard;
 
         setLayout(new BorderLayout(10, 15));
@@ -60,35 +52,30 @@ public class PaymentsPanel extends JPanel {
         setBackground(CONTENT_BG);
 
         JPanel topPanel = new JPanel();
-        topPanel.setOpaque(false);
+        topPanel.setLayout(new GridLayout(2, 1, 5, 10));
         topPanel.setBackground(CONTENT_BG);
 
-
-
-
-        //Payment Section
         JPanel paymentPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         paymentPanel.setBorder(BorderFactory.createTitledBorder("Make Payment"));
         paymentPanel.setBackground(CONTENT_BG);
 
         registrationBox = new JComboBox<>();
         registrationBox.setPreferredSize(new Dimension(100, 28));
+        registrationBox.setBackground(Color.WHITE);
+        registrationBox.setForeground(MAIN_TEXT);
 
         paymentMethodBox = new JComboBox<>(new String[] {"Card", "Cash", "Banking", "E-Wallet"});
+        paymentMethodBox.setBackground(Color.WHITE);
+        paymentMethodBox.setForeground(MAIN_TEXT);
+
         amountField = new JTextField(9);
         amountField.setEditable(false);
-
+        amountField.setBackground(Color.WHITE);
+        amountField.setForeground(MAIN_TEXT);
 
 
         JButton payButton = new JButton("Pay");
-        payButton.setBackground(new Color(11, 94, 181));
-        payButton.setForeground(Color.WHITE);
-        payButton.setFont(new Font("Arial", Font.BOLD, 14));
-        payButton.setFocusPainted(false);
-        payButton.setOpaque(true);
-        payButton.setContentAreaFilled(true);
-        payButton.setBorderPainted(false);
-        payButton.setPreferredSize(new Dimension(120, 40));
+        styleButton(payButton, PRIMARY_BTN, Color.WHITE);
 
         paymentPanel.add(new JLabel("Registration:"));
         paymentPanel.add(registrationBox);
@@ -98,19 +85,33 @@ public class PaymentsPanel extends JPanel {
         paymentPanel.add(paymentMethodBox);
         paymentPanel.add(payButton);
 
-        //Search filters
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         filterPanel.setBorder(BorderFactory.createTitledBorder("Payment History Filters"));
         filterPanel.setBackground(CONTENT_BG);
 
-        methodFilter = new JComboBox<>(new String[] {"All", "Card", "Cash", "Banking", "E-Wallet"});
-        statusFilter = new JComboBox<>(new String[] {"All", "Paid", "Refunded"});
+
+        methodFilter = new JComboBox<>(new String[] {"Card", "Cash", "Banking", "E-Wallet"});
+        methodFilter.setBackground(Color.WHITE);
+        methodFilter.setForeground(MAIN_TEXT);
+
+        statusFilter = new JComboBox<>(new String[] {"Paid", "Refunded"});
+        statusFilter.setBackground(Color.WHITE);
+        statusFilter.setForeground(MAIN_TEXT);
+
 
         startDateField = new JTextField(9);
+        startDateField.setBackground(Color.WHITE);
+        startDateField.setForeground(MAIN_TEXT);
+
         endDateField = new JTextField(9);
+        endDateField.setBackground(Color.WHITE);
+        endDateField.setForeground(MAIN_TEXT);
 
         JButton searchButton = new JButton("Search");
         JButton clearButton = new JButton("Clear");
+        styleButton(searchButton, PRIMARY_BTN, Color.WHITE);
+        styleButton(clearButton, DISABLED_BTN, MAIN_TEXT);
+
 
         filterPanel.add(new JLabel("Method:"));
         filterPanel.add(methodFilter);
@@ -123,11 +124,9 @@ public class PaymentsPanel extends JPanel {
 
         filterPanel.add(new JLabel("To"));
         filterPanel.add(endDateField);
-
         filterPanel.add(searchButton);
         filterPanel.add(clearButton);
 
-        topPanel.setLayout(new GridLayout(2, 1, 5, 10));
 
         topPanel.add(paymentPanel);
         topPanel.add(filterPanel);
@@ -155,34 +154,10 @@ public class PaymentsPanel extends JPanel {
         endDateField.setForeground(MAIN_TEXT);
         paymentMethodBox.setBackground(Color.WHITE);
 
-        searchButton.setBackground(new Color(11, 94, 181));
-        searchButton.setForeground(Color.WHITE);
-        searchButton.setFont(new Font("Arial", Font.BOLD, 14));
-        searchButton.setFocusPainted(false);
-        searchButton.setOpaque(true);
-        searchButton.setContentAreaFilled(true);
-        searchButton.setBorderPainted(false);
-        searchButton.setPreferredSize(new Dimension(120, 40));
 
-        clearButton.setBackground(new Color(232, 236, 243));
-        clearButton.setForeground(new Color(16, 24, 40));
-        clearButton.setFont(new Font("Arial", Font.BOLD, 14));
-        clearButton.setFocusPainted(false);
-        clearButton.setOpaque(true);
-        clearButton.setContentAreaFilled(true);
-        clearButton.setBorderPainted(false);
-        clearButton.setPreferredSize(new Dimension(120, 40));
-
-
-        //The payment history table
         String[] paymentColumns = {"Payment ID", "Registration", "Amount", "Date", "Method", "Status"};
 
-        tableModel = new DefaultTableModel(paymentColumns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+        tableModel = new ReadOnlyTableModel(paymentColumns);
 
         table = new JTable(tableModel);
         table.setRowHeight(30);
@@ -193,54 +168,42 @@ public class PaymentsPanel extends JPanel {
         table.setSelectionForeground(MAIN_TEXT);
         table.setGridColor(new Color(220, 224, 230));
         table.setRowHeight(30);
-
         table.getTableHeader().setBackground(TABLE_HEADER_BG);
         table.getTableHeader().setForeground(MAIN_TEXT);
         table.getTableHeader().setFont(new Font("Arial", Font.BOLD,14));
 
         add(new JScrollPane(table), BorderLayout.CENTER);
 
-        //The registration selection event
-        registrationBox.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (updateRegistrationBox) {
-                    displayAmount();
-                }
-            }
-    });
-
-        //The payment event for making payment
-        payButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                makePayment();
+        registrationBox.addActionListener(e -> {
+            if (!updateRegistrationBox) {
+                displayAmount();
             }
         });
 
-        //Search event to see the history
-        searchButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showHistory();
-            }
-        });
+        payButton.addActionListener(e -> makePayment());
+        searchButton.addActionListener(e -> showHistory());
 
-        //Clear the filters
-        clearButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                methodFilter.setSelectedItem("All");
-                statusFilter.setSelectedItem("All");
-                startDateField.setText("");
-                endDateField.setText("");
-                showHistory();
-            }
+        clearButton.addActionListener(e -> {
+            methodFilter.setSelectedItem("All");
+            statusFilter.setSelectedItem("All");
+            startDateField.setText("");
+            endDateField.setText("");
+            showHistory();
         });
 
 
     }
 
+    private void styleButton(JButton button, Color background, Color foreground) {
+        button.setBackground(background);
+        button.setForeground(foreground);
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(false);
+        button.setPreferredSize(new Dimension(120, 40));
+    }
 
     private void makePayment() {
         String registrationID = (String) registrationBox.getSelectedItem();
@@ -251,13 +214,15 @@ public class PaymentsPanel extends JPanel {
 
         try{
             ClassRegistration registration = registrationService.findRegistration(registrationID);
-            BigDecimal paymentAmount = prices.get(registration.getClassID());
+            ClassInfo info = ClassInfo.find(classes, registration.getClassID());
 
-            if (paymentAmount == null) {
+            if (info == null) {
                 showWarning("The price for this class is not available.");
                 return;
             }
 
+
+            double paymentAmount = info.getPrice();
             String method = (String) paymentMethodBox.getSelectedItem();
             paymentService.makePayment(registrationID, student.getID(), paymentAmount, method);
 
@@ -286,10 +251,10 @@ public class PaymentsPanel extends JPanel {
 
         try {
             ClassRegistration registration = registrationService.findRegistration(registrationID);
-            BigDecimal paymentAmount = prices.get(registration.getClassID());
+            ClassInfo info = ClassInfo.find(classes, registration.getClassID());
 
-            if (paymentAmount != null) {
-                amountField.setText(paymentAmount.toPlainString());
+            if (info != null) {
+                amountField.setText(String.valueOf(info.getPrice()));
             }
 
         }
@@ -343,8 +308,6 @@ public class PaymentsPanel extends JPanel {
             registrationBox.removeAllItems();
 
             List<ClassRegistration> registrations = registrationService.viewByStudent(student.getID());
-
-
             List<Payment> payments = paymentService.viewPaymentRecords(student.getID());
 
             for (ClassRegistration registration : registrations) {
@@ -353,7 +316,7 @@ public class PaymentsPanel extends JPanel {
                     continue;
                 }
 
-                if (!prices.containsKey(registration.getClassID())) {
+                if (ClassInfo.find(classes, registration.getClassID()) == null) {
                     continue;
                 }
 
@@ -375,9 +338,10 @@ public class PaymentsPanel extends JPanel {
 
             if (previousSelection != null) {
                 for (int i = 0; i < registrationBox.getItemCount(); i++) {
-                    registrationBox.getItemAt(i);
-                    registrationBox.setSelectedItem(previousSelection);
-                    break;
+                    if (previousSelection.equals(registrationBox.getItemAt(i))) {
+                        registrationBox.setSelectedItem(previousSelection);
+                        break;
+                    }
                 }
 
             }

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrator.java — before and after</title>
+<style>
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ececec;
+  color: #222;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.page {
+  padding: 16px 18px 28px 18px;
+}
+.topnav {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.topnav a { color: #0b5eb5; text-decoration: none; }
+.topnav a:hover { text-decoration: underline; }
+h1 {
+  font-size: 22px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+.path {
+  color: #555;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.note {
+  background: #fff8d6;
+  border: 1px solid #e6d48a;
+  border-left: 5px solid #d4b106;
+  padding: 10px 14px;
+  margin: 0 0 14px 0;
+  line-height: 1.45;
+  max-width: 1100px;
+}
+.legend {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  margin: 0 0 14px 0;
+  font-size: 13px;
+}
+.legend strong { margin-right: 8px; }
+.swatch {
+  display: inline-block;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  padding: 1px 8px;
+  margin: 0 14px 0 4px;
+  border: 1px solid #bbb;
+  vertical-align: middle;
+}
+.swatch.del { background: #f8c8c8; }
+.swatch.chg { background: #f7c6ce; }
+.swatch.add { background: #c8f0c8; }
+.swatch.same { background: #fff; }
+.hint { color: #555; margin-left: 6px; }
+
+table.diff {
+  width: max(100%, 1700px);
+  min-width: 1700px;
+  border-collapse: collapse;
+  border: 1px solid #b0b0b0;
+  background: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  table-layout: auto;
+  line-height: 1.45;
+}
+table.diff thead th {
+  background: #3d4f66;
+  color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 8px;
+  text-align: center;
+  border-bottom: 1px solid #2c3b4d;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+table.diff th.diff_next,
+table.diff td.diff_next {
+  width: 22px !important;
+  min-width: 22px;
+  max-width: 24px;
+  background: #e8edf3;
+  border-right: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+  text-align: center;
+  font-size: 11px;
+  color: #4a6280;
+}
+table.diff td.diff_header {
+  width: 42px !important;
+  min-width: 42px;
+  max-width: 48px;
+  text-align: right;
+  color: #666;
+  background: #f0f0f0;
+  padding: 0 7px;
+  border-right: 1px solid #ddd;
+  font-weight: normal;
+  user-select: none;
+}
+table.diff thead th.diff_header {
+  background: #3d4f66;
+  color: #fff;
+  width: auto;
+  max-width: none;
+}
+table.diff td {
+  vertical-align: top;
+  padding: 0 10px;
+  border-bottom: 1px solid #f2f2f2;
+}
+table.diff td[nowrap] {
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  width: 46%;
+}
+.diff_add { background-color: #c8f0c8; }
+.diff_chg { background-color: #f7c6ce; }
+.diff_sub { background-color: #f8c8c8; }
+span.diff_add { background-color: #8ee08e; }
+span.diff_chg { background-color: #f3a8b4; }
+span.diff_sub { background-color: #f3a0a0; text-decoration: line-through; }
+#section-login {
+  outline: 2px solid #0b5eb5;
+  outline-offset: -2px;
+}
+.index-list {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-width: 980px;
+}
+.index-list li {
+  border-top: 1px solid #e5e5e5;
+  padding: 12px 16px;
+}
+.index-list li:first-child { border-top: none; }
+.index-list a.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b5eb5;
+  text-decoration: none;
+  font-family: Consolas, "Courier New", monospace;
+}
+.index-list a.title:hover { text-decoration: underline; }
+.index-list .one-line {
+  margin: 4px 0 0 0;
+  color: #333;
+  line-height: 1.4;
+}
+.index-list .meta { color: #666; font-size: 12px; margin-top: 3px; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topnav"><a href="index.html">&larr; All files</a></div>
+  <h1>Administrator.java</h1>
+  <div class="path">sdams/administrator/Administrator.java</div>
+  <div class="note">Same idea as Manager: it now extends the student&#x27;s User and getRole() returns &quot;Administrator&quot; instead of the old User.ADMINISTRATOR constant, which no longer exists.</div>
+  <div class="legend">
+    <strong>How to read this:</strong>
+    old code is on the left, new code is on the right.
+    <span class="swatch del">removed</span>
+    <span class="swatch chg">changed</span>
+    <span class="swatch add">added</span>
+    <span class="swatch same">unchanged</span>
+    <span class="hint">Pink / red = removed or changed. Green = added. Line numbers are on both sides.</span>
+    &nbsp; This file:
+    0 line(s) removed,
+    1 line(s) changed,
+    2 line(s) added.
+  </div>
+  
+    <table class="diff" id="difflib_chg_to6__top"
+           cellspacing="0" cellpadding="0" rules="groups" >
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <thead><tr><th class="diff_next"><br /></th><th colspan="2" class="diff_header">Before (old)</th><th class="diff_next"><br /></th><th colspan="2" class="diff_header">After (new)</th></tr></thead>
+        <tbody>
+            <tr><td class="diff_next"><a href="#difflib_chg_to6__0">f</a></td><td class="diff_header" id="from6_1">1</td><td nowrap="nowrap">package&nbsp;sdams.administrator;</td><td class="diff_next"><a href="#difflib_chg_to6__0">f</a></td><td class="diff_header" id="to6_1">1</td><td nowrap="nowrap">package&nbsp;sdams.administrator;</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to6__0"><a href="#difflib_chg_to6__1">n</a></td><td class="diff_header"></td><td nowrap="nowrap"></td><td class="diff_next"><a href="#difflib_chg_to6__1">n</a></td><td class="diff_header" id="to6_2">2</td><td nowrap="nowrap"><span class="diff_add">&nbsp;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header"></td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to6_3">3</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;sdams.student.User;</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_2">2</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to6_4">4</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_3">3</td><td nowrap="nowrap">public&nbsp;class&nbsp;Administrator&nbsp;extends&nbsp;User&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to6_5">5</td><td nowrap="nowrap">public&nbsp;class&nbsp;Administrator&nbsp;extends&nbsp;User&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_4">4</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to6_6">6</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_5">5</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Administrator(String&nbsp;userID,&nbsp;String&nbsp;name,&nbsp;String&nbsp;contactNum,&nbsp;String&nbsp;password)&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to6_7">7</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Administrator(String&nbsp;userID,&nbsp;String&nbsp;name,&nbsp;String&nbsp;contactNum,&nbsp;String&nbsp;password)&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_6">6</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;super(userID,&nbsp;name,&nbsp;contactNum,&nbsp;password);</td><td class="diff_next"></td><td class="diff_header" id="to6_8">8</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;super(userID,&nbsp;name,&nbsp;contactNum,&nbsp;password);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_7">7</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to6_9">9</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_8">8</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to6_10">10</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_9">9</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;@Override</td><td class="diff_next"></td><td class="diff_header" id="to6_11">11</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;@Override</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_10">10</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;String&nbsp;getRole()&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to6_12">12</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;String&nbsp;getRole()&nbsp;{</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to6__1"><a href="#difflib_chg_to6__top">t</a></td><td class="diff_header" id="from6_11">11</td><td nowrap="nowrap"><span class="diff_sub">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;User.ADMINISTRATOR;</span></td><td class="diff_next"><a href="#difflib_chg_to6__top">t</a></td><td class="diff_header" id="to6_13">13</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;"Administrator";</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_12">12</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to6_14">14</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from6_13">13</td><td nowrap="nowrap">}</td><td class="diff_next"></td><td class="diff_header" id="to6_15">15</td><td nowrap="nowrap">}</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -9,8 +9,7 @@ package sdams.instructor;
  * @author Cheong Wen Kang
  */
 
-import sdams.general.User;
-import sdams.general.Roles;
+import sdams.student.User;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -100,7 +99,7 @@ public class Instructor extends User {
     //Method overriding
     @Override
     public String getRole(){
-        return Roles.INSTRUCTOR;
+        return "Instructor";
     }
     
     //Convert specializations to text

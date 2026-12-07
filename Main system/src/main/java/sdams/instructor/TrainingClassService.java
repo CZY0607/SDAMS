@@ -9,8 +9,6 @@ package sdams.instructor;
  * @author Cheong Wen Kang
  */
 
-import sdams.general.FileStore;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -18,12 +16,12 @@ import java.util.List;
 
 public class TrainingClassService {
     
-    private final FileStore classFile;
-    private final FileStore registrationFile;
+    private final InstructorFile classFile;
+    private final InstructorFile registrationFile;
     
     public TrainingClassService(){
-        classFile = new FileStore("training_classes.txt");
-        registrationFile = new FileStore("registrations.txt");
+        classFile = new InstructorFile("training_classes.txt");
+        registrationFile = new InstructorFile("registrations.txt");
     }
     
     //Automatic generete classID

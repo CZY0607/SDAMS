@@ -9,21 +9,19 @@ package sdams.instructor;
  * @author Cheong Wen Kang
  */
 
-import sdams.general.FileStore;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FacilityProblemService {
     
-    public final FileStore problemFile;
-    private final FileStore sequenceFile;
+    public final InstructorFile problemFile;
+    private final InstructorFile sequenceFile;
     
     //Constructor
     public FacilityProblemService(){
-        problemFile = new FileStore("facility_problems.txt");
-        sequenceFile = new FileStore("facility_problem_sequence.txt");
+        problemFile = new InstructorFile("facility_problems.txt");
+        sequenceFile = new InstructorFile("facility_problem_sequence.txt");
     }
     
     //Automatically generate problem ID

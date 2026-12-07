@@ -1,0 +1,20 @@
+Member 5 - Facilities Officer (Zhi Ying)
+Owner classes: FacilitiesOfficer, Equipment, EquipmentInventory, FacilitiesOfficerFrame (+ EquipmentFileHandler, Facilities_Validation, FacilitiesProblemHandler)
+Refreshed 2026-12-06 23:03 MYT (t24u).
+
+All files are byte-for-byte copies (no edits).
+
+FILE (size bytes, sha1 first 10)  <-  SOURCE
+  Equipment.java (2165 B, b871af7fbf)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\Equipment.java (uncommitted local version)
+  EquipmentFileHandler.java (2238 B, 4993c3b1ca)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\EquipmentFileHandler.java (uncommitted local version)
+  EquipmentInventory.java (3706 B, a1e1f36937)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\EquipmentInventory.java (uncommitted local version)
+  FacilitiesOfficer.java (695 B, abcdaabbcd)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\FacilitiesOfficer.java (uncommitted local version)
+  FacilitiesOfficerFrame.java (12181 B, 8fe4ae98fb)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\FacilitiesOfficerFrame.java (uncommitted local version)
+  FacilitiesProblemHandler.java (1377 B, 92d2ba246c)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\FacilitiesProblemHandler.java (uncommitted local version)
+  Facilities_Validation.java (1165 B, 08d9421747)  <-  D:\Downloads\Java\Assignment\SDAMS\Main system\src\main\java\sdams\facilities\Facilities_Validation.java (uncommitted local version)
+
+NOTES
+- Your CURRENT local files (some uncommitted). Identical to the repo-root D:\...\SDAMS\facilities\ copies.
+- The old c82a720 copies were replaced, as you asked.
+- ID rule: Facilities_Validation.valid_ID accepts only "E" + 3 digits (E001).
+- FacilitiesOfficer imports sdams.general.User/Roles and FacilitiesOfficerFrame imports sdams.general.Main/User; these no longer exist after the Main system rebuild (see to-do list).

@@ -1,18 +1,11 @@
 package sdams.student;
 
-
-
 import javax.swing.*;
-import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
 
 public class BookClassesPanel extends JPanel {
 
@@ -29,28 +22,27 @@ public class BookClassesPanel extends JPanel {
 
     private Student student;
     private ClassRegistrationService service;
-    private Map<String, BigDecimal> classPrices;
+    private List<ClassInfo> classes;
     private StudentDashboard studentDashboard;
 
     private JTextField searchField;
     private JTable table;
-    private DefaultTableModel tableModel;
+    private ReadOnlyTableModel tableModel;
 
     private JButton bookButton;
     private JButton rescheduleButton;
     private JButton cancelButton;
 
-    public BookClassesPanel(Student student, ClassRegistrationService service, Map<String, BigDecimal> classPrices, StudentDashboard studentDashboard) {
+    public BookClassesPanel(Student student, ClassRegistrationService service, List<ClassInfo> classes, StudentDashboard studentDashboard) {
         this.student = student;
         this.service = service;
-        this.classPrices = classPrices;
+        this.classes = this.classes;
         this.studentDashboard = studentDashboard;
 
         setLayout(new BorderLayout(10, 15));
         setBackground(CONTENT_BG);
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        //Search panel
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         searchPanel.setOpaque(false);
 
@@ -63,14 +55,9 @@ public class BookClassesPanel extends JPanel {
         searchButton.setBackground(PRIMARY_BTN);
         searchButton.setForeground(Color.BLACK);
 
+        styleButton(searchButton, PRIMARY_BTN, Color.WHITE);
+        styleButton(clearButton, DISABLED_BTN, MAIN_TEXT);
 
-        clearButton.setBackground(DISABLED_BTN);
-        clearButton.setBackground(MAIN_TEXT);
-        clearButton.setFocusPainted(false);
-        clearButton.setBorderPainted(false);
-
-
-        searchPanel.setBackground(CONTENT_BG);
         searchPanel.add(searchLabel);
         searchPanel.add(searchField);
         searchPanel.add(searchButton);
@@ -78,171 +65,58 @@ public class BookClassesPanel extends JPanel {
 
         add(searchPanel, BorderLayout.NORTH);
 
-        //Registration table
-
         String[] columns = {"Registration ID", "Class ID", "Booking Date", "Status"};
 
-        tableModel = new DefaultTableModel(columns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+        tableModel = new ReadOnlyTableModel(columns);
 
         table = new JTable(tableModel);
         table.setRowHeight(30);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setAutoCreateRowSorter(true);
         table.getTableHeader().setReorderingAllowed(false);
-        add(new JScrollPane(table), BorderLayout.CENTER);
-
-        //This will update the color when it is booked or not
-        table.getColumnModel().getColumn(3).setCellRenderer(
-                new DefaultTableCellRenderer() {
-                    @Override
-                    public Component getTableCellRendererComponent(
-                            JTable table, Object value, boolean isSelected,
-                            boolean hasFocus, int row, int column) {
-
-                        Component c = super.getTableCellRendererComponent(
-                                table, value, isSelected, hasFocus, row, column
-                        );
-
-                        if (!isSelected) {
-                            c.setBackground(Color.WHITE);
-                            c.setForeground(MAIN_TEXT);
-                        }
-
-                        if (value != null && value.toString().equals("Booked")) {
-                            c.setBackground(ACTIVE_STATUS_BG);
-                            c.setForeground(ACTIVE_STATUS_TEXT);
-                        }
-
-                        return c;
-                    }
-                }
-        );
-
-
-        //Action Buttons
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
-        buttonPanel.setOpaque(false);
-
-        bookButton = new JButton("Book Class");
-        rescheduleButton = new JButton("Reschedule");
-        cancelButton = new JButton("Cancel Booking");
-
-
-        bookButton = new JButton("Book Class");
-        rescheduleButton = new JButton("Reschedule");
-        cancelButton = new JButton("Cancel Booking");
-
-        bookButton.setBackground(new Color(11, 94, 181));
-        bookButton.setForeground(Color.WHITE);
-        bookButton.setFont(new Font("Arial", Font.BOLD, 14));
-        bookButton.setFocusPainted(false);
-        bookButton.setOpaque(true);
-        bookButton.setContentAreaFilled(true);
-        bookButton.setBorderPainted(false);
-
-        rescheduleButton.setBackground(new Color(232, 236, 243));
-        rescheduleButton.setForeground(new Color(16, 24, 40));
-        rescheduleButton.setFont(new Font("Arial", Font.BOLD, 14));
-        rescheduleButton.setFocusPainted(false);
-        rescheduleButton.setOpaque(true);
-        rescheduleButton.setContentAreaFilled(true);
-
-
-        cancelButton.setBackground(new Color(232, 236, 243));
-        cancelButton.setForeground(new Color(16, 24, 40));
-        cancelButton.setFont(new Font("Arial", Font.BOLD, 14));
-        cancelButton.setFocusPainted(false);
-        cancelButton.setOpaque(true);
-        cancelButton.setContentAreaFilled(true);
-
-        bookButton.setEnabled(true);
-        rescheduleButton.setEnabled(false);
-        cancelButton.setEnabled(false);
-
-
-
-        buttonPanel.add(bookButton);
-        buttonPanel.add(rescheduleButton);
-        buttonPanel.add(cancelButton);
-
-        add(buttonPanel, BorderLayout.SOUTH);
-        cancelButton.setEnabled(false);
-        rescheduleButton.setEnabled(false);
-
         table.setBackground(WHITE_BG);
         table.setForeground(MAIN_TEXT);
         table.setSelectionBackground(new Color(214, 228, 247));
         table.setSelectionForeground(MAIN_TEXT);
         table.setGridColor(new Color(220, 224, 230));
-        table.setRowHeight(30);
         table.getTableHeader().setBackground(TABLE_HEADER_BG);
         table.getTableHeader().setForeground(MAIN_TEXT);
         table.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
+
+        add(new JScrollPane(table), BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
+        buttonPanel.setBackground(CONTENT_BG);
+
+        bookButton = new JButton("Book");
+        rescheduleButton = new JButton("Reschedule");
+        cancelButton = new JButton("Cancel");
+
+        styleButton(bookButton, PRIMARY_BTN, Color.WHITE);
+        styleButton(rescheduleButton, DISABLED_BTN, MAIN_TEXT);
+        styleButton(cancelButton, DISABLED_BTN, MAIN_TEXT);
+
+        buttonPanel.add(bookButton);
+        buttonPanel.add(rescheduleButton);
+        buttonPanel.add(cancelButton);
+        add(buttonPanel, BorderLayout.SOUTH);
+
+        searchButton.addActionListener(e -> {
+            searchField.setText("");
+            showRegistrations();
+        });
+
+        bookButton.addActionListener(e -> bookClass());
+        rescheduleButton.addActionListener(e -> rescheduleBooking());
+        cancelButton.addActionListener(e -> cancelBooking());
+
+        bookButton.setEnabled(true);
+        rescheduleButton.setEnabled(false);
+        cancelButton.setEnabled(false);
 
         searchLabel.setForeground(MAIN_TEXT);
 
         searchField.setForeground(MAIN_TEXT);
         searchField.setBackground(Color.WHITE);
-
-
-
-
-
-        searchButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showRegistrations();
-            }
-        });
-
-
-        clearButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                searchField.setText("");
-                showRegistrations();
-            }
-        });
-
-        bookButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                bookClass();
-            }
-        });
-
-        rescheduleButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                rescheduleBooking();
-            }
-        });
-
-
-        cancelButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                cancelBooking();
-            }
-        });
-
-        //Buttons must be enabled only for active registrations
-        table.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                String status = selectedValue(3);
-                boolean bookedClass = "Booked".equals(status);
-
-                rescheduleButton.setEnabled(bookedClass);
-                cancelButton.setEnabled(bookedClass);
-
-            }
-        });
-
 
     }
 
@@ -262,9 +136,9 @@ public class BookClassesPanel extends JPanel {
     private String chooseClass(String title, String excludedClass) {
         List<String> choices = new ArrayList<>();
 
-        for (String choice : classPrices.keySet()) {
-            if (!choice.equals(excludedClass)) {
-                choices.add(choice);
+        for (ClassInfo info : classes) {
+            if (!info.getClassID().equals(excludedClass)) {
+                choices.add(info.getClassID());
             }
         }
 
@@ -311,7 +185,8 @@ public class BookClassesPanel extends JPanel {
     private void rescheduleBooking() {
         String registrationID = selectedValue(0);
 
-        if (registrationID == null) {
+        if (registrationID == null || !"Booked".equals(selectedValue(3))) {
+            showWarning("Please select a booked registration.");
             return;
         }
 
@@ -342,7 +217,8 @@ public class BookClassesPanel extends JPanel {
     private void cancelBooking() {
         String registrationID = selectedValue(0);
 
-        if (registrationID == null) {
+        if (registrationID == null || !"Booked".equals(selectedValue(3))) {
+            showWarning("Please select a booked registration.");
             return;
         }
 
@@ -385,9 +261,7 @@ public class BookClassesPanel extends JPanel {
 
     private void loadRegistrations(String classID) throws IOException {
 
-        List<ClassRegistration> registrations =
-                service.searchRegistration(classID, student.getID());
-
+        List<ClassRegistration> registrations = service.searchRegistration(classID, student.getID());
         tableModel.setRowCount(0);
 
         for (ClassRegistration registration : registrations) {
@@ -398,9 +272,6 @@ public class BookClassesPanel extends JPanel {
                     registration.getStatus()
             });
         }
-
-        cancelButton.setEnabled(false);
-        rescheduleButton.setEnabled(false);
     }
 
     private void showWarning(String message) {
@@ -409,6 +280,16 @@ public class BookClassesPanel extends JPanel {
 
     private void showFileError(String message) {
         JOptionPane.showMessageDialog(this, message, "File Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void styleButton(JButton button, Color background, Color foreground) {
+        button.setBackground(background);
+        button.setForeground(foreground);
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(false);
     }
 
 
