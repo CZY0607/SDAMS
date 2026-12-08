@@ -13,10 +13,10 @@ public class EquipmentInventory {
         EquipmentList.addAll(fileHandler.loadAll());
     }
 
-    public String addEquipment(String name, String category, int qty, String remark)
+    public String addEquipment(String name, String category, int qty, String remark, int minStock)
             throws IOException {
         String id = generateID();
-        Equipment equipment = new Equipment(id, name, category, qty, remark);
+        Equipment equipment = new Equipment(id, name, category, qty, remark, minStock);
         EquipmentList.add(equipment);
         fileHandler.saveAll(EquipmentList);
         return id;
@@ -55,8 +55,7 @@ public class EquipmentInventory {
         return null;
     }
 
-    public void updateEquipment(String id, String name, String category, int qty,
-                                String remark) throws IOException {
+    public void updateEquipment(String id, String name, String category, int qty, String remark, int minStock) throws IOException {
         Equipment equipment = findByID(id);
         if (equipment == null) {
             throw new IllegalArgumentException("Equipment " + id + " not found.");
@@ -66,6 +65,7 @@ public class EquipmentInventory {
         equipment.setCategory(category);
         equipment.setQuantity(qty);
         equipment.setRemark(remark);
+        equipment.setMinStock(minStock);
         fileHandler.saveAll(EquipmentList);
     }
 

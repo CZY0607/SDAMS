@@ -30,7 +30,7 @@ public class FacilitiesProblemHandler {
         if (p.getStatus().equals("RESOLVED")) {
             throw new IllegalArgumentException("This problem is already resolved.");
         }
-        p.updateStatus(newStatus);    // validation from Member 4's class
-        service.updateProblem(p);     // saves to the text file
+        p.updateStatus(newStatus);
+        service.updateProblem(p);
     }
 }

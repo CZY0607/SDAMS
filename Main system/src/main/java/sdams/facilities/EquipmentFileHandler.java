@@ -26,6 +26,7 @@ public class EquipmentFileHandler {
             dos.writeUTF(equipment.getCategory());
             dos.writeInt(equipment.getQty());
             dos.writeUTF(equipment.getRemark());
+            dos.writeInt(equipment.getMinStock());
         }
         dos.close();
     }
@@ -44,7 +45,8 @@ public class EquipmentFileHandler {
                 String category = dis.readUTF();
                 int qty = dis.readInt();
                 String remark = dis.readUTF();
-                list.add(new Equipment(id, name, category, qty, remark));
+                int minStock = dis.readInt();
+                list.add(new Equipment(id, name, category, qty, remark, minStock));
             }
             dis.close();
         } catch (FileNotFoundException e) {
