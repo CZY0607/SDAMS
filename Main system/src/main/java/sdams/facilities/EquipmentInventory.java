@@ -89,7 +89,10 @@ public class EquipmentInventory {
 
     public String generateStockReport(String keyword) {
         ArrayList<Equipment> searchResult = searchEquipment(keyword);
+        return buildStockReport(searchResult);
+    }
 
+    public String buildStockReport(ArrayList<Equipment> searchResult) {
         String report = "EQUIPMENT STOCK REPORT\n\n";
         if (searchResult.isEmpty()) {
             report += "No equipment found.";

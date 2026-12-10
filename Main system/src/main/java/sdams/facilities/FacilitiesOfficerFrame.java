@@ -21,6 +21,8 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.DocumentEvent;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
@@ -31,7 +33,7 @@ import sdams.student.User;
 import sdams.instructor.FacilityProblem;
 
 
-public class FacilitiesOfficerFrame extends JFrame implements ActionListener, DocumentListener, ListSelectionListener {
+public class FacilitiesOfficerFrame extends JFrame implements ActionListener, DocumentListener, ListSelectionListener, ChangeListener {
 
     private EquipmentInventory inventory;
     private AuthenticationService auth;
@@ -55,6 +57,8 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     private JButton btnCheckLowStock;
     private JTextField txtReportKeyword;
     private JButton btnGenerate;
+    private JButton btnShowAll;
+    private JTabbedPane tabs;
     private JTextArea txtReport;
     private JButton btnLogout;
     
@@ -94,10 +98,11 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
 
         add(buildHeader(), BorderLayout.NORTH);
 
-        JTabbedPane tabs = new JTabbedPane();
+        tabs = new JTabbedPane();
         tabs.addTab("Equipment", buildEquipmentTab());
         tabs.addTab("Facilities Problem", problemHandleTab());
         tabs.addTab("Stock Report", buildReportTab());
+        tabs.addChangeListener(this);
         add(tabs, BorderLayout.CENTER);
 
         refreshTable();
@@ -114,7 +119,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
 
         btnLogout = new JButton("Log out");
         btnLogout.addActionListener(this);
-        if (auth != null) {            // only useful when opened from the main system
+        if (auth != null) {
             header.add(btnLogout, BorderLayout.EAST);
         }
         return header;
@@ -195,7 +200,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     private JPanel problemHandleTab() {
         JPanel tab = new JPanel(new BorderLayout());
 
-        // NORTH: search bar
+
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(new JLabel("Search (ID, description or status):"));
         txtProblemSearch = new JTextField(20);
@@ -205,14 +210,14 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         top.add(btnProblemSearch);
         tab.add(top, BorderLayout.NORTH);
 
-        // CENTER: table of problems from the instructor's file
+
         String[] columns = {"ID", "Description", "Date", "Reporter", "Status"};
         problemModel = new DefaultTableModel(columns, 0);
         problemTable = new JTable(problemModel);
-        problemTable.setDefaultEditor(Object.class, null);   // cannot type in the table
+        problemTable.setDefaultEditor(Object.class, null);
         tab.add(new JScrollPane(problemTable), BorderLayout.CENTER);
 
-        // SOUTH: choose a new status and update
+
         JPanel bottom = new JPanel(new FlowLayout());
         bottom.add(new JLabel("New status:"));
         String[] statusList = {"REPORTED", "IN PROGRESS", "RESOLVED"};
@@ -231,12 +236,15 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         JPanel tab = new JPanel(new BorderLayout());
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Keyword (ID or name, blank = all):"));
+        top.add(new JLabel("Keyword(s) (ID or name, separate with comma):"));
         txtReportKeyword = new JTextField(20);
         top.add(txtReportKeyword);
         btnGenerate = new JButton("Generate");
         btnGenerate.addActionListener(this);
         top.add(btnGenerate);
+        btnShowAll = new JButton("Show All");
+        btnShowAll.addActionListener(this);
+        top.add(btnShowAll);
         tab.add(top, BorderLayout.NORTH);
 
         txtReport = new JTextArea();
@@ -278,8 +286,8 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                             "Problem " + id + " updated to " + status + ".",
                             "Success", JOptionPane.INFORMATION_MESSAGE);
                     refreshProblemTable();
-                    if (status.equals("RESOLVED")) {
-                        askAboutDamagedEquipment();
+                    if (status.equals("IN PROGRESS")) {
+                        recordDamagedEquipment();
                     }
                 }
             } else if (inventory == null) {
@@ -293,6 +301,9 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 deleteEquipment();
             } else if (source == btnGenerate) {
                 generateReport();
+            } else if (source == btnShowAll) {
+                txtReportKeyword.setText("");
+                showAllReport();
             } else if (source == btnCheckLowStock) {
                 showLowStockWarning();
             }
@@ -331,7 +342,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         if (e.getValueIsAdjusting()) {
             return;
         }
-        // Only the equipment table uses this listener.
+
         if (e.getSource() != table.getSelectionModel()) {
             return;
         }
@@ -403,8 +414,76 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     }
 
     private void generateReport() {
-        txtReport.setText(inventory.generateStockReport(txtReportKeyword.getText()));
-        txtReport.setCaretPosition(0);    // scroll back to the top
+        String[] keywords = txtReportKeyword.getText().split(",");
+        ArrayList<Equipment> result = new ArrayList<>();
+        String notFound = "";
+        boolean hasKeyword = false;
+
+        for (int i = 0; i < keywords.length; i++) {
+            String keyword = keywords[i].trim();
+            if (keyword.isEmpty()) {
+                continue;
+            }
+            hasKeyword = true;
+
+            ArrayList<Equipment> found = inventory.searchEquipment(keyword);
+            if (found.isEmpty()) {
+                if (!notFound.isEmpty()) {
+                    notFound = notFound + ", ";
+                }
+                notFound = notFound + keyword;
+            }
+
+            for (int j = 0; j < found.size(); j++) {
+                Equipment e = found.get(j);
+                if (!containsEquipment(result, e.getEquipmentID())) {
+                    result.add(e);
+                }
+            }
+        }
+
+        if (!hasKeyword) {
+            JOptionPane.showMessageDialog(this, "Please enter a keyword.",
+                    "No keyword", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (result.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No equipment found for: " + notFound,
+                    "Not found", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        txtReport.setText(inventory.buildStockReport(result));
+        txtReport.setCaretPosition(0);
+
+        if (!notFound.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No equipment found for: " + notFound,
+                    "Not found", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private boolean containsEquipment(ArrayList<Equipment> list, String equipmentID) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getEquipmentID().equalsIgnoreCase(equipmentID)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void showAllReport() {
+        if (inventory == null) {
+            return;
+        }
+        txtReport.setText(inventory.generateStockReport(""));
+        txtReport.setCaretPosition(0);
+    }
+
+    @Override
+    public void stateChanged(ChangeEvent e) {
+        if (e.getSource() == tabs && tabs.getSelectedIndex() == 2) {
+            showAllReport();
+        }
     }
 
     private void refreshTable() {
@@ -456,8 +535,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         }
     }
 
-    // Asked after a problem is marked RESOLVED. The problem file is not changed here.
-    private void askAboutDamagedEquipment() throws IOException {
+    private void recordDamagedEquipment() throws IOException {
         int answer = JOptionPane.showConfirmDialog(this,
                 "Was any equipment damaged?",
                 "Equipment damage", JOptionPane.YES_NO_OPTION);
@@ -470,48 +548,90 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             return;
         }
 
-        String equipmentID = JOptionPane.showInputDialog(this, "Enter the equipment ID:");
-        if (equipmentID == null) {
-            return;    // user pressed Cancel
-        }
-        Equipment item = inventory.findByID(equipmentID.trim());
-        if (item == null) {
-            JOptionPane.showMessageDialog(this,
-                    "Equipment " + equipmentID.trim() + " was not found.",
-                    "Not found", JOptionPane.WARNING_MESSAGE);
+        ArrayList<Equipment> equipmentList = inventory.viewAllEquipment();
+        if (equipmentList.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No equipment available.",
+                    "No equipment", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        String qtyText = JOptionPane.showInputDialog(this, "How many were damaged?");
-        if (qtyText == null) {
-            return;    // user pressed Cancel
-        }
-        int damaged;
-        try {
-            damaged = Integer.parseInt(qtyText.trim());
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Damaged quantity must be a whole number.",
-                    "Invalid input", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        if (damaged <= 0 || damaged > item.getQty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Damaged quantity must be more than 0 and not more than the current quantity ("
-                    + item.getQty() + ").",
-                    "Invalid input", JOptionPane.WARNING_MESSAGE);
-            return;
+        String[] options = new String[equipmentList.size()];
+        for (int i = 0; i < equipmentList.size(); i++) {
+            Equipment e = equipmentList.get(i);
+            options[i] = e.getEquipmentID() + " - " + e.getEquipmentName();
         }
 
+        String[] detailButtons = {"Continue", "Back", "Cancel"};
+        Equipment item = null;
+        boolean chosen = false;
+        while (!chosen) {
+            Object selected = JOptionPane.showInputDialog(this, "Select the damaged equipment:",
+                    "Damaged Equipment", JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+            if (selected == null) {
+                return;
+            }
+
+            String choice = selected.toString();
+            String equipmentID = choice.substring(0, choice.indexOf(" - "));
+            item = inventory.findByID(equipmentID);
+
+            int detailChoice = JOptionPane.showOptionDialog(this,
+                    "Equipment ID: " + item.getEquipmentID()
+                    + "\nName: " + item.getEquipmentName()
+                    + "\nCategory: " + item.getCategory()
+                    + "\nCurrent Quantity: " + item.getQty()
+                    + "\nMinimum Stock: " + item.getMinStock(),
+                    "Equipment Details", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,
+                    null, detailButtons, detailButtons[0]);
+
+            if (detailChoice == 0) {
+                chosen = true;
+            } else if (detailChoice == 1) {
+              
+            } else {
+                return;
+            }
+        }
+
+        int damaged = 0;
+        boolean valid = false;
+        while (!valid) {
+            String qtyText = JOptionPane.showInputDialog(this, "How many were damaged?");
+            if (qtyText == null) {
+                return;
+            }
+            try {
+                damaged = Integer.parseInt(qtyText.trim());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Damaged quantity must be a whole number.",
+                        "Invalid input", JOptionPane.WARNING_MESSAGE);
+                continue;
+            }
+            if (damaged <= 0) {
+                JOptionPane.showMessageDialog(this, "Damaged quantity must be more than 0.",
+                        "Invalid input", JOptionPane.WARNING_MESSAGE);
+            } else if (damaged > item.getQty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Damaged quantity cannot be more than the current quantity ("
+                        + item.getQty() + ").",
+                        "Invalid input", JOptionPane.WARNING_MESSAGE);
+            } else {
+                valid = true;
+            }
+        }
+
+        int oldQty = item.getQty();
         inventory.updateEquipment(
                 item.getEquipmentID(),
                 item.getEquipmentName(),
                 item.getCategory(),
-                item.getQty() - damaged,
+                oldQty - damaged,
                 item.getRemark(),
                 item.getMinStock());
         refreshTable();
         JOptionPane.showMessageDialog(this,
-                "Quantity of " + item.getEquipmentID() + " reduced by " + damaged + ".",
+                "Quantity of " + item.getEquipmentID() + " " + item.getEquipmentName()
+                + " reduced from " + oldQty + " to " + (oldQty - damaged) + ".",
                 "Success", JOptionPane.INFORMATION_MESSAGE);
     }
 
