@@ -52,6 +52,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     private JButton btnUpdate;
     private JButton btnDelete;
     private JButton btnClear;
+    private JButton btnCheckLowStock;
     private JTextField txtReportKeyword;
     private JButton btnGenerate;
     private JTextArea txtReport;
@@ -101,7 +102,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
 
         refreshTable();
         refreshProblemTable();
-        showLowStockWarning();
     }
 
     private JPanel buildHeader() {
@@ -127,7 +127,16 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         txtSearch = new JTextField(20);
         txtSearch.getDocument().addDocumentListener(this);
         searchPanel.add(txtSearch);
-        tab.add(searchPanel, BorderLayout.NORTH);
+
+        JPanel lowStockPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        btnCheckLowStock = new JButton("Check Low Stock");
+        btnCheckLowStock.addActionListener(this);
+        lowStockPanel.add(btnCheckLowStock);
+
+        JPanel searchRow = new JPanel(new BorderLayout());
+        searchRow.add(searchPanel, BorderLayout.WEST);
+        searchRow.add(lowStockPanel, BorderLayout.EAST);
+        tab.add(searchRow, BorderLayout.NORTH);
 
 
         String[] columns = {"ID", "Name", "Category", "Quantity", "Remark", "Minimum Stock"};
@@ -284,6 +293,8 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 deleteEquipment();
             } else if (source == btnGenerate) {
                 generateReport();
+            } else if (source == btnCheckLowStock) {
+                showLowStockWarning();
             }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Quantity and Minimum Stock must be whole numbers.",
@@ -350,7 +361,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 "Success", JOptionPane.INFORMATION_MESSAGE);
         clearForm();
         refreshTable();
-        showLowStockWarning();
     }
 
     private void updateEquipment() throws IOException {
@@ -370,7 +380,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 "Success", JOptionPane.INFORMATION_MESSAGE);
         clearForm();
         refreshTable();
-        showLowStockWarning();
     }
 
     private void deleteEquipment() throws IOException {
@@ -501,7 +510,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 item.getRemark(),
                 item.getMinStock());
         refreshTable();
-        showLowStockWarning();
         JOptionPane.showMessageDialog(this,
                 "Quantity of " + item.getEquipmentID() + " reduced by " + damaged + ".",
                 "Success", JOptionPane.INFORMATION_MESSAGE);
@@ -513,15 +521,17 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         }
         ArrayList<Equipment> lowList = low.getLowStockList(inventory.viewAllEquipment());
         if (lowList.isEmpty()) {
-            return;                       // nothing low, no pop-up
+            JOptionPane.showMessageDialog(this, "All equipment stock is sufficient.",
+                    "Low Stock Check", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            String msg = "These items are low in stock:\n\n";
+            for (int i = 0; i < lowList.size(); i++) {
+                Equipment e = lowList.get(i);
+                msg = msg + e.getEquipmentID() + " " + e.getEquipmentName()
+                        + ": " + e.getQty() + " left (minimum " + e.getMinStock() + ")\n";
+            }
+            JOptionPane.showMessageDialog(this, msg, "Low Stock Warning", JOptionPane.WARNING_MESSAGE);
         }
-        String msg = "These items are low in stock:\n\n";
-        for (int i = 0; i < lowList.size(); i++) {
-            Equipment e = lowList.get(i);
-            msg = msg + e.getEquipmentID() + " " + e.getEquipmentName()
-                    + ": " + e.getQty() + " left (minimum " + e.getMinStock() + ")\n";
-        }
-        JOptionPane.showMessageDialog(this, msg, "Low Stock Warning", JOptionPane.WARNING_MESSAGE);
     }
 
     private void clearForm() {
