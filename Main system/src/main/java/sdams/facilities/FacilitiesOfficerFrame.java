@@ -75,11 +75,11 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             inventory = new EquipmentInventory();
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this,
-                    "Cannot read data/equipment.dat: " + ex.getMessage(),
+                    "Cannot read data/equipment.txt: " + ex.getMessage(),
                     "Load error", JOptionPane.ERROR_MESSAGE);
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this,
-                    "equipment.dat contains invalid data: " + ex.getMessage(),
+                    "equipment.txt contains invalid data: " + ex.getMessage(),
                     "Load error", JOptionPane.ERROR_MESSAGE);
         }
         low = new LowStockAlert();

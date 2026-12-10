@@ -1,57 +1,69 @@
 package sdams.facilities;
 
-import java.io.BufferedOutputStream;
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class EquipmentFileHandler {
 
-    // Rewrites the whole list into data/equipment.dat (count first, then every item).
+    // id|name|category|qty|remark|minStock
     public void saveAll(ArrayList<Equipment> list) throws IOException {
         new File("data").mkdirs();   // make sure the data folder exists
-            FileOutputStream fos = new FileOutputStream("data/equipment.dat");
-            BufferedOutputStream bos = new BufferedOutputStream(fos);
-            DataOutputStream dos = new DataOutputStream(bos);
-        dos.writeInt(list.size());
-        for (Equipment equipment : list) {
-            dos.writeUTF(equipment.getEquipmentID());
-            dos.writeUTF(equipment.getEquipmentName());
-            dos.writeUTF(equipment.getCategory());
-            dos.writeInt(equipment.getQty());
-            dos.writeUTF(equipment.getRemark());
-            dos.writeInt(equipment.getMinStock());
+        PrintWriter writer = new PrintWriter(new FileWriter("data/equipment.txt"));
+        for (int i = 0; i < list.size(); i++) {
+            Equipment equipment = list.get(i);
+            String line = clean(equipment.getEquipmentID())
+                    + "|" + clean(equipment.getEquipmentName())
+                    + "|" + clean(equipment.getCategory())
+                    + "|" + equipment.getQty()
+                    + "|" + clean(equipment.getRemark())
+                    + "|" + equipment.getMinStock();
+            writer.println(line);
         }
-        dos.close();
+        writer.close();
     }
 
-    // Reads the items back in exactly the same order they were written.
     public ArrayList<Equipment> loadAll() throws IOException {
         ArrayList<Equipment> list = new ArrayList<>();
-        try {
-            FileInputStream fis = new FileInputStream("data/equipment.dat");
-            BufferedInputStream bis = new BufferedInputStream(fis);
-            DataInputStream dis = new DataInputStream(bis);
-            int count = dis.readInt();
-            for (int i = 0; i < count; i++) {
-                String id = dis.readUTF();
-                String name = dis.readUTF();
-                String category = dis.readUTF();
-                int qty = dis.readInt();
-                String remark = dis.readUTF();
-                int minStock = dis.readInt();
+        File file = new File("data/equipment.txt");
+        if (!file.exists()) {
+            return list;
+        }
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+        String line;
+        while ((line = reader.readLine()) != null) {
+            if (!line.trim().isEmpty()) {
+                String[] fields = line.split("\\|", -1);
+                if (fields.length != 6) {
+                    reader.close();
+                    throw new IOException("Invalid line in data/equipment.txt: " + line);
+                }
+                String id = fields[0];
+                String name = fields[1];
+                String category = fields[2];
+                int qty = Integer.parseInt(fields[3]);
+                String remark = fields[4];
+                int minStock = Integer.parseInt(fields[5]);
                 list.add(new Equipment(id, name, category, qty, remark, minStock));
             }
-            dis.close();
-        } catch (FileNotFoundException e) {
-            // first run: no file yet, so just return the empty list
         }
+        reader.close();
         return list;
     }
+
+    private String clean(String value) {
+        if (value == null) {
+            return "";
+        }
+        String result = value.replace("|", "/");
+        result = result.replace("\r", " ");
+        result = result.replace("\n", " ");
+        return result;
+    }
 }
+
+

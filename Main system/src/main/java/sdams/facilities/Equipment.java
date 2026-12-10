@@ -12,7 +12,6 @@ public class Equipment {
     
     public Equipment(String equipmentID, String Name, String category, int qty, String remark, int minStock){
         
-        //validate ID first
         this.equipmentID = Facilities_Validation.valid_ID(equipmentID);
         
         equipmentName = Facilities_Validation.valid_string(Name,"EquipmentName");

@@ -10,13 +10,15 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import sdams.student.User;
+import sdams.login.LoginFrame;
+import sdams.login.AuthenticationService;
 
 public class AdministratorFrame extends JFrame {
 
     public AdministratorFrame(UserService service, User currentUser) {
         setTitle("SDAMS - Administrator");
         setSize(900, 550);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
         PaymentPanel paymentPanel = new PaymentPanel(service);
@@ -37,7 +39,14 @@ public class AdministratorFrame extends JFrame {
         btnLogout.addActionListener(e -> {
             int choice = JOptionPane.showConfirmDialog(this, "Do you want to logout?", "Logout", JOptionPane.YES_NO_OPTION);
             if (choice == JOptionPane.YES_OPTION) {
-                dispose();
+                AuthenticationService auth = 
+                        new AuthenticationService(service);
+                
+                LoginFrame loginFrame = new LoginFrame(auth);
+                loginFrame.setLocationRelativeTo(null);
+                loginFrame.setVisible(true);
+                
+                this.dispose();
             }
         });
     }

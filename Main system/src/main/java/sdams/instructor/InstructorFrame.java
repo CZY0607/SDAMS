@@ -206,8 +206,6 @@ public class InstructorFrame extends javax.swing.JFrame {
         lblRatingsTitle = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         txtRatingStudentID = new javax.swing.JTextField();
-        jLabel13 = new javax.swing.JLabel();
-        txtRatingClassID = new javax.swing.JTextField();
         jSeparator1 = new javax.swing.JSeparator();
         btnViewRatings = new javax.swing.JButton();
         btnSearchRatings = new javax.swing.JButton();
@@ -551,12 +549,9 @@ public class InstructorFrame extends javax.swing.JFrame {
         lblRatingsTitle.setText("My Instructor Ratings");
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel12.setText("Student ID");
+        jLabel12.setText("Search by Student ID, Class ID, Score or Feedback");
 
         txtRatingStudentID.addActionListener(this::txtRatingStudentIDActionPerformed);
-
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel13.setText("Class ID");
 
         btnViewRatings.setText("View Ratings");
         btnViewRatings.addActionListener(this::btnViewRatingsActionPerformed);
@@ -623,23 +618,18 @@ public class InstructorFrame extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane4)
+                            .addComponent(pnlAverageRating, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(pnlInstructorRatingsLayout.createSequentialGroup()
                                 .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(pnlInstructorRatingsLayout.createSequentialGroup()
-                                        .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtRatingStudentID, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(209, 209, 209)
-                                        .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtRatingClassID, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(lblRatingsTitle)
-                                    .addGroup(pnlInstructorRatingsLayout.createSequentialGroup()
-                                        .addComponent(btnViewRatings)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(btnSearchRatings)))
+                                    .addComponent(jLabel12)
+                                    .addComponent(lblRatingsTitle))
                                 .addGap(0, 0, Short.MAX_VALUE))
-                            .addComponent(pnlAverageRating, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addGroup(pnlInstructorRatingsLayout.createSequentialGroup()
+                                .addComponent(txtRatingStudentID)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnSearchRatings)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnViewRatings))))
                     .addComponent(jSeparator1))
                 .addContainerGap())
         );
@@ -655,18 +645,14 @@ public class InstructorFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlInstructorRatingsLayout.createSequentialGroup()
-                        .addComponent(jLabel13)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(28, 28, 28)
                         .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtRatingClassID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtRatingStudentID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(txtRatingStudentID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnSearchRatings)
+                            .addComponent(btnViewRatings)))
                     .addComponent(jLabel12))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pnlInstructorRatingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnSearchRatings)
-                    .addComponent(btnViewRatings))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -1277,9 +1263,9 @@ try {
         try{
          
             refreshRatingTable();
+            tblRatings.setRowSorter(null);
             
             txtRatingStudentID.setText("");
-            txtRatingClassID.setText("");
             
             JOptionPane.showMessageDialog(
                     this,
@@ -1308,52 +1294,45 @@ try {
         // TODO add your handling code here:
         
         try{
-          
-            String studentID = txtRatingStudentID.getText().trim();
-            String classID = txtRatingClassID.getText().trim();
-           
-            if(studentID.isEmpty() && classID.isEmpty()){
-                throw new IllegalArgumentException("Please enter a Student ID or Class ID.");
-            }
-           
-            List<InstructorRating> ratings = 
-                    ratingService.searchRating(
-                            instructorID,
-                            studentID,
-                            classID
-                    );
-           
-            DefaultTableModel model = (DefaultTableModel) tblRatings.getModel();
-         
-            model.setRowCount(0);
-          
-            for(InstructorRating rating : ratings){
-                
-                model.addRow(new Object[]{
-                    rating.getRatingID(),
-                    rating.getStudentID(),
-                    rating.getClassID(),
-                    rating.getScore(),
-                    rating.getFeedback(),
-                    rating.getRatingDate()
-                });
-            }
             
-            //Inform user if no result
-            if(ratings.isEmpty()){
-                JOptionPane.showMessageDialog(
-                        this,
-                        "No matching ratings. found.");
-            }
+            String keyword = txtRatingStudentID.getText().trim();
             
-        }catch (Exception e){
+            refreshRatingTable();
             
-            JOptionPane.showMessageDialog(
-                    this,
-                    e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
+            DefaultTableModel model = 
+                    (DefaultTableModel) tblRatings.getModel();
+
+            javax.swing.table.TableRowSorter<
+                    DefaultTableModel> sorter =
+                    new javax.swing.table.TableRowSorter<>(model);
+            
+            tblRatings.setRowSorter(sorter);
+            
+            if(keyword.isEmpty()){
+                sorter.setRowFilter(null);
+            }else{
+                sorter.setRowFilter(
+                    javax.swing.RowFilter.regexFilter(
+                        "(?i)" + java.util.regex.Pattern.quote(keyword),
+                        0, 1, 2, 3, 4, 5
+                )
             );
+        }
+        
+        if(tblRatings.getRowCount() == 0){
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "No matching ratings found."
+            );
+        }
+        
+    }catch (Exception e){
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Search Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );    
         }
     }//GEN-LAST:event_btnSearchRatingsActionPerformed
 
@@ -1547,7 +1526,6 @@ try {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
@@ -1588,7 +1566,6 @@ try {
     private javax.swing.JTextField txtFee;
     private javax.swing.JTextField txtProblemID;
     private javax.swing.JTextField txtProblemStatus;
-    private javax.swing.JTextField txtRatingClassID;
     private javax.swing.JTextField txtRatingStudentID;
     private javax.swing.JTextField txtSchedule;
     private javax.swing.JTextField txtSearchClass;
