@@ -1,0 +1,6 @@
+FP001|Torn tatami mat near the entrance|2026-12-03|I001|RESOLVED
+FP002|Broken punching bag chain in the training hall|2026-12-04|I002|IN PROGRESS
+FP003|Air conditioner leaking onto the floor|2026-12-05|I001|REPORTED
+FP004|Loose mirror panel on the east wall|2026-12-02|I003|RESOLVED
+FP005|Flickering light in the changing room|2026-12-06|I002|IN PROGRESS
+FP006|Cracked window in the equipment room|2026-12-01|I003|RESOLVED

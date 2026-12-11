@@ -23,22 +23,11 @@ public class EquipmentInventory {
     }
 
     public ArrayList<Equipment> searchEquipment(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) {
-            return EquipmentList;
-        }
-
-        String lowerKeyword = keyword.trim().toLowerCase();
         ArrayList<Equipment> searchResult = new ArrayList<>();
 
         for (Equipment equipment : EquipmentList) {
-            boolean idMatches = equipment.getEquipmentID()
-                    .toLowerCase()
-                    .contains(lowerKeyword);
-            boolean nameMatches = equipment.getEquipmentName()
-                    .toLowerCase()
-                    .contains(lowerKeyword);
-
-            if (idMatches || nameMatches) {
+            if (SearchFilter.matchKeyword(equipment.getEquipmentID(),
+                    equipment.getEquipmentName(), keyword)) {
                 searchResult.add(equipment);
             }
         }

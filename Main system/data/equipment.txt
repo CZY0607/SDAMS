@@ -1,0 +1,12 @@
+E001|Boxing Gloves|Protective|12|Good condition|5
+E002|Head Guard|Protective|8|Good condition|4
+E003|Chest Protector|Protective|6|Straps slightly worn|3
+E004|Shin Guards|Protective|3|Good condition|5
+E005|Groin Guard|Protective|7|Good condition|3
+E006|Focus Mitts|Training|10|Good condition|4
+E007|Kicking Pads|Training|9|Good condition|4
+E008|Punching Bag|Training|4|Chain on one bag is loose|2
+E009|Tatami Mats|Mats|18|Good condition|8
+E010|Puzzle Foam Mats|Mats|2|Two mats have small tears|4
+E011|First Aid Kit|Safety|5|Restocked this month|2
+E012|Fire Extinguisher|Safety|1|Inspection tag is current|2

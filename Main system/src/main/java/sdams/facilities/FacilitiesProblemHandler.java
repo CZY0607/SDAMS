@@ -10,12 +10,8 @@ public class FacilitiesProblemHandler {
 
     public ArrayList<FacilityProblem> searchProblems(String keyword) {
         ArrayList<FacilityProblem> result = new ArrayList<>();
-        String k = keyword.trim().toLowerCase();
         for (FacilityProblem p : service.viewAllProblems()) {
-            if (k.isEmpty()
-                    || p.getProblemID().toLowerCase().contains(k)
-                    || p.getDescription().toLowerCase().contains(k)
-                    || p.getStatus().toLowerCase().contains(k)) {
+            if (SearchFilter.matchKeyword(p.getProblemID(), p.getDescription(), keyword)) {
                 result.add(p);
             }
         }

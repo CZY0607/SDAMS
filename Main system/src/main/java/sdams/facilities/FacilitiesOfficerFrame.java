@@ -42,6 +42,8 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     private FacilitiesProblemHandler problemHandler;
     
     private JTextField txtSearch;
+    private JComboBox<String> cboCategoryFilter;
+    private boolean updatingCategories = false;
     private JTable table;
     private DefaultTableModel tableModel;
     private JTextField txtID;        
@@ -63,7 +65,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     private JButton btnLogout;
     
     private JTextField txtProblemSearch;
-    private JButton btnProblemSearch;
+    private JComboBox<String> cboStatusFilter;
     private JTable problemTable;
     private DefaultTableModel problemModel;
     private JComboBox<String> cboStatus;
@@ -105,6 +107,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         tabs.addChangeListener(this);
         add(tabs, BorderLayout.CENTER);
 
+        loadCategories();
         refreshTable();
         refreshProblemTable();
     }
@@ -132,6 +135,11 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         txtSearch = new JTextField(20);
         txtSearch.getDocument().addDocumentListener(this);
         searchPanel.add(txtSearch);
+        searchPanel.add(new JLabel("Category:"));
+        cboCategoryFilter = new JComboBox<>();
+        cboCategoryFilter.addItem("All");
+        cboCategoryFilter.addActionListener(this);
+        searchPanel.add(cboCategoryFilter);
 
         JPanel lowStockPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         btnCheckLowStock = new JButton("Check Low Stock");
@@ -202,12 +210,15 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
 
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Search (ID, description or status):"));
+        top.add(new JLabel("Search (ID or description):"));
         txtProblemSearch = new JTextField(20);
+        txtProblemSearch.getDocument().addDocumentListener(this);
         top.add(txtProblemSearch);
-        btnProblemSearch = new JButton("Search");
-        btnProblemSearch.addActionListener(this);
-        top.add(btnProblemSearch);
+        top.add(new JLabel("Status:"));
+        String[] filterList = {"All", "REPORTED", "IN PROGRESS", "RESOLVED"};
+        cboStatusFilter = new JComboBox<>(filterList);
+        cboStatusFilter.addActionListener(this);
+        top.add(cboStatusFilter);
         tab.add(top, BorderLayout.NORTH);
 
 
@@ -271,7 +282,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             return;
         }
         try {
-            if (source == btnProblemSearch) {
+            if (source == cboStatusFilter) {
                 refreshProblemTable();
             } else if (source == btnUpdateStatus) {
                 int row = problemTable.getSelectedRow();
@@ -306,6 +317,10 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
                 showAllReport();
             } else if (source == btnCheckLowStock) {
                 showLowStockWarning();
+            } else if (source == cboCategoryFilter) {
+                if (!updatingCategories) {
+                    refreshTable();
+                }
             }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Quantity and Minimum Stock must be whole numbers.",
@@ -324,17 +339,25 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
 
     @Override
     public void insertUpdate(DocumentEvent e) {
-        refreshTable();
+        searchChanged(e);
     }
 
     @Override
     public void removeUpdate(DocumentEvent e) {
-        refreshTable();
+        searchChanged(e);
     }
 
     @Override
     public void changedUpdate(DocumentEvent e) {
-        refreshTable();
+        searchChanged(e);
+    }
+
+    private void searchChanged(DocumentEvent e) {
+        if (txtProblemSearch != null && e.getDocument() == txtProblemSearch.getDocument()) {
+            refreshProblemTable();
+        } else {
+            refreshTable();
+        }
     }
 
     @Override
@@ -371,6 +394,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         JOptionPane.showMessageDialog(this, "Equipment " + newID + " added.",
                 "Success", JOptionPane.INFORMATION_MESSAGE);
         clearForm();
+        loadCategories();
         refreshTable();
     }
 
@@ -390,6 +414,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         JOptionPane.showMessageDialog(this, "Equipment " + id + " updated.",
                 "Success", JOptionPane.INFORMATION_MESSAGE);
         clearForm();
+        loadCategories();
         refreshTable();
     }
 
@@ -410,6 +435,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         JOptionPane.showMessageDialog(this, "Equipment " + id + " deleted.",
                 "Success", JOptionPane.INFORMATION_MESSAGE);
         clearForm();
+        loadCategories();
         refreshTable();
     }
 
@@ -486,14 +512,59 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         }
     }
 
+    private void loadCategories() {
+        if (inventory == null) {
+            return;
+        }
+        String selected = "All";
+        if (cboCategoryFilter.getSelectedItem() != null) {
+            selected = cboCategoryFilter.getSelectedItem().toString();
+        }
+
+        updatingCategories = true;
+        cboCategoryFilter.removeAllItems();
+        cboCategoryFilter.addItem("All");
+        ArrayList<Equipment> list = inventory.viewAllEquipment();
+        for (int i = 0; i < list.size(); i++) {
+            String category = list.get(i).getCategory().trim();
+            boolean found = category.isEmpty();
+            for (int j = 0; j < cboCategoryFilter.getItemCount(); j++) {
+                if (cboCategoryFilter.getItemAt(j).equalsIgnoreCase(category)) {
+                    found = true;
+                }
+            }
+            if (!found) {
+                cboCategoryFilter.addItem(category);
+            }
+        }
+        cboCategoryFilter.setSelectedIndex(0);
+        for (int j = 0; j < cboCategoryFilter.getItemCount(); j++) {
+            if (cboCategoryFilter.getItemAt(j).equalsIgnoreCase(selected)) {
+                cboCategoryFilter.setSelectedIndex(j);
+            }
+        }
+        updatingCategories = false;
+    }
+
     private void refreshTable() {
         if (inventory == null) {
             return;
         }
-        ArrayList<Equipment> result = inventory.searchEquipment(txtSearch.getText());
+
+        String selectedCategory = "All";
+        if (cboCategoryFilter.getSelectedItem() != null) {
+            selectedCategory = cboCategoryFilter.getSelectedItem().toString();
+        }
 
         tableModel.setRowCount(0);
-        for (Equipment equipment : result) {
+        for (Equipment equipment : inventory.viewAllEquipment()) {
+            if (!SearchFilter.matchKeyword(equipment.getEquipmentID(),
+                    equipment.getEquipmentName(), txtSearch.getText())) {
+                continue;
+            }
+            if (!SearchFilter.matchFilter(equipment.getCategory(), selectedCategory)) {
+                continue;
+            }
             Object[] row = {
                 equipment.getEquipmentID(),
                 equipment.getEquipmentName(),
@@ -516,9 +587,16 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             if (txtProblemSearch != null) {
                 keyword = txtProblemSearch.getText();
             }
+            String selectedStatus = "All";
+            if (cboStatusFilter != null && cboStatusFilter.getSelectedItem() != null) {
+                selectedStatus = cboStatusFilter.getSelectedItem().toString();
+            }
             ArrayList<FacilityProblem> list = problemHandler.searchProblems(keyword);
             for (int i = 0; i < list.size(); i++) {
                 FacilityProblem p = list.get(i);
+                if (!SearchFilter.matchFilter(p.getStatus(), selectedStatus)) {
+                    continue;
+                }
                 Object[] row = {
                     p.getProblemID(),
                     p.getDescription(),
