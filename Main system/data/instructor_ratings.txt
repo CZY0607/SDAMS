@@ -1,0 +1,6 @@
+T001|I001|S001|C001|5|Clear explanation of every technique.|2026-12-02
+T002|I001|S002|C001|4|Good class, a bit fast for beginners.|2026-12-02
+T003|I002|S002|C002|5|Very patient and encouraging.|2026-12-04
+T004|I003|S001|C003|4|Tough workout, learned a lot.|2026-12-06
+T005|I003|S003|C003|3|Good drills but started late.|2026-12-06
+T006|I003|S005|C003|4|Helpful corrections on my form.|2026-12-07

@@ -1,3 +1,12 @@
-Manager|M001|Default Manager|0123456789|manager123|
-Administrator|A001|Default Administrator|0129876543|admin123|
-Facilities Officer|F001|TESTING|123456789|facilities|
+Manager|M001|Rahman Ismail|0123456789|manager123|
+Administrator|A001|Nurul Aina|0129876543|admin123|
+Facilities Officer|F001|Farid Hassan|0134567890|facilities|
+Instructor|I001|Ahmad Faizal|0112345678|pass1234|Karate
+Instructor|I002|Sarah Tan|0123344556|pass1234|Taekwondo
+Instructor|I003|Kevin Lim|0167788990|pass1234|Muay Thai
+Attendance Officer|T001|Lim Wei Ling|0145566778|pass1234|
+Student|S001|Ali Bin Abu|0171234567|pass1234|Active
+Student|S002|Mei Ling Wong|0182345678|pass1234|Active
+Student|S003|Raj Kumar|0193456789|pass1234|Active
+Student|S004|Nurul Huda|0124567890|pass1234|Active
+Student|S005|Daniel Lee|0135678901|pass1234|Active
