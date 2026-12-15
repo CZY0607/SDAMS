@@ -1,75 +1,29 @@
 package sdams.facilities;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
 import javax.swing.event.DocumentEvent;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
+import sdams.instructor.FacilityProblem;
 import sdams.login.AuthenticationService;
 import sdams.login.LoginFrame;
 import sdams.student.User;
-import sdams.instructor.FacilityProblem;
 
+public class FacilitiesOfficerFrame extends javax.swing.JFrame {
 
-public class FacilitiesOfficerFrame extends JFrame implements ActionListener, DocumentListener, ListSelectionListener, ChangeListener {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FacilitiesOfficerFrame.class.getName());
 
     private EquipmentInventory inventory;
     private AuthenticationService auth;
     private User officer;
     private LowStockAlert low;
     private FacilitiesProblemHandler problemHandler;
-    
-    private JTextField txtSearch;
-    private JComboBox<String> cboCategoryFilter;
     private boolean updatingCategories = false;
-    private JTable table;
     private DefaultTableModel tableModel;
-    private JTextField txtID;        
-    private JTextField txtName;
-    private JTextField txtCategory;
-    private JTextField txtQuantity;
-    private JTextField txtRemark;
-    private JTextField txtMinStock;
-    private JButton btnAdd;
-    private JButton btnUpdate;
-    private JButton btnDelete;
-    private JButton btnClear;
-    private JButton btnCheckLowStock;
-    private JTextField txtReportKeyword;
-    private JButton btnGenerate;
-    private JButton btnShowAll;
-    private JTabbedPane tabs;
-    private JTextArea txtReport;
-    private JButton btnLogout;
-    
-    private JTextField txtProblemSearch;
-    private JComboBox<String> cboStatusFilter;
-    private JTable problemTable;
     private DefaultTableModel problemModel;
-    private JComboBox<String> cboStatus;
-    private JButton btnUpdateStatus;
 
     public FacilitiesOfficerFrame() {
         this(null, null);
@@ -91,184 +45,370 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         }
         low = new LowStockAlert();
         problemHandler = new FacilitiesProblemHandler();
-        
 
-        setTitle("SDAMS - Facilities Officer");
-        setSize(820, 640);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        initComponents();
 
-        add(buildHeader(), BorderLayout.NORTH);
+        String who = "Facilities Officer";
+        if (officer != null) {
+            who = who + " - " + officer.getName();
+        }
+        lblWho.setText("  " + who);
+        btnLogout.setVisible(auth != null);
 
-        tabs = new JTabbedPane();
-        tabs.addTab("Equipment", buildEquipmentTab());
-        tabs.addTab("Facilities Problem", problemHandleTab());
-        tabs.addTab("Stock Report", buildReportTab());
-        tabs.addChangeListener(this);
-        add(tabs, BorderLayout.CENTER);
+        tableModel = (DefaultTableModel) table.getModel();
+        problemModel = (DefaultTableModel) problemTable.getModel();
+
+        DocumentListener searchListener = new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                searchChanged(e);
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                searchChanged(e);
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                searchChanged(e);
+            }
+        };
+        txtSearch.getDocument().addDocumentListener(searchListener);
+        txtProblemSearch.getDocument().addDocumentListener(searchListener);
+        table.getSelectionModel().addListSelectionListener(this::tableSelectionChanged);
 
         loadCategories();
         refreshTable();
         refreshProblemTable();
     }
 
-    private JPanel buildHeader() {
-        JPanel header = new JPanel(new BorderLayout());
-        String who = "Facilities Officer";
-        if (officer != null) {
-            who = who + " - " + officer.getName();
-        }
-        header.add(new JLabel("  " + who), BorderLayout.WEST);
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
 
-        btnLogout = new JButton("Log out");
-        btnLogout.addActionListener(this);
-        if (auth != null) {
-            header.add(btnLogout, BorderLayout.EAST);
-        }
-        return header;
-    }
+        pnlHeader = new javax.swing.JPanel();
+        lblWho = new javax.swing.JLabel();
+        btnLogout = new javax.swing.JButton();
+        tabs = new javax.swing.JTabbedPane();
+        pnlEquipment = new javax.swing.JPanel();
+        pnlSearchRow = new javax.swing.JPanel();
+        pnlSearch = new javax.swing.JPanel();
+        lblSearch = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        lblCategory = new javax.swing.JLabel();
+        cboCategoryFilter = new javax.swing.JComboBox<>();
+        pnlLowStock = new javax.swing.JPanel();
+        btnCheckLowStock = new javax.swing.JButton();
+        scrEquipment = new javax.swing.JScrollPane();
+        table = new javax.swing.JTable();
+        pnlBottom = new javax.swing.JPanel();
+        pnlForm = new javax.swing.JPanel();
+        lblID = new javax.swing.JLabel();
+        txtID = new javax.swing.JTextField();
+        lblName = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
+        lblCategoryField = new javax.swing.JLabel();
+        txtCategory = new javax.swing.JTextField();
+        lblQuantity = new javax.swing.JLabel();
+        txtQuantity = new javax.swing.JTextField();
+        lblRemark = new javax.swing.JLabel();
+        txtRemark = new javax.swing.JTextField();
+        lblMinStock = new javax.swing.JLabel();
+        txtMinStock = new javax.swing.JTextField();
+        pnlButtons = new javax.swing.JPanel();
+        btnAdd = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        pnlProblem = new javax.swing.JPanel();
+        pnlProblemTop = new javax.swing.JPanel();
+        lblProblemSearch = new javax.swing.JLabel();
+        txtProblemSearch = new javax.swing.JTextField();
+        lblStatusFilter = new javax.swing.JLabel();
+        cboStatusFilter = new javax.swing.JComboBox<>();
+        scrProblem = new javax.swing.JScrollPane();
+        problemTable = new javax.swing.JTable();
+        pnlProblemBottom = new javax.swing.JPanel();
+        lblNewStatus = new javax.swing.JLabel();
+        cboStatus = new javax.swing.JComboBox<>();
+        btnUpdateStatus = new javax.swing.JButton();
+        pnlReport = new javax.swing.JPanel();
+        pnlReportTop = new javax.swing.JPanel();
+        lblKeyword = new javax.swing.JLabel();
+        txtReportKeyword = new javax.swing.JTextField();
+        btnGenerate = new javax.swing.JButton();
+        btnShowAll = new javax.swing.JButton();
+        scrReport = new javax.swing.JScrollPane();
+        txtReport = new javax.swing.JTextArea();
 
-    private JPanel buildEquipmentTab() {
-        JPanel tab = new JPanel(new BorderLayout());
-        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        searchPanel.add(new JLabel("Search (ID or name):"));
-        txtSearch = new JTextField(20);
-        txtSearch.getDocument().addDocumentListener(this);
-        searchPanel.add(txtSearch);
-        searchPanel.add(new JLabel("Category:"));
-        cboCategoryFilter = new JComboBox<>();
-        cboCategoryFilter.addItem("All");
-        cboCategoryFilter.addActionListener(this);
-        searchPanel.add(cboCategoryFilter);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("SDAMS - Facilities Officer");
+        setPreferredSize(new java.awt.Dimension(820, 640));
 
-        JPanel lowStockPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        btnCheckLowStock = new JButton("Check Low Stock");
-        btnCheckLowStock.addActionListener(this);
-        lowStockPanel.add(btnCheckLowStock);
+        pnlHeader.setLayout(new java.awt.BorderLayout());
 
-        JPanel searchRow = new JPanel(new BorderLayout());
-        searchRow.add(searchPanel, BorderLayout.WEST);
-        searchRow.add(lowStockPanel, BorderLayout.EAST);
-        tab.add(searchRow, BorderLayout.NORTH);
+        lblWho.setText("  Facilities Officer");
+        pnlHeader.add(lblWho, java.awt.BorderLayout.WEST);
 
+        btnLogout.setText("Log out");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+        pnlHeader.add(btnLogout, java.awt.BorderLayout.EAST);
 
-        String[] columns = {"ID", "Name", "Category", "Quantity", "Remark", "Minimum Stock"};
-        tableModel = new DefaultTableModel(columns, 0);
-        table = new JTable(tableModel);
-        table.setDefaultEditor(Object.class, null);
-        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.getSelectionModel().addListSelectionListener(this);
-        tab.add(new JScrollPane(table), BorderLayout.CENTER);
+        getContentPane().add(pnlHeader, java.awt.BorderLayout.NORTH);
 
- 
-        JPanel bottom = new JPanel(new BorderLayout());
+        tabs.addChangeListener(this::tabsStateChanged);
 
-        JPanel form = new JPanel(new GridLayout(6, 2, 5, 5));
-        txtID = new JTextField();
+        pnlEquipment.setLayout(new java.awt.BorderLayout());
+
+        pnlSearchRow.setLayout(new java.awt.BorderLayout());
+
+        pnlSearch.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblSearch.setText("Search (ID or name):");
+        pnlSearch.add(lblSearch);
+
+        txtSearch.setColumns(20);
+        pnlSearch.add(txtSearch);
+
+        lblCategory.setText("Category:");
+        pnlSearch.add(lblCategory);
+
+        cboCategoryFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All" }));
+        cboCategoryFilter.addActionListener(this::cboCategoryFilterActionPerformed);
+        pnlSearch.add(cboCategoryFilter);
+
+        pnlSearchRow.add(pnlSearch, java.awt.BorderLayout.WEST);
+
+        pnlLowStock.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnCheckLowStock.setText("Check Low Stock");
+        btnCheckLowStock.addActionListener(this::btnCheckLowStockActionPerformed);
+        pnlLowStock.add(btnCheckLowStock);
+
+        pnlSearchRow.add(pnlLowStock, java.awt.BorderLayout.EAST);
+
+        pnlEquipment.add(pnlSearchRow, java.awt.BorderLayout.NORTH);
+
+        table.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Name", "Category", "Quantity", "Remark", "Minimum Stock"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        table.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrEquipment.setViewportView(table);
+
+        pnlEquipment.add(scrEquipment, java.awt.BorderLayout.CENTER);
+
+        pnlBottom.setLayout(new java.awt.BorderLayout());
+
+        pnlForm.setLayout(new java.awt.GridLayout(6, 2, 5, 5));
+
+        lblID.setText("Equipment ID:");
+        pnlForm.add(lblID);
+
         txtID.setEditable(false);
         txtID.setText("(auto-generated)");
-        txtName = new JTextField();
-        txtCategory = new JTextField();
-        txtQuantity = new JTextField();
-        txtRemark = new JTextField();
-        txtMinStock = new JTextField();
-        form.add(new JLabel("Equipment ID:"));
-        form.add(txtID);
-        form.add(new JLabel("Name:"));
-        form.add(txtName);
-        form.add(new JLabel("Category:"));
-        form.add(txtCategory);
-        form.add(new JLabel("Quantity:"));
-        form.add(txtQuantity);
-        form.add(new JLabel("Remark:"));
-        form.add(txtRemark);
-        form.add(new JLabel("Minimum Stock:"));
-        form.add(txtMinStock);
-        bottom.add(form, BorderLayout.CENTER);
+        pnlForm.add(txtID);
 
-        JPanel buttons = new JPanel(new FlowLayout());
-        btnAdd = new JButton("Add");
-        btnUpdate = new JButton("Update");
-        btnDelete = new JButton("Delete");
-        btnClear = new JButton("Clear");
-        btnAdd.addActionListener(this);
-        btnUpdate.addActionListener(this);
-        btnDelete.addActionListener(this);
-        btnClear.addActionListener(this);
-        buttons.add(btnAdd);
-        buttons.add(btnUpdate);
-        buttons.add(btnDelete);
-        buttons.add(btnClear);
-        bottom.add(buttons, BorderLayout.SOUTH);
+        lblName.setText("Name:");
+        pnlForm.add(lblName);
+        pnlForm.add(txtName);
 
-        tab.add(bottom, BorderLayout.SOUTH);
-        return tab;
-    }
+        lblCategoryField.setText("Category:");
+        pnlForm.add(lblCategoryField);
+        pnlForm.add(txtCategory);
 
-    private JPanel problemHandleTab() {
-        JPanel tab = new JPanel(new BorderLayout());
+        lblQuantity.setText("Quantity:");
+        pnlForm.add(lblQuantity);
+        pnlForm.add(txtQuantity);
 
+        lblRemark.setText("Remark:");
+        pnlForm.add(lblRemark);
+        pnlForm.add(txtRemark);
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Search (ID or description):"));
-        txtProblemSearch = new JTextField(20);
-        txtProblemSearch.getDocument().addDocumentListener(this);
-        top.add(txtProblemSearch);
-        top.add(new JLabel("Status:"));
-        String[] filterList = {"All", "REPORTED", "IN PROGRESS", "RESOLVED"};
-        cboStatusFilter = new JComboBox<>(filterList);
-        cboStatusFilter.addActionListener(this);
-        top.add(cboStatusFilter);
-        tab.add(top, BorderLayout.NORTH);
+        lblMinStock.setText("Minimum Stock:");
+        pnlForm.add(lblMinStock);
+        pnlForm.add(txtMinStock);
 
+        pnlBottom.add(pnlForm, java.awt.BorderLayout.CENTER);
 
-        String[] columns = {"ID", "Description", "Date", "Reporter", "Status"};
-        problemModel = new DefaultTableModel(columns, 0);
-        problemTable = new JTable(problemModel);
-        problemTable.setDefaultEditor(Object.class, null);
-        tab.add(new JScrollPane(problemTable), BorderLayout.CENTER);
+        btnAdd.setText("Add");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+        pnlButtons.add(btnAdd);
 
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+        pnlButtons.add(btnUpdate);
 
-        JPanel bottom = new JPanel(new FlowLayout());
-        bottom.add(new JLabel("New status:"));
-        String[] statusList = {"REPORTED", "IN PROGRESS", "RESOLVED"};
-        cboStatus = new JComboBox<>(statusList);
-        bottom.add(cboStatus);
-        btnUpdateStatus = new JButton("Update Status");
-        btnUpdateStatus.addActionListener(this);
-        bottom.add(btnUpdateStatus);
-        tab.add(bottom, BorderLayout.SOUTH);
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        pnlButtons.add(btnDelete);
 
-        return tab;
-    }
-    
-    
-    private JPanel buildReportTab() {
-        JPanel tab = new JPanel(new BorderLayout());
+        btnClear.setText("Clear");
+        btnClear.addActionListener(this::btnClearActionPerformed);
+        pnlButtons.add(btnClear);
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Keyword(s) (ID or name, separate with comma):"));
-        txtReportKeyword = new JTextField(20);
-        top.add(txtReportKeyword);
-        btnGenerate = new JButton("Generate");
-        btnGenerate.addActionListener(this);
-        top.add(btnGenerate);
-        btnShowAll = new JButton("Show All");
-        btnShowAll.addActionListener(this);
-        top.add(btnShowAll);
-        tab.add(top, BorderLayout.NORTH);
+        pnlBottom.add(pnlButtons, java.awt.BorderLayout.SOUTH);
 
-        txtReport = new JTextArea();
+        pnlEquipment.add(pnlBottom, java.awt.BorderLayout.SOUTH);
+
+        tabs.addTab("Equipment", pnlEquipment);
+
+        pnlProblem.setLayout(new java.awt.BorderLayout());
+
+        pnlProblemTop.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblProblemSearch.setText("Search (ID or description):");
+        pnlProblemTop.add(lblProblemSearch);
+
+        txtProblemSearch.setColumns(20);
+        pnlProblemTop.add(txtProblemSearch);
+
+        lblStatusFilter.setText("Status:");
+        pnlProblemTop.add(lblStatusFilter);
+
+        cboStatusFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "REPORTED", "IN PROGRESS", "RESOLVED" }));
+        cboStatusFilter.addActionListener(this::cboStatusFilterActionPerformed);
+        pnlProblemTop.add(cboStatusFilter);
+
+        pnlProblem.add(pnlProblemTop, java.awt.BorderLayout.NORTH);
+
+        problemTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Description", "Date", "Reporter", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrProblem.setViewportView(problemTable);
+
+        pnlProblem.add(scrProblem, java.awt.BorderLayout.CENTER);
+
+        lblNewStatus.setText("New status:");
+        pnlProblemBottom.add(lblNewStatus);
+
+        cboStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "REPORTED", "IN PROGRESS", "RESOLVED" }));
+        pnlProblemBottom.add(cboStatus);
+
+        btnUpdateStatus.setText("Update Status");
+        btnUpdateStatus.addActionListener(this::btnUpdateStatusActionPerformed);
+        pnlProblemBottom.add(btnUpdateStatus);
+
+        pnlProblem.add(pnlProblemBottom, java.awt.BorderLayout.SOUTH);
+
+        tabs.addTab("Facilities Problem", pnlProblem);
+
+        pnlReport.setLayout(new java.awt.BorderLayout());
+
+        pnlReportTop.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblKeyword.setText("Keyword(s) (ID or name, separate with comma):");
+        pnlReportTop.add(lblKeyword);
+
+        txtReportKeyword.setColumns(20);
+        pnlReportTop.add(txtReportKeyword);
+
+        btnGenerate.setText("Generate");
+        btnGenerate.addActionListener(this::btnGenerateActionPerformed);
+        pnlReportTop.add(btnGenerate);
+
+        btnShowAll.setText("Show All");
+        btnShowAll.addActionListener(this::btnShowAllActionPerformed);
+        pnlReportTop.add(btnShowAll);
+
+        pnlReport.add(pnlReportTop, java.awt.BorderLayout.NORTH);
+
         txtReport.setEditable(false);
-        txtReport.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
-        tab.add(new JScrollPane(txtReport), BorderLayout.CENTER);
-        return tab;
-    }
+        txtReport.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        scrReport.setViewportView(txtReport);
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        Object source = e.getSource();
+        pnlReport.add(scrReport, java.awt.BorderLayout.CENTER);
 
+        tabs.addTab("Stock Report", pnlReport);
+
+        getContentPane().add(tabs, java.awt.BorderLayout.CENTER);
+
+        pack();
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void tabsStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_tabsStateChanged
+        if (tabs.getSelectedIndex() == 2) {
+            showAllReport();
+        }
+    }//GEN-LAST:event_tabsStateChanged
+
+    private void cboCategoryFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboCategoryFilterActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_cboCategoryFilterActionPerformed
+
+    private void btnCheckLowStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckLowStockActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnCheckLowStockActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void cboStatusFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboStatusFilterActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_cboStatusFilterActionPerformed
+
+    private void btnUpdateStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateStatusActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnUpdateStatusActionPerformed
+
+    private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnGenerateActionPerformed
+
+    private void btnShowAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllActionPerformed
+        handleAction(evt.getSource());
+    }//GEN-LAST:event_btnShowAllActionPerformed
+
+    private void handleAction(Object source) {
         if (source == btnLogout) {
             if (auth != null) {
                 auth.logout();
@@ -337,36 +477,16 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         }
     }
 
-    @Override
-    public void insertUpdate(DocumentEvent e) {
-        searchChanged(e);
-    }
-
-    @Override
-    public void removeUpdate(DocumentEvent e) {
-        searchChanged(e);
-    }
-
-    @Override
-    public void changedUpdate(DocumentEvent e) {
-        searchChanged(e);
-    }
-
     private void searchChanged(DocumentEvent e) {
-        if (txtProblemSearch != null && e.getDocument() == txtProblemSearch.getDocument()) {
+        if (e.getDocument() == txtProblemSearch.getDocument()) {
             refreshProblemTable();
         } else {
             refreshTable();
         }
     }
 
-    @Override
-    public void valueChanged(ListSelectionEvent e) {
+    private void tableSelectionChanged(ListSelectionEvent e) {
         if (e.getValueIsAdjusting()) {
-            return;
-        }
-
-        if (e.getSource() != table.getSelectionModel()) {
             return;
         }
         int row = table.getSelectedRow();
@@ -380,7 +500,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         txtRemark.setText(tableModel.getValueAt(row, 4).toString());
         txtMinStock.setText(tableModel.getValueAt(row, 5).toString());
     }
-
 
     private void addEquipment() throws IOException {
         String name = txtName.getText();
@@ -505,13 +624,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         txtReport.setCaretPosition(0);
     }
 
-    @Override
-    public void stateChanged(ChangeEvent e) {
-        if (e.getSource() == tabs && tabs.getSelectedIndex() == 2) {
-            showAllReport();
-        }
-    }
-
     private void loadCategories() {
         if (inventory == null) {
             return;
@@ -547,7 +659,7 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
     }
 
     private void refreshTable() {
-        if (inventory == null) {
+        if (inventory == null || tableModel == null) {
             return;
         }
 
@@ -576,19 +688,16 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             tableModel.addRow(row);
         }
     }
-    
+
     private void refreshProblemTable() {
         if (problemModel == null) {
             return;
         }
         try {
             problemModel.setRowCount(0);
-            String keyword = "";
-            if (txtProblemSearch != null) {
-                keyword = txtProblemSearch.getText();
-            }
+            String keyword = txtProblemSearch.getText();
             String selectedStatus = "All";
-            if (cboStatusFilter != null && cboStatusFilter.getSelectedItem() != null) {
+            if (cboStatusFilter.getSelectedItem() != null) {
                 selectedStatus = cboStatusFilter.getSelectedItem().toString();
             }
             ArrayList<FacilityProblem> list = problemHandler.searchProblems(keyword);
@@ -665,7 +774,6 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
             if (detailChoice == 0) {
                 chosen = true;
             } else if (detailChoice == 1) {
-              
             } else {
                 return;
             }
@@ -742,8 +850,68 @@ public class FacilitiesOfficerFrame extends JFrame implements ActionListener, Do
         table.clearSelection();
     }
 
-    public static void main(String[] args) {
-        FacilitiesOfficerFrame frame = new FacilitiesOfficerFrame();
-        frame.setVisible(true);
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new FacilitiesOfficerFrame().setVisible(true));
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnCheckLowStock;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnGenerate;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnShowAll;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JButton btnUpdateStatus;
+    private javax.swing.JComboBox<String> cboCategoryFilter;
+    private javax.swing.JComboBox<String> cboStatus;
+    private javax.swing.JComboBox<String> cboStatusFilter;
+    private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblCategoryField;
+    private javax.swing.JLabel lblID;
+    private javax.swing.JLabel lblKeyword;
+    private javax.swing.JLabel lblMinStock;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblNewStatus;
+    private javax.swing.JLabel lblProblemSearch;
+    private javax.swing.JLabel lblQuantity;
+    private javax.swing.JLabel lblRemark;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JLabel lblStatusFilter;
+    private javax.swing.JLabel lblWho;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlEquipment;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlLowStock;
+    private javax.swing.JPanel pnlProblem;
+    private javax.swing.JPanel pnlProblemBottom;
+    private javax.swing.JPanel pnlProblemTop;
+    private javax.swing.JPanel pnlReport;
+    private javax.swing.JPanel pnlReportTop;
+    private javax.swing.JPanel pnlSearch;
+    private javax.swing.JPanel pnlSearchRow;
+    private javax.swing.JScrollPane scrEquipment;
+    private javax.swing.JScrollPane scrProblem;
+    private javax.swing.JScrollPane scrReport;
+    private javax.swing.JTabbedPane tabs;
+    private javax.swing.JTable problemTable;
+    private javax.swing.JTable table;
+    private javax.swing.JTextArea txtReport;
+    private javax.swing.JTextField txtCategory;
+    private javax.swing.JTextField txtID;
+    private javax.swing.JTextField txtMinStock;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtProblemSearch;
+    private javax.swing.JTextField txtQuantity;
+    private javax.swing.JTextField txtRemark;
+    private javax.swing.JTextField txtReportKeyword;
+    private javax.swing.JTextField txtSearch;
+    // End of variables declaration//GEN-END:variables
 }
