@@ -1,5 +1,14 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
 package sdams.manager;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
 import sdams.administrator.Administrator;
 import sdams.administrator.UserService;
 import sdams.login.AuthenticationService;
@@ -9,121 +18,528 @@ import sdams.student.ClassRegistrationService;
 import sdams.student.Payment;
 import sdams.student.PaymentService;
 import sdams.student.User;
-import java.awt.*;
-import javax.swing.*;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
-public class ManagerFrame extends JFrame {
+/**
+ *
+ * @author baisal
+ */
+public class ManagerFrame extends javax.swing.JFrame {
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManagerFrame.class.getName());
+
+    /**
+     * Creates new form ManagerFrame
+     */
     private User manager;
     private AuthenticationService auth;
     private UserService userService;
     private PaymentService paymentService;
     private ClassRegistrationService registrationService;
 
-    private JLabel lblWelcome;
-    private JButton btnLogout;
-    private JButton btnAdministrators;
-    private JButton btnStaffReport;
-    private JButton btnRevenueReport;
-    private JPanel contentPanel;
-
-    private JPanel adminPanel;
-    private JTextField txtAdminId;
-    private JTextField txtAdminName;
-    private JTextField txtAdminContact;
-    private JPasswordField txtAdminPassword;
-    private JTextField txtSearch;
-    private JCheckBox chkConfirmDelete;
-    private JTextArea areaAdmins;
-
-    private JPanel staffPanel;
-    private JRadioButton[] radioRoles;
-    private String[] radioRoleValues;
-    private JTextField txtStaffName;
-    private JTextArea areaStaff;
-
-    private JPanel revenuePanel;
-    private JTextField txtYear;
-    private JTextField txtMonth;
-    private JTextArea areaRevenue;
-
     public ManagerFrame(User manager, AuthenticationService auth) {
         this.manager = manager;
         this.auth = auth;
-        this.userService = auth.getUserService();   // use the same UserService as the login
+        this.userService = auth.getUserService();
         this.paymentService = new PaymentService();
         this.registrationService = new ClassRegistrationService();
-        this.setLayout(null);
-
-        setTitle("SDAMS - Manager");
+        initComponents();
         setSize(920, 660);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        lblWelcome = new JLabel("Welcome, " + manager.getName() + " (" + manager.getID() + ")");
-        lblWelcome.setBounds(15, 10, 600, 30);
-        this.add(lblWelcome);
-
-        btnLogout = new JButton("Log out");
-        btnLogout.setBounds(790, 10, 100, 30);
-        btnLogout.addActionListener(e -> {
-            logout();
-        });
-        this.add(btnLogout);
-
-        contentPanel = new JPanel(null);
-        contentPanel.setBounds(210, 55, 690, 560);
-        this.add(contentPanel);
-
-        buildAdminPanel();
-        buildStaffPanel();
-        buildRevenuePanel();
-
-        int menuY = 60;
-        if (auth.hasAccess(manager, "MANAGE_ADMINISTRATORS")) {
-            btnAdministrators = new JButton("Manage Administrators");
-            btnAdministrators.setBounds(15, menuY, 185, 35);
-            btnAdministrators.addActionListener(e -> {
-                showPanel(adminPanel);
-            });
-            this.add(btnAdministrators);
-            menuY += 45;
-        }
-        if (auth.hasAccess(manager, "STAFF_REPORT")) {
-            btnStaffReport = new JButton("Staff Report");
-            btnStaffReport.setBounds(15, menuY, 185, 35);
-            btnStaffReport.addActionListener(e -> {
-                showPanel(staffPanel);
-            });
-            this.add(btnStaffReport);
-            menuY += 45;
-        }
-        if (auth.hasAccess(manager, "REVENUE_REPORT")) {
-            btnRevenueReport = new JButton("Revenue Report");
-            btnRevenueReport.setBounds(15, menuY, 185, 35);
-            btnRevenueReport.addActionListener(e -> {
-                showPanel(revenuePanel);
-            });
-            this.add(btnRevenueReport);
-        }
+        lblWelcome.setText("Welcome, " + manager.getName() + " (" + manager.getID() + ")");
+        txtYear.setText(String.valueOf(LocalDate.now().getYear()));
+        btnAdministrators.setVisible(auth.hasAccess(manager, "MANAGE_ADMINISTRATORS"));
+        btnStaffReport.setVisible(auth.hasAccess(manager, "STAFF_REPORT"));
+        btnRevenueReport.setVisible(auth.hasAccess(manager, "REVENUE_REPORT"));
 
         if (auth.hasAccess(manager, "MANAGE_ADMINISTRATORS")) {
-            showPanel(adminPanel);
+            showPanel(1);
             showAllAdministrators();
         }
 
         setVisible(true);
     }
 
-    private void showPanel(JPanel panel) {
-        contentPanel.removeAll();
-        panel.setBounds(0, 0, 690, 560);
-        contentPanel.add(panel);
-        contentPanel.revalidate();
-        contentPanel.repaint();
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        lblWelcome = new javax.swing.JLabel();
+        btnLogout = new javax.swing.JButton();
+        btnAdministrators = new javax.swing.JButton();
+        btnStaffReport = new javax.swing.JButton();
+        btnRevenueReport = new javax.swing.JButton();
+        contentPanel = new javax.swing.JPanel();
+        adminPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtAdminId = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        txtAdminName = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        txtAdminContact = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtAdminPassword = new javax.swing.JPasswordField();
+        btnAdd = new javax.swing.JButton();
+        btnLoad = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        chkConfirmDelete = new javax.swing.JCheckBox();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        btnViewAll = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        areaAdmins = new javax.swing.JTextArea();
+        staffPanel = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        radioAll = new javax.swing.JRadioButton();
+        radioManager = new javax.swing.JRadioButton();
+        radioAdministrator = new javax.swing.JRadioButton();
+        radioInstructor = new javax.swing.JRadioButton();
+        radioFacilities = new javax.swing.JRadioButton();
+        radioAttendance = new javax.swing.JRadioButton();
+        jLabel8 = new javax.swing.JLabel();
+        txtStaffName = new javax.swing.JTextField();
+        btnStaffGenerate = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        areaStaff = new javax.swing.JTextArea();
+        revenuePanel = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        txtYear = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        txtMonth = new javax.swing.JTextField();
+        btnRevenueGenerate = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        areaRevenue = new javax.swing.JTextArea();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("SDAMS - Manager");
+
+        lblWelcome.setText("Welcome");
+
+        btnLogout.setText("Log out");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
+        btnAdministrators.setText("Manage Administrators");
+        btnAdministrators.addActionListener(this::btnAdministratorsActionPerformed);
+
+        btnStaffReport.setText("Staff Report");
+        btnStaffReport.addActionListener(this::btnStaffReportActionPerformed);
+
+        btnRevenueReport.setText("Revenue Report");
+        btnRevenueReport.setToolTipText("");
+        btnRevenueReport.addActionListener(this::btnRevenueReportActionPerformed);
+
+        contentPanel.setLayout(new java.awt.CardLayout());
+
+        jLabel1.setText("User ID");
+
+        txtAdminId.setColumns(8);
+        txtAdminId.addActionListener(this::txtAdminIdActionPerformed);
+
+        jLabel2.setText("Full name");
+
+        txtAdminName.setColumns(14);
+
+        jLabel3.setText("Contact no.");
+
+        txtAdminContact.setColumns(8);
+
+        jLabel4.setText("Password");
+
+        txtAdminPassword.setColumns(14);
+        txtAdminPassword.addActionListener(this::txtAdminPasswordActionPerformed);
+
+        btnAdd.setText("Add");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+
+        btnLoad.setText("Load");
+        btnLoad.addActionListener(this::btnLoadActionPerformed);
+
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        btnClear.setText("Clear");
+        btnClear.addActionListener(this::btnClearActionPerformed);
+
+        chkConfirmDelete.setText("Tick to confirm delete");
+
+        jLabel5.setText("To change an administrator: type the ID, press Load, edit, then press Update. A blank password keeps the old one");
+
+        jLabel6.setText("Search");
+
+        txtSearch.setColumns(15);
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
+
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        btnViewAll.setText("View all");
+        btnViewAll.addActionListener(this::btnViewAllActionPerformed);
+
+        areaAdmins.setEditable(false);
+        areaAdmins.setColumns(20);
+        areaAdmins.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        areaAdmins.setRows(5);
+        jScrollPane1.setViewportView(areaAdmins);
+
+        javax.swing.GroupLayout adminPanelLayout = new javax.swing.GroupLayout(adminPanel);
+        adminPanel.setLayout(adminPanelLayout);
+        adminPanelLayout.setHorizontalGroup(
+            adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(adminPanelLayout.createSequentialGroup()
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(adminPanelLayout.createSequentialGroup()
+                        .addComponent(btnAdd)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnLoad)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUpdate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnDelete)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnClear)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(chkConfirmDelete))
+                    .addGroup(adminPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearch)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnViewAll)))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(adminPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1)
+                    .addGroup(adminPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(adminPanelLayout.createSequentialGroup()
+                        .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(adminPanelLayout.createSequentialGroup()
+                                .addComponent(txtAdminContact, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtAdminPassword))
+                            .addGroup(adminPanelLayout.createSequentialGroup()
+                                .addComponent(txtAdminId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtAdminName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap())
+        );
+        adminPanelLayout.setVerticalGroup(
+            adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(adminPanelLayout.createSequentialGroup()
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(txtAdminId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2)
+                    .addComponent(txtAdminName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtAdminContact, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtAdminPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAdd)
+                    .addComponent(btnLoad)
+                    .addComponent(btnUpdate)
+                    .addComponent(btnDelete)
+                    .addComponent(btnClear)
+                    .addComponent(chkConfirmDelete))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(adminPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnViewAll))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 418, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        contentPanel.add(adminPanel, "card2");
+
+        jLabel7.setText("Filter by role:");
+
+        buttonGroup1.add(radioAll);
+        radioAll.setSelected(true);
+        radioAll.setText("All");
+
+        buttonGroup1.add(radioManager);
+        radioManager.setText("Manager");
+
+        buttonGroup1.add(radioAdministrator);
+        radioAdministrator.setText("Administrator");
+
+        buttonGroup1.add(radioInstructor);
+        radioInstructor.setText("Instructor");
+
+        buttonGroup1.add(radioFacilities);
+        radioFacilities.setText("Facilities Officer");
+
+        buttonGroup1.add(radioAttendance);
+        radioAttendance.setText("Attendance Officer");
+
+        jLabel8.setText("Filter by name:");
+
+        txtStaffName.setColumns(15);
+
+        btnStaffGenerate.setText("Generate report");
+        btnStaffGenerate.addActionListener(this::btnStaffGenerateActionPerformed);
+
+        areaStaff.setEditable(false);
+        areaStaff.setColumns(20);
+        areaStaff.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        areaStaff.setRows(5);
+        jScrollPane2.setViewportView(areaStaff);
+
+        javax.swing.GroupLayout staffPanelLayout = new javax.swing.GroupLayout(staffPanel);
+        staffPanel.setLayout(staffPanelLayout);
+        staffPanelLayout.setHorizontalGroup(
+            staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(staffPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioAll)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioManager)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioAdministrator)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioInstructor)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioFacilities)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radioAttendance))
+                    .addGroup(staffPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel8)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtStaffName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnStaffGenerate)))
+                .addContainerGap(71, Short.MAX_VALUE))
+            .addGroup(staffPanelLayout.createSequentialGroup()
+                .addComponent(jScrollPane2)
+                .addContainerGap())
+        );
+        staffPanelLayout.setVerticalGroup(
+            staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(radioAll)
+                    .addComponent(radioManager)
+                    .addComponent(radioAdministrator)
+                    .addComponent(radioInstructor)
+                    .addComponent(radioFacilities)
+                    .addComponent(radioAttendance))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(txtStaffName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnStaffGenerate))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        contentPanel.add(staffPanel, "card3");
+
+        jLabel9.setText("Year");
+
+        txtYear.setColumns(6);
+
+        jLabel10.setText("Month (1-12, blank = whole year)\t");
+
+        txtMonth.setColumns(4);
+
+        btnRevenueGenerate.setText("Generate report");
+        btnRevenueGenerate.addActionListener(this::btnRevenueGenerateActionPerformed);
+
+        areaRevenue.setEditable(false);
+        areaRevenue.setColumns(20);
+        areaRevenue.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        areaRevenue.setRows(5);
+        jScrollPane3.setViewportView(areaRevenue);
+
+        javax.swing.GroupLayout revenuePanelLayout = new javax.swing.GroupLayout(revenuePanel);
+        revenuePanel.setLayout(revenuePanelLayout);
+        revenuePanelLayout.setHorizontalGroup(
+            revenuePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(revenuePanelLayout.createSequentialGroup()
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtMonth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnRevenueGenerate)
+                .addGap(0, 215, Short.MAX_VALUE))
+            .addGroup(revenuePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3)
+                .addContainerGap())
+        );
+        revenuePanelLayout.setVerticalGroup(
+            revenuePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(revenuePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(revenuePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(txtYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10)
+                    .addComponent(txtMonth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRevenueGenerate))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 519, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        contentPanel.add(revenuePanel, "card4");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(lblWelcome)
+                        .addGap(737, 737, 737)
+                        .addComponent(btnLogout))
+                    .addComponent(btnAdministrators)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnRevenueReport)
+                            .addComponent(btnStaffReport))
+                        .addGap(41, 41, 41)
+                        .addComponent(contentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(723, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblWelcome)
+                    .addComponent(btnLogout))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAdministrators)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnStaffReport)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRevenueReport)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRevenueReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevenueReportActionPerformed
+        showPanel(3);
+    }//GEN-LAST:event_btnRevenueReportActionPerformed
+
+    private void txtAdminPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAdminPasswordActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtAdminPasswordActionPerformed
+
+    private void txtAdminIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAdminIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtAdminIdActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        searchAdministrators();
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnViewAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewAllActionPerformed
+        showAllAdministrators();
+    }//GEN-LAST:event_btnViewAllActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        logout();
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnAdministratorsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdministratorsActionPerformed
+        showPanel(1);
+    }//GEN-LAST:event_btnAdministratorsActionPerformed
+
+    private void btnStaffReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffReportActionPerformed
+        showPanel(2);
+    }//GEN-LAST:event_btnStaffReportActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        addAdministrator();
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoadActionPerformed
+        loadAdministrator();
+    }//GEN-LAST:event_btnLoadActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        updateAdministrator();
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        deleteAdministrator();
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        clearAdminForm();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnStaffGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffGenerateActionPerformed
+        generateStaffReport();
+    }//GEN-LAST:event_btnStaffGenerateActionPerformed
+
+    private void btnRevenueGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevenueGenerateActionPerformed
+        generateRevenueReport();
+    }//GEN-LAST:event_btnRevenueGenerateActionPerformed
+
+    private void showPanel(int page) {
+        java.awt.CardLayout cards = (java.awt.CardLayout) contentPanel.getLayout();
+        cards.first(contentPanel);
+        for (int i = 1; i < page; i++) {
+            cards.next(contentPanel);
+        }
     }
 
     private void logout() {
@@ -138,110 +554,6 @@ public class ManagerFrame extends JFrame {
 
     private void showError(String message) {
         JOptionPane.showMessageDialog(this, message, "Please check", JOptionPane.ERROR_MESSAGE);
-    }
-
-    private JTextArea createOutputArea() {
-        JTextArea area = new JTextArea();
-        area.setEditable(false);
-        area.setFont(new Font("Monospaced", Font.PLAIN, 13));
-        return area;
-    }
-
-    private void buildAdminPanel() {
-        adminPanel = new JPanel(null);
-
-        JLabel lblId = new JLabel("User ID");
-        JLabel lblName = new JLabel("Full name");
-        JLabel lblContact = new JLabel("Contact no.");
-        JLabel lblPassword = new JLabel("Password");
-        JLabel lblHint = new JLabel("To change an administrator: type the ID, press Load, edit, then press Update. A blank password keeps the old one.");
-        JLabel lblSearch = new JLabel("Search");
-
-        txtAdminId = new JTextField(10);
-        txtAdminName = new JTextField(20);
-        txtAdminContact = new JTextField(15);
-        txtAdminPassword = new JPasswordField(15);
-        txtSearch = new JTextField(20);
-        chkConfirmDelete = new JCheckBox("Tick to confirm delete");
-
-        JButton btnAdd = new JButton("Add");
-        JButton btnLoad = new JButton("Load");
-        JButton btnUpdate = new JButton("Update");
-        JButton btnDelete = new JButton("Delete");
-        JButton btnClear = new JButton("Clear");
-        JButton btnSearch = new JButton("Search");
-        JButton btnViewAll = new JButton("View all");
-
-        areaAdmins = createOutputArea();
-        JScrollPane scroll = new JScrollPane(areaAdmins);
-
-        lblId.setBounds(10, 10, 90, 25);
-        txtAdminId.setBounds(105, 10, 150, 25);
-        lblName.setBounds(280, 10, 80, 25);
-        txtAdminName.setBounds(365, 10, 250, 25);
-        lblContact.setBounds(10, 45, 90, 25);
-        txtAdminContact.setBounds(105, 45, 150, 25);
-        lblPassword.setBounds(280, 45, 80, 25);
-        txtAdminPassword.setBounds(365, 45, 250, 25);
-
-        btnAdd.setBounds(10, 85, 80, 30);
-        btnLoad.setBounds(100, 85, 80, 30);
-        btnUpdate.setBounds(190, 85, 90, 30);
-        btnDelete.setBounds(290, 85, 80, 30);
-        btnClear.setBounds(380, 85, 80, 30);
-        chkConfirmDelete.setBounds(475, 85, 200, 30);
-
-        lblHint.setBounds(10, 120, 670, 25);
-
-        lblSearch.setBounds(10, 155, 90, 25);
-        txtSearch.setBounds(105, 155, 220, 25);
-        btnSearch.setBounds(335, 152, 90, 30);
-        btnViewAll.setBounds(435, 152, 100, 30);
-
-        scroll.setBounds(10, 195, 665, 350);
-
-        adminPanel.add(lblId);
-        adminPanel.add(txtAdminId);
-        adminPanel.add(lblName);
-        adminPanel.add(txtAdminName);
-        adminPanel.add(lblContact);
-        adminPanel.add(txtAdminContact);
-        adminPanel.add(lblPassword);
-        adminPanel.add(txtAdminPassword);
-        adminPanel.add(btnAdd);
-        adminPanel.add(btnLoad);
-        adminPanel.add(btnUpdate);
-        adminPanel.add(btnDelete);
-        adminPanel.add(btnClear);
-        adminPanel.add(chkConfirmDelete);
-        adminPanel.add(lblHint);
-        adminPanel.add(lblSearch);
-        adminPanel.add(txtSearch);
-        adminPanel.add(btnSearch);
-        adminPanel.add(btnViewAll);
-        adminPanel.add(scroll);
-
-        btnAdd.addActionListener(e -> {
-            addAdministrator();
-        });
-        btnLoad.addActionListener(e -> {
-            loadAdministrator();
-        });
-        btnUpdate.addActionListener(e -> {
-            updateAdministrator();
-        });
-        btnDelete.addActionListener(e -> {
-            deleteAdministrator();
-        });
-        btnClear.addActionListener(e -> {
-            clearAdminForm();
-        });
-        btnSearch.addActionListener(e -> {
-            searchAdministrators();
-        });
-        btnViewAll.addActionListener(e -> {
-            showAllAdministrators();
-        });
     }
 
     private void clearAdminForm() {
@@ -364,88 +676,21 @@ public class ManagerFrame extends JFrame {
         areaAdmins.setCaretPosition(0);
     }
 
-    private void buildStaffPanel() {
-        staffPanel = new JPanel(null);
-
-        radioRoleValues = new String[] {"ALL", "Manager", "Administrator", "Instructor",
-            "Facilities Officer", "Attendance Officer"};
-        String[] radioTexts = {"All", "Manager", "Administrator", "Instructor", "Facilities Officer", "Attendance Officer"};
-        int[] radioX = {10, 70, 160, 285, 390, 550};
-        int[] radioWidth = {55, 85, 120, 100, 155, 135};
-
-        JLabel lblRole = new JLabel("Filter by role:");
-        lblRole.setBounds(10, 10, 200, 25);
-        staffPanel.add(lblRole);
-
-        radioRoles = new JRadioButton[radioTexts.length];
-        ButtonGroup group = new ButtonGroup();
-        for (int i = 0; i < radioTexts.length; i++) {
-            radioRoles[i] = new JRadioButton(radioTexts[i], i == 0);
-            radioRoles[i].setBounds(radioX[i], 40, radioWidth[i], 25);
-            group.add(radioRoles[i]);
-            staffPanel.add(radioRoles[i]);
-        }
-
-        JLabel lblName = new JLabel("Filter by name:");
-        lblName.setBounds(10, 80, 100, 25);
-        txtStaffName = new JTextField(20);
-        txtStaffName.setBounds(115, 80, 220, 25);
-        JButton btnGenerate = new JButton("Generate report");
-        btnGenerate.setBounds(350, 77, 150, 30);
-        btnGenerate.addActionListener(e -> {
-            generateStaffReport();
-        });
-
-        areaStaff = createOutputArea();
-        JScrollPane scroll = new JScrollPane(areaStaff);
-        scroll.setBounds(10, 125, 665, 420);
-
-        staffPanel.add(lblName);
-        staffPanel.add(txtStaffName);
-        staffPanel.add(btnGenerate);
-        staffPanel.add(scroll);
-    }
-
     private void generateStaffReport() {
         String role = "ALL";
-        for (int i = 0; i < radioRoles.length; i++) {
-            if (radioRoles[i].isSelected()) {
-                role = radioRoleValues[i];
-            }
+        if (radioManager.isSelected()) {
+            role = "Manager";
+        } else if (radioAdministrator.isSelected()) {
+            role = "Administrator";
+        } else if (radioInstructor.isSelected()) {
+            role = "Instructor";
+        } else if (radioFacilities.isSelected()) {
+            role = "Facilities Officer";
+        } else if (radioAttendance.isSelected()) {
+            role = "Attendance Officer";
         }
         areaStaff.setText(userService.generateStaffReport(role, txtStaffName.getText()));
         areaStaff.setCaretPosition(0);
-    }
-
-    private void buildRevenuePanel() {
-        revenuePanel = new JPanel(null);
-
-        JLabel lblYear = new JLabel("Year");
-        JLabel lblMonth = new JLabel("Month (1-12, blank = whole year)");
-        txtYear = new JTextField(String.valueOf(LocalDate.now().getYear()), 6);
-        txtMonth = new JTextField(3);
-        JButton btnGenerate = new JButton("Generate report");
-
-        lblYear.setBounds(10, 10, 40, 25);
-        txtYear.setBounds(55, 10, 70, 25);
-        lblMonth.setBounds(150, 10, 230, 25);
-        txtMonth.setBounds(385, 10, 50, 25);
-        btnGenerate.setBounds(455, 7, 150, 30);
-
-        areaRevenue = createOutputArea();
-        JScrollPane scroll = new JScrollPane(areaRevenue);
-        scroll.setBounds(10, 55, 665, 490);
-
-        btnGenerate.addActionListener(e -> {
-            generateRevenueReport();
-        });
-
-        revenuePanel.add(lblYear);
-        revenuePanel.add(txtYear);
-        revenuePanel.add(lblMonth);
-        revenuePanel.add(txtMonth);
-        revenuePanel.add(btnGenerate);
-        revenuePanel.add(scroll);
     }
 
     private void generateRevenueReport() {
@@ -519,8 +764,6 @@ public class ManagerFrame extends JFrame {
         return report;
     }
 
-    // The student's PaymentService only gives a text report, so these small helpers
-    // count the numbers for the monthly table. Only "Paid" payments are counted.
     private double getRevenue(int month, int year) throws IOException {
         double total = 0;
         List<Payment> payments = paymentService.searchPayments(null, null, "Paid", null, null);
@@ -545,7 +788,6 @@ public class ManagerFrame extends JFrame {
         return total;
     }
 
-    // All bookings made in that month (Booked and Cancelled)
     private int countRegistrations(int month, int year) throws IOException {
         int total = 0;
         List<ClassRegistration> list = registrationService.searchRegistration(null, null);
@@ -558,7 +800,6 @@ public class ManagerFrame extends JFrame {
         return total;
     }
 
-    // Only the bookings with status Cancelled
     private int countCancelled(int month, int year) throws IOException {
         int total = 0;
         List<ClassRegistration> list = registrationService.searchRegistration(null, null);
@@ -571,4 +812,58 @@ public class ManagerFrame extends JFrame {
         }
         return total;
     }
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel adminPanel;
+    private javax.swing.JTextArea areaAdmins;
+    private javax.swing.JTextArea areaRevenue;
+    private javax.swing.JTextArea areaStaff;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnAdministrators;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnLoad;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnRevenueGenerate;
+    private javax.swing.JButton btnRevenueReport;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnStaffGenerate;
+    private javax.swing.JButton btnStaffReport;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JButton btnViewAll;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JCheckBox chkConfirmDelete;
+    private javax.swing.JPanel contentPanel;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel lblWelcome;
+    private javax.swing.JRadioButton radioAdministrator;
+    private javax.swing.JRadioButton radioAll;
+    private javax.swing.JRadioButton radioAttendance;
+    private javax.swing.JRadioButton radioFacilities;
+    private javax.swing.JRadioButton radioInstructor;
+    private javax.swing.JRadioButton radioManager;
+    private javax.swing.JPanel revenuePanel;
+    private javax.swing.JPanel staffPanel;
+    private javax.swing.JTextField txtAdminContact;
+    private javax.swing.JTextField txtAdminId;
+    private javax.swing.JTextField txtAdminName;
+    private javax.swing.JPasswordField txtAdminPassword;
+    private javax.swing.JTextField txtMonth;
+    private javax.swing.JTextField txtSearch;
+    private javax.swing.JTextField txtStaffName;
+    private javax.swing.JTextField txtYear;
+    // End of variables declaration//GEN-END:variables
 }
