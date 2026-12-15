@@ -897,13 +897,12 @@ public class FacilitiesOfficerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel pnlReportTop;
     private javax.swing.JPanel pnlSearch;
     private javax.swing.JPanel pnlSearchRow;
+    private javax.swing.JTable problemTable;
     private javax.swing.JScrollPane scrEquipment;
     private javax.swing.JScrollPane scrProblem;
     private javax.swing.JScrollPane scrReport;
-    private javax.swing.JTabbedPane tabs;
-    private javax.swing.JTable problemTable;
     private javax.swing.JTable table;
-    private javax.swing.JTextArea txtReport;
+    private javax.swing.JTabbedPane tabs;
     private javax.swing.JTextField txtCategory;
     private javax.swing.JTextField txtID;
     private javax.swing.JTextField txtMinStock;
@@ -911,6 +910,7 @@ public class FacilitiesOfficerFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtProblemSearch;
     private javax.swing.JTextField txtQuantity;
     private javax.swing.JTextField txtRemark;
+    private javax.swing.JTextArea txtReport;
     private javax.swing.JTextField txtReportKeyword;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
