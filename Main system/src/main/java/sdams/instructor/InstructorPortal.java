@@ -10,6 +10,10 @@ package sdams.instructor;
  */
 
 import sdams.student.InstructorRatingService;
+import sdams.login.LoginFrame;
+import sdams.login.AuthenticationService;
+import sdams.administrator.UserService;
+import java.io.IOException;
 
 public class InstructorPortal extends javax.swing.JFrame {
     
@@ -20,7 +24,7 @@ public class InstructorPortal extends javax.swing.JFrame {
      */
     public InstructorPortal() {
         initComponents();
-         
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         }
     
     private String instructorID;
@@ -172,6 +176,7 @@ public class InstructorPortal extends javax.swing.JFrame {
         lblAverageRatingTitle = new javax.swing.JLabel();
         lblPortalAverageRating = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
+        btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -360,7 +365,7 @@ public class InstructorPortal extends javax.swing.JFrame {
                         .addComponent(lblActiveClassesTitle))
                     .addGroup(pnlActiveClassesLayout.createSequentialGroup()
                         .addGap(58, 58, 58)
-                        .addComponent(lblActiveClasses, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblActiveClasses, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         pnlActiveClassesLayout.setVerticalGroup(
@@ -438,6 +443,9 @@ public class InstructorPortal extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -469,19 +477,23 @@ public class InstructorPortal extends javax.swing.JFrame {
                         .addContainerGap())))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(34, 34, 34)
-                        .addComponent(pnlClassesCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(33, 33, 33)
-                        .addComponent(pnlProblemsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(33, 33, 33)
-                        .addComponent(pnlRatingsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(79, 79, 79)
-                        .addComponent(pnlActiveClasses, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(jSeparator2)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(79, 79, 79)
+                                .addComponent(pnlActiveClasses, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(34, 34, 34)
+                                .addComponent(pnlClassesCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(33, 33, 33)
+                                .addComponent(pnlProblemsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(33, 33, 33)
+                                .addComponent(pnlRatingsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnLogout)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -508,8 +520,7 @@ public class InstructorPortal extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(52, 52, 52)
-                        .addComponent(pnlClassesCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(28, 28, 28))
+                        .addComponent(pnlClassesCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(13, 13, 13)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -517,8 +528,10 @@ public class InstructorPortal extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblInstruction1)
                                 .addGap(18, 18, 18)
-                                .addComponent(pnlProblemsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(29, 29, 29))))
+                                .addComponent(pnlProblemsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLogout)
+                .addGap(7, 7, 7))
         );
 
         pack();
@@ -529,15 +542,14 @@ public class InstructorPortal extends javax.swing.JFrame {
         
         try{
             
-            //Open instructor functions window
             InstructorFrame frame = new InstructorFrame(instructorID);
             
-            //Select Training Classes page
             frame.showTrainingClasses();
-            
-            //Position and display window
+
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
+            
+            this.dispose();
             
         }catch (Exception e){
             
@@ -553,16 +565,15 @@ public class InstructorPortal extends javax.swing.JFrame {
         // TODO add your handling code here:
         
         try{
-            
-            //Open instructor frame with log in ID
+
             InstructorFrame frame = new InstructorFrame(instructorID);
-            
-            //Display facility problem section
+
             frame.showFacilityProblems();
-            
-            //Center and show the window
+
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
+            
+            this.dispose();
             
         }catch (Exception e){
             
@@ -587,6 +598,8 @@ public class InstructorPortal extends javax.swing.JFrame {
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
             
+            this.dispose();
+            
         }catch (Exception e){
         
             javax.swing.JOptionPane.showMessageDialog(
@@ -597,6 +610,29 @@ public class InstructorPortal extends javax.swing.JFrame {
             );
         }
     }//GEN-LAST:event_btnOpenRatingsActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        
+        try {
+            UserService userService = new UserService();
+            
+            AuthenticationService auth = 
+                    new AuthenticationService(userService);
+            
+            new LoginFrame(auth).setVisible(true);
+            
+            this.dispose();
+            
+        }  catch (IOException ex){
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to open login: " + ex.getMessage(),
+                    "Logout Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
@@ -625,6 +661,7 @@ public class InstructorPortal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel IblClassesIcon;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnOpenClasses;
     private javax.swing.JButton btnOpenProblems;
     private javax.swing.JButton btnOpenRatings;

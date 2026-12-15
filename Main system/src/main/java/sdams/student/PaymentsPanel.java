@@ -90,11 +90,11 @@ public class PaymentsPanel extends JPanel {
         filterPanel.setBackground(CONTENT_BG);
 
 
-        methodFilter = new JComboBox<>(new String[] {"Card", "Cash", "Banking", "E-Wallet"});
+        methodFilter = new JComboBox<>(new String[] {"All", "Card", "Cash", "Banking", "E-Wallet"});
         methodFilter.setBackground(Color.WHITE);
         methodFilter.setForeground(MAIN_TEXT);
 
-        statusFilter = new JComboBox<>(new String[] {"Paid", "Refunded"});
+        statusFilter = new JComboBox<>(new String[] {"All", "Paid", "Refunded"});
         statusFilter.setBackground(Color.WHITE);
         statusFilter.setForeground(MAIN_TEXT);
 

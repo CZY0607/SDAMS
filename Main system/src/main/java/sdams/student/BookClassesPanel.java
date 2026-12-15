@@ -5,6 +5,8 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import sdams.instructor.TrainingClass;
+import sdams.instructor.TrainingClassService;
 
 
 public class BookClassesPanel extends JPanel {
@@ -36,7 +38,7 @@ public class BookClassesPanel extends JPanel {
     public BookClassesPanel(Student student, ClassRegistrationService service, List<ClassInfo> classes, StudentDashboard studentDashboard) {
         this.student = student;
         this.service = service;
-        this.classes = this.classes;
+        this.classes = classes;
         this.studentDashboard = studentDashboard;
 
         setLayout(new BorderLayout(10, 15));
@@ -100,7 +102,9 @@ public class BookClassesPanel extends JPanel {
         buttonPanel.add(cancelButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
-        searchButton.addActionListener(e -> {
+        searchButton.addActionListener(e -> showRegistrations());
+
+        clearButton.addActionListener(e -> {
             searchField.setText("");
             showRegistrations();
         });
@@ -112,6 +116,14 @@ public class BookClassesPanel extends JPanel {
         bookButton.setEnabled(true);
         rescheduleButton.setEnabled(false);
         cancelButton.setEnabled(false);
+
+        table.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                boolean bookedClass = "Booked".equals(selectedValue(3));
+                rescheduleButton.setEnabled(bookedClass);
+                cancelButton.setEnabled(bookedClass);
+            }
+        });
 
         searchLabel.setForeground(MAIN_TEXT);
 
@@ -136,9 +148,9 @@ public class BookClassesPanel extends JPanel {
     private String chooseClass(String title, String excludedClass) {
         List<String> choices = new ArrayList<>();
 
-        for (ClassInfo info : classes) {
-            if (!info.getClassID().equals(excludedClass)) {
-                choices.add(info.getClassID());
+        for (TrainingClass trainingClass : new TrainingClassService().viewAvailableClasses()) {
+            if (!trainingClass.getClassID().equals(excludedClass)) {
+                choices.add(trainingClass.getClassID());
             }
         }
 

@@ -9,7 +9,7 @@ import sdams.administrator.AdministratorFrame;
 import sdams.administrator.UserService;
 import sdams.attendanceofficer.AttendanceOfficerFrame;
 import sdams.facilities.FacilitiesOfficerFrame;
-import sdams.instructor.InstructorFrame;
+import sdams.instructor.InstructorPortal;
 import sdams.instructor.TrainingClass;
 import sdams.instructor.TrainingClassService;
 import sdams.manager.ManagerFrame;
@@ -210,7 +210,7 @@ public class LoginFrame extends JFrame {
 
         } else if (role.equals("Instructor")) {
 
-            new InstructorFrame(user.getID()).setVisible(true);
+            new InstructorPortal(user.getID()).setVisible(true);
             dispose();
 
         } else if (role.equals("Facilities Officer")) {
@@ -238,7 +238,7 @@ public class LoginFrame extends JFrame {
     private List<ClassInfo> createClasses() {
         List<ClassInfo> classes = new ArrayList<>();
         TrainingClassService service = new TrainingClassService();
-        for (TrainingClass tc : service.viewAvailableClasses()) {
+        for (TrainingClass tc : service.viewAllClasses()) {
             classes.add(new ClassInfo(tc.getClassID(),
                     tc.getInstructorID(),
                     tc.getFee().doubleValue()));
