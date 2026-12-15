@@ -28,9 +28,8 @@ public class AttendanceService {
     private ClassRegistrationService registrationService = new ClassRegistrationService();
     private UserService userService;
 
-    // used by StudentDashboard, which only needs hasAttended()
     public AttendanceService() {
-        this.userService = null;    // hasAttended() does not need the users
+        this.userService = null;
         loadFromFile();
     }
 
@@ -39,14 +38,11 @@ public class AttendanceService {
         loadFromFile();
     }
 
-    // ---------------- file handling ----------------
-
-    // each line in the file: AT001|S001|C001|2026-12-01|PRESENT
     private void loadFromFile() {
         attendanceList.clear();
         File file = new File(FILE_NAME);
         if (!file.exists()) {
-            return;     // no attendance taken yet
+            return;
         }
         try {
             BufferedReader reader = new BufferedReader(new FileReader(file));
@@ -77,8 +73,6 @@ public class AttendanceService {
         writer.close();
     }
 
-    // ---------------- classes and students ----------------
-
     public List<TrainingClass> getClasses() {
         return classService.viewAllClasses();
     }
@@ -91,7 +85,6 @@ public class AttendanceService {
         return trainingClass;
     }
 
-    // students who booked the class and did not cancel
     public ArrayList<Student> viewRegisteredStudents(String classID) throws IOException {
         ArrayList<Student> students = new ArrayList<>();
         List<ClassRegistration> registrations = registrationService.searchRegistration(classID, null);
@@ -113,8 +106,6 @@ public class AttendanceService {
         }
         return user.getName();
     }
-
-    // ---------------- record, search and update ----------------
 
     public void addAttendance(String studentID, String classID, AttendanceStatus status) throws IOException {
         TrainingClass trainingClass = findClass(classID);
@@ -161,7 +152,6 @@ public class AttendanceService {
         return result;
     }
 
-    // returns null if this student has no attendance for the class yet
     public Attendance findAttendance(String studentID, String classID) {
         for (Attendance a : attendanceList) {
             if (a.getStudentID().equals(studentID) && a.getClassID().equals(classID)) {
@@ -182,7 +172,6 @@ public class AttendanceService {
         throw new IllegalArgumentException("Attendance " + attendanceID + " not found.");
     }
 
-    // an empty filter means "don't filter by this"
     public ArrayList<Attendance> filterAttendance(String studentID, String classID, String instructorID,
                                                  String discipline, String date) {
         ArrayList<Attendance> result = new ArrayList<>();
@@ -209,8 +198,6 @@ public class AttendanceService {
         return result;
     }
 
-    // ---------------- summary ----------------
-
     public int countStatus(ArrayList<Attendance> list, AttendanceStatus status) {
         int count = 0;
         for (Attendance a : list) {
@@ -221,7 +208,6 @@ public class AttendanceService {
         return count;
     }
 
-    // give a student ID for a student summary, or a class ID for a class summary
     public String generateAttendanceReport(String studentID, String classID) {
         ArrayList<Attendance> list = filterAttendance(studentID, classID, "", "", "");
 
@@ -252,7 +238,6 @@ public class AttendanceService {
         return report;
     }
 
-    // used by the Student module: a student can only rate a class they came to
     public boolean hasAttended(String studentID, String classID) {
         Attendance a = findAttendance(studentID, classID);
         return a != null && a.getStatus() != AttendanceStatus.ABSENT;

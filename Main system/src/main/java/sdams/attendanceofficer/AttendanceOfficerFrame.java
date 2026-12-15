@@ -1,194 +1,458 @@
 package sdams.attendanceofficer;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
+import sdams.instructor.TrainingClass;
 import sdams.login.AuthenticationService;
 import sdams.login.LoginFrame;
-import sdams.student.User;
-import sdams.instructor.TrainingClass;
 import sdams.student.Student;
+import sdams.student.User;
 
-public class AttendanceOfficerFrame extends JFrame implements ActionListener {
+public class AttendanceOfficerFrame extends javax.swing.JFrame {
 
     private AuthenticationService auth;
     private AttendanceService service;
+    private DefaultTableModel studentModel;
+    private DefaultTableModel recordModel;
 
-    private JButton btnLogout = new JButton("Logout");
-
-    // Record Attendance tab
-    private JComboBox<String> cboClass = new JComboBox<>();
-    private JButton btnLoadStudents = new JButton("Load Students");
-    private DefaultTableModel studentModel = new DefaultTableModel(
-            new String[]{"Student ID", "Name", "Attendance"}, 0);
-    private JTable tblStudents = new JTable(studentModel);
-    private JRadioButton radPresent = new JRadioButton("Present", true);
-    private JRadioButton radAbsent = new JRadioButton("Absent");
-    private JRadioButton radLate = new JRadioButton("Late");
-    private JButton btnRecord = new JButton("Record Attendance");
-
-    // Attendance Records tab
-    private JTextField txtStudentID = new JTextField(6);
-    private JTextField txtClassID = new JTextField(6);
-    private JTextField txtInstructorID = new JTextField(6);
-    private JTextField txtDiscipline = new JTextField(8);
-    private JTextField txtDate = new JTextField(8);
-    private JButton btnSearch = new JButton("Search");
-    private JButton btnShowAll = new JButton("Show All");
-    private DefaultTableModel recordModel = new DefaultTableModel(
-            new String[]{"Attendance ID", "Student ID", "Name", "Class ID", "Discipline", "Instructor", "Date", "Status"}, 0);
-    private JTable tblRecords = new JTable(recordModel);
-    private JComboBox<AttendanceStatus> cboNewStatus = new JComboBox<>(AttendanceStatus.values());
-    private JButton btnUpdate = new JButton("Update Status");
-    private JLabel lblTotals = new JLabel(" ");
-
-    // Summary tab
-    private JRadioButton radByStudent = new JRadioButton("By Student", true);
-    private JRadioButton radByClass = new JRadioButton("By Class");
-    private JTextField txtSummaryID = new JTextField(8);
-    private JButton btnGenerate = new JButton("Generate Summary");
-    private JTextArea txtReport = new JTextArea();
+    public AttendanceOfficerFrame() {
+        initComponents();
+    }
 
     public AttendanceOfficerFrame(User user, AuthenticationService auth) {
+        this();
         this.auth = auth;
         service = new AttendanceService(auth.getUserService());
 
-        setTitle("SDAMS - Attendance Officer");
-        setSize(950, 600);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        studentModel = (DefaultTableModel) tblStudents.getModel();
+        recordModel = (DefaultTableModel) tblRecords.getModel();
 
-        JPanel topPanel = new JPanel(new BorderLayout());
-        topPanel.add(new JLabel("  Welcome, " + user.getName() + " (" + user.getID() + ")"), BorderLayout.WEST);
-        topPanel.add(btnLogout, BorderLayout.EAST);
-
-        JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Record Attendance", createRecordPanel());
-        tabs.addTab("Attendance Records", createRecordsPanel());
-        tabs.addTab("Summary", createSummaryPanel());
-
-        add(topPanel, BorderLayout.NORTH);
-        add(tabs, BorderLayout.CENTER);
-
-        btnLogout.addActionListener(this);
-        btnLoadStudents.addActionListener(this);
-        btnRecord.addActionListener(this);
-        btnSearch.addActionListener(this);
-        btnShowAll.addActionListener(this);
-        btnUpdate.addActionListener(this);
-        btnGenerate.addActionListener(this);
-
-        // tables are only for viewing, so stop the user typing into the cells
-        tblStudents.setDefaultEditor(Object.class, null);
-        tblRecords.setDefaultEditor(Object.class, null);
-
+        lblWelcome.setText("Welcome, " + user.getName() + " (" + user.getID() + ")");
         loadClasses();
         showRecords(service.viewAllAttendance());
     }
 
-    private JPanel createRecordPanel() {
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Class:"));
-        top.add(cboClass);
-        top.add(btnLoadStudents);
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
 
-        ButtonGroup group = new ButtonGroup();
-        group.add(radPresent);
-        group.add(radAbsent);
-        group.add(radLate);
+        grpStatus = new javax.swing.ButtonGroup();
+        grpSummary = new javax.swing.ButtonGroup();
+        lblWelcome = new javax.swing.JLabel();
+        btnLogout = new javax.swing.JButton();
+        tabMain = new javax.swing.JTabbedPane();
+        pnlRecord = new javax.swing.JPanel();
+        lblClass = new javax.swing.JLabel();
+        cboClass = new javax.swing.JComboBox<>();
+        btnLoadStudents = new javax.swing.JButton();
+        scrollStudents = new javax.swing.JScrollPane();
+        tblStudents = new javax.swing.JTable();
+        lblSelect = new javax.swing.JLabel();
+        radPresent = new javax.swing.JRadioButton();
+        radAbsent = new javax.swing.JRadioButton();
+        radLate = new javax.swing.JRadioButton();
+        btnRecord = new javax.swing.JButton();
+        pnlRecords = new javax.swing.JPanel();
+        lblStudentID = new javax.swing.JLabel();
+        txtStudentID = new javax.swing.JTextField();
+        lblClassID = new javax.swing.JLabel();
+        txtClassID = new javax.swing.JTextField();
+        lblInstructorID = new javax.swing.JLabel();
+        txtInstructorID = new javax.swing.JTextField();
+        lblDiscipline = new javax.swing.JLabel();
+        txtDiscipline = new javax.swing.JTextField();
+        lblDate = new javax.swing.JLabel();
+        txtDate = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        btnShowAll = new javax.swing.JButton();
+        scrollRecords = new javax.swing.JScrollPane();
+        tblRecords = new javax.swing.JTable();
+        lblTotals = new javax.swing.JLabel();
+        lblChange = new javax.swing.JLabel();
+        cboNewStatus = new javax.swing.JComboBox<>();
+        btnUpdate = new javax.swing.JButton();
+        pnlSummary = new javax.swing.JPanel();
+        radByStudent = new javax.swing.JRadioButton();
+        radByClass = new javax.swing.JRadioButton();
+        lblID = new javax.swing.JLabel();
+        txtSummaryID = new javax.swing.JTextField();
+        btnGenerate = new javax.swing.JButton();
+        scrollReport = new javax.swing.JScrollPane();
+        txtReport = new javax.swing.JTextArea();
 
-        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        bottom.add(new JLabel("Select a student, then choose:"));
-        bottom.add(radPresent);
-        bottom.add(radAbsent);
-        bottom.add(radLate);
-        bottom.add(btnRecord);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("SDAMS - Attendance Officer");
 
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(top, BorderLayout.NORTH);
-        panel.add(new JScrollPane(tblStudents), BorderLayout.CENTER);
-        panel.add(bottom, BorderLayout.SOUTH);
-        return panel;
-    }
+        lblWelcome.setText("Welcome");
 
-    private JPanel createRecordsPanel() {
-        JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        filters.add(new JLabel("Student ID"));
-        filters.add(txtStudentID);
-        filters.add(new JLabel("Class ID"));
-        filters.add(txtClassID);
-        filters.add(new JLabel("Instructor ID"));
-        filters.add(txtInstructorID);
-        filters.add(new JLabel("Discipline"));
-        filters.add(txtDiscipline);
-        filters.add(new JLabel("Date (yyyy-mm-dd)"));
-        filters.add(txtDate);
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttons.add(btnSearch);
-        buttons.add(btnShowAll);
+        lblClass.setText("Class:");
 
-        JPanel top = new JPanel(new GridLayout(2, 1));
-        top.add(filters);
-        top.add(buttons);
+        cboClass.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {  }));
 
-        JPanel update = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        update.add(new JLabel("Change selected record to:"));
-        update.add(cboNewStatus);
-        update.add(btnUpdate);
+        btnLoadStudents.setText("Load Students");
+        btnLoadStudents.addActionListener(this::btnLoadStudentsActionPerformed);
 
-        JPanel bottom = new JPanel(new GridLayout(2, 1));
-        bottom.add(lblTotals);
-        bottom.add(update);
+        tblStudents.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
 
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(top, BorderLayout.NORTH);
-        panel.add(new JScrollPane(tblRecords), BorderLayout.CENTER);
-        panel.add(bottom, BorderLayout.SOUTH);
-        return panel;
-    }
+            },
+            new String [] {
+                "Student ID", "Name", "Attendance"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
 
-    private JPanel createSummaryPanel() {
-        ButtonGroup group = new ButtonGroup();
-        group.add(radByStudent);
-        group.add(radByClass);
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollStudents.setViewportView(tblStudents);
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(radByStudent);
-        top.add(radByClass);
-        top.add(new JLabel("ID:"));
-        top.add(txtSummaryID);
-        top.add(btnGenerate);
+        lblSelect.setText("Select a student, then choose:");
+
+        grpStatus.add(radPresent);
+        radPresent.setSelected(true);
+        radPresent.setText("Present");
+
+        grpStatus.add(radAbsent);
+        radAbsent.setText("Absent");
+
+        grpStatus.add(radLate);
+        radLate.setText("Late");
+
+        btnRecord.setText("Record Attendance");
+        btnRecord.addActionListener(this::btnRecordActionPerformed);
+
+        javax.swing.GroupLayout pnlRecordLayout = new javax.swing.GroupLayout(pnlRecord);
+        pnlRecord.setLayout(pnlRecordLayout);
+        pnlRecordLayout.setHorizontalGroup(
+            pnlRecordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRecordLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlRecordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlRecordLayout.createSequentialGroup()
+                        .addComponent(lblClass)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cboClass, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnLoadStudents))
+                    .addComponent(scrollStudents, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+                    .addGroup(pnlRecordLayout.createSequentialGroup()
+                        .addComponent(lblSelect)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radPresent)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radAbsent)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radLate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRecord)))
+                .addContainerGap())
+        );
+        pnlRecordLayout.setVerticalGroup(
+            pnlRecordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRecordLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlRecordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblClass)
+                    .addComponent(cboClass, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLoadStudents))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollStudents, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlRecordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSelect)
+                    .addComponent(radPresent)
+                    .addComponent(radAbsent)
+                    .addComponent(radLate)
+                    .addComponent(btnRecord))
+                .addContainerGap())
+        );
+
+        tabMain.addTab("Record Attendance", pnlRecord);
+
+        lblStudentID.setText("Student ID");
+
+        lblClassID.setText("Class ID");
+
+        lblInstructorID.setText("Instructor ID");
+
+        lblDiscipline.setText("Discipline");
+
+        lblDate.setText("Date (yyyy-mm-dd)");
+
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        btnShowAll.setText("Show All");
+        btnShowAll.addActionListener(this::btnShowAllActionPerformed);
+
+        tblRecords.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Attendance ID", "Student ID", "Name", "Class ID", "Discipline", "Instructor", "Date", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollRecords.setViewportView(tblRecords);
+
+        lblTotals.setText(" ");
+
+        lblChange.setText("Change selected record to:");
+
+        cboNewStatus.setModel(new javax.swing.DefaultComboBoxModel<>(AttendanceStatus.values()));
+
+        btnUpdate.setText("Update Status");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
+        javax.swing.GroupLayout pnlRecordsLayout = new javax.swing.GroupLayout(pnlRecords);
+        pnlRecords.setLayout(pnlRecordsLayout);
+        pnlRecordsLayout.setHorizontalGroup(
+            pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRecordsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlRecordsLayout.createSequentialGroup()
+                        .addComponent(lblStudentID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtStudentID, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblClassID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtClassID, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblInstructorID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtInstructorID, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblDiscipline)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtDiscipline, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblDate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtDate, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlRecordsLayout.createSequentialGroup()
+                        .addComponent(btnSearch)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnShowAll))
+                    .addComponent(scrollRecords, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+                    .addComponent(lblTotals, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+                    .addGroup(pnlRecordsLayout.createSequentialGroup()
+                        .addComponent(lblChange)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cboNewStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUpdate)))
+                .addContainerGap())
+        );
+        pnlRecordsLayout.setVerticalGroup(
+            pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRecordsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblStudentID)
+                    .addComponent(txtStudentID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblClassID)
+                    .addComponent(txtClassID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblInstructorID)
+                    .addComponent(txtInstructorID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblDiscipline)
+                    .addComponent(txtDiscipline, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblDate)
+                    .addComponent(txtDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnShowAll))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollRecords, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTotals)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblChange)
+                    .addComponent(cboNewStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnUpdate))
+                .addContainerGap())
+        );
+
+        tabMain.addTab("Attendance Records", pnlRecords);
+
+        grpSummary.add(radByStudent);
+        radByStudent.setSelected(true);
+        radByStudent.setText("By Student");
+
+        grpSummary.add(radByClass);
+        radByClass.setText("By Class");
+
+        lblID.setText("ID:");
+
+        btnGenerate.setText("Generate Summary");
+        btnGenerate.addActionListener(this::btnGenerateActionPerformed);
 
         txtReport.setEditable(false);
-        txtReport.setFont(new Font("Monospaced", Font.PLAIN, 13));
+        txtReport.setColumns(20);
+        txtReport.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        txtReport.setRows(5);
+        scrollReport.setViewportView(txtReport);
 
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(top, BorderLayout.NORTH);
-        panel.add(new JScrollPane(txtReport), BorderLayout.CENTER);
-        return panel;
+        javax.swing.GroupLayout pnlSummaryLayout = new javax.swing.GroupLayout(pnlSummary);
+        pnlSummary.setLayout(pnlSummaryLayout);
+        pnlSummaryLayout.setHorizontalGroup(
+            pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlSummaryLayout.createSequentialGroup()
+                        .addComponent(radByStudent)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(radByClass)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtSummaryID, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnGenerate))
+                    .addComponent(scrollReport, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        pnlSummaryLayout.setVerticalGroup(
+            pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(radByStudent)
+                    .addComponent(radByClass)
+                    .addComponent(lblID)
+                    .addComponent(txtSummaryID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGenerate))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollReport, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        tabMain.addTab("Summary", pnlSummary);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblWelcome)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnLogout))
+                    .addComponent(tabMain, javax.swing.GroupLayout.DEFAULT_SIZE, 930, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblWelcome)
+                    .addComponent(btnLogout))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tabMain, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        pack();
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        auth.logout();
+        new LoginFrame(auth).setVisible(true);
+        dispose();
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnLoadStudentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoadStudentsActionPerformed
+        try {
+            loadStudents();
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        } catch (IOException ex) {
+            showFileError(ex);
+        }
+    }//GEN-LAST:event_btnLoadStudentsActionPerformed
+
+    private void btnRecordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecordActionPerformed
+        try {
+            recordAttendance();
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        } catch (IOException ex) {
+            showFileError(ex);
+        }
+    }//GEN-LAST:event_btnRecordActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        try {
+            searchRecords();
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        }
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnShowAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllActionPerformed
+        try {
+            showRecords(service.viewAllAttendance());
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        }
+    }//GEN-LAST:event_btnShowAllActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        try {
+            updateRecord();
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        } catch (IOException ex) {
+            showFileError(ex);
+        }
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateActionPerformed
+        try {
+            generateSummary();
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        }
+    }//GEN-LAST:event_btnGenerateActionPerformed
+
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // fill the class drop-down, e.g. "C001 - Karate - 2026-12-01"
+    private void showFileError(IOException ex) {
+        showError("File error: " + ex.getMessage());
+    }
+
     private void loadClasses() {
         cboClass.removeAllItems();
         for (TrainingClass c : service.getClasses()) {
@@ -203,7 +467,7 @@ public class AttendanceOfficerFrame extends JFrame implements ActionListener {
         if (selected == null) {
             return null;
         }
-        return selected.substring(0, 4);    // class IDs are always 4 characters, e.g. C001
+        return selected.substring(0, 4);
     }
 
     private void loadStudents() throws IOException {
@@ -243,7 +507,6 @@ public class AttendanceOfficerFrame extends JFrame implements ActionListener {
             status = AttendanceStatus.LATE;
         }
 
-        // if attendance was already taken for this student, change it instead of adding a second one
         Attendance existing = service.findAttendance(studentID, classID);
         if (existing == null) {
             service.addAttendance(studentID, classID, status);
@@ -263,7 +526,7 @@ public class AttendanceOfficerFrame extends JFrame implements ActionListener {
                 service.getStudentName(a.getStudentID()), a.getClassID(), c.getDiscipline(),
                 c.getInstructorID(), a.getDate(), a.getStatus()});
         }
-        lblTotals.setText("  Records: " + list.size()
+        lblTotals.setText("Records: " + list.size()
                 + "    Attended: " + service.countStatus(list, AttendanceStatus.PRESENT)
                 + "    Late: " + service.countStatus(list, AttendanceStatus.LATE)
                 + "    Absent: " + service.countStatus(list, AttendanceStatus.ABSENT));
@@ -305,31 +568,49 @@ public class AttendanceOfficerFrame extends JFrame implements ActionListener {
         }
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        try {
-            if (e.getSource() == btnLoadStudents) {
-                loadStudents();
-            } else if (e.getSource() == btnRecord) {
-                recordAttendance();
-            } else if (e.getSource() == btnSearch) {
-                searchRecords();
-            } else if (e.getSource() == btnShowAll) {
-                showRecords(service.viewAllAttendance());
-            } else if (e.getSource() == btnUpdate) {
-                updateRecord();
-            } else if (e.getSource() == btnGenerate) {
-                generateSummary();
-            } else if (e.getSource() == btnLogout) {
-                // log out, then show the login screen again
-                auth.logout();
-                new LoginFrame(auth).setVisible(true);
-                dispose();
-            }
-        } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "File error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnGenerate;
+    private javax.swing.JButton btnLoadStudents;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnRecord;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnShowAll;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<String> cboClass;
+    private javax.swing.JComboBox<AttendanceStatus> cboNewStatus;
+    private javax.swing.ButtonGroup grpStatus;
+    private javax.swing.ButtonGroup grpSummary;
+    private javax.swing.JLabel lblChange;
+    private javax.swing.JLabel lblClass;
+    private javax.swing.JLabel lblClassID;
+    private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblDiscipline;
+    private javax.swing.JLabel lblID;
+    private javax.swing.JLabel lblInstructorID;
+    private javax.swing.JLabel lblSelect;
+    private javax.swing.JLabel lblStudentID;
+    private javax.swing.JLabel lblTotals;
+    private javax.swing.JLabel lblWelcome;
+    private javax.swing.JPanel pnlRecord;
+    private javax.swing.JPanel pnlRecords;
+    private javax.swing.JPanel pnlSummary;
+    private javax.swing.JRadioButton radAbsent;
+    private javax.swing.JRadioButton radByClass;
+    private javax.swing.JRadioButton radByStudent;
+    private javax.swing.JRadioButton radLate;
+    private javax.swing.JRadioButton radPresent;
+    private javax.swing.JScrollPane scrollRecords;
+    private javax.swing.JScrollPane scrollReport;
+    private javax.swing.JScrollPane scrollStudents;
+    private javax.swing.JTabbedPane tabMain;
+    private javax.swing.JTable tblRecords;
+    private javax.swing.JTable tblStudents;
+    private javax.swing.JTextField txtClassID;
+    private javax.swing.JTextField txtDate;
+    private javax.swing.JTextField txtDiscipline;
+    private javax.swing.JTextField txtInstructorID;
+    private javax.swing.JTextArea txtReport;
+    private javax.swing.JTextField txtStudentID;
+    private javax.swing.JTextField txtSummaryID;
+    // End of variables declaration//GEN-END:variables
 }
